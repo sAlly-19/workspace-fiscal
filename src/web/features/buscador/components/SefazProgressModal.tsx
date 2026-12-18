@@ -35,8 +35,8 @@ export const SefazProgressModal: React.FC<SefazProgressModalProps> = ({
           <RefreshCw className="h-6 w-6 animate-spin" />
         </div>
 
-        <h3 id="sefaz-progress-title" className="mb-1 text-base font-bold text-[var(--text-primary)]">
-          Consultando Distribuição SEFAZ...
+        <h3 id="sefaz-progress-title" className="mb-1 text-base font-semibold text-[var(--text-primary)]">
+          Consultando distribuição SEFAZ...
         </h3>
         <p className="mb-4 text-[var(--text-muted)]">
           Conectando ao Web Service oficial do Ambiente Nacional via mTLS
@@ -53,17 +53,17 @@ export const SefazProgressModal: React.FC<SefazProgressModalProps> = ({
           </div>
           {currentNSU && (
             <div className="flex justify-between">
-              <span className="font-medium text-[var(--text-muted)]">NSU Atual:</span>
-              <span className="font-mono font-semibold text-[var(--text-primary)]">{currentNSU}</span>
+              <span className="font-medium text-[var(--text-muted)]">NSU atual:</span>
+              <span className="font-mono font-semibold mono-num text-[var(--text-primary)]">{currentNSU}</span>
             </div>
           )}
           {receivedCount !== undefined && receivedCount > 0 && (
             <div className="mt-1.5 flex justify-between border-t border-[var(--border-subtle)] pt-1.5">
-              <span className="font-medium text-[var(--text-muted)]">Documentos Recebidos:</span>
-              <span className="font-bold text-[var(--success)]">{receivedCount}</span>
+              <span className="font-medium text-[var(--text-muted)]">Documentos recebidos:</span>
+              <span className="font-semibold mono-num text-[var(--success)]">{receivedCount}</span>
             </div>
           )}
-          <div className="rounded border border-[var(--primary)]/20 bg-[var(--primary)]/10 p-2 text-[11px] italic text-[var(--primary)]">
+          <div className="rounded border border-[var(--primary)]/20 bg-[var(--primary)]/10 p-2 text-[11px] text-[var(--primary)]">
             {message || 'Aguardando resposta do servidor da SEFAZ...'}
           </div>
         </div>
@@ -71,10 +71,10 @@ export const SefazProgressModal: React.FC<SefazProgressModalProps> = ({
         <button
           type="button"
           onClick={onCancel}
-          className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[var(--danger)]/40 py-2.5 font-semibold text-[var(--danger)] transition hover:bg-[var(--danger)]/10"
+          className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--danger)]/40 py-2.5 font-semibold text-[var(--danger)] transition hover:bg-[var(--danger)]/10"
         >
           <StopCircle className="h-4 w-4" />
-          <span>CANCELAR CONSULTA</span>
+          <span>Cancelar consulta</span>
         </button>
       </div>
     </DialogShell>

@@ -121,7 +121,7 @@ function renderBlock(block: ReleaseBlock, index: number, isLight?: boolean): Rea
         <p
           key={index}
           className={`text-xs leading-relaxed mb-2 ${
-            isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'
+            isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'
           }`}
         >
           {renderInlines(block.inlines, isLight)}
@@ -147,7 +147,7 @@ function renderBlock(block: ReleaseBlock, index: number, isLight?: boolean): Rea
           key={index}
           className={`space-y-1 mb-2 text-xs pl-4 leading-relaxed ${
             block.ordered ? 'list-decimal' : 'list-disc'
-          } ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}
+          } ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}
         >
           {block.items.map((item, itemIdx) => (
             <li key={itemIdx}>{renderInlines(item, isLight)}</li>
@@ -195,7 +195,7 @@ export function ReleaseNotesRenderer({
     return (
       <div
         className={`text-xs leading-relaxed whitespace-pre-wrap ${
-          isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'
+          isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'
         } ${className}`}
       >
         {fallbackText}
@@ -206,7 +206,7 @@ export function ReleaseNotesRenderer({
   return (
     <div
       className={`space-y-0.5 text-xs select-text ${
-        isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'
+        isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'
       } ${className}`}
     >
       {blocks.map((block, idx) => renderBlock(block, idx, isLight))}

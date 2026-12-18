@@ -68,7 +68,7 @@ export const DocumentTable: React.FC<DocumentTableProps> = ({
           </div>
         ) : (
           <table className="w-full border-collapse text-left">
-            <thead className="sticky top-0 z-10 border-b border-[var(--border-default)] bg-[var(--surface-panel)] text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] shadow-xs select-none">
+            <thead className="sticky top-0 z-10 border-b border-[var(--border-default)] bg-[var(--surface-panel)] text-[10px] font-medium text-[var(--text-muted)] shadow-xs select-none">
               <tr>
                 <th className="w-10 px-3 py-2 text-center">
                   <input

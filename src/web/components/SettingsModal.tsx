@@ -165,8 +165,8 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
     { id: 'nfview', label: 'NF View', icon: LayoutTemplate },
     { id: 'depreciation', label: 'Depreciação', icon: TrendingDown },
     { id: 'buscador', label: 'Buscador NF', icon: Search },
-    { id: 'backup', label: 'Backup & Restauração', icon: HardDrive },
-    { id: 'logs', label: 'Registros de Atividade', icon: ClipboardListIcon },
+    { id: 'backup', label: 'Backup e restauração', icon: HardDrive },
+    { id: 'logs', label: 'Registros de atividade', icon: ClipboardListIcon },
   ];
 
   return (
@@ -175,26 +175,26 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
         <div
           className={`w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col max-h-[90vh] transition-all duration-150 animate-in fade-in zoom-in-95 ${
             isLight
-              ? 'bg-white border border-[#cbd5e1] text-[#0f172a] shadow-2xl'
-              : 'bg-[#18181b] border border-[#3f3f46] text-white shadow-2xl'
+              ? 'bg-white border border-[#d4d4d8] text-[#09090b] shadow-2xl'
+              : 'bg-[#111114] border border-[#27272a] text-white shadow-2xl'
           }`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
           <div
             className={`px-6 py-4 border-b flex items-center justify-between shrink-0 ${
-              isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#141418] border-[#27272a]'
+              isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
             }`}
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/12 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
                 <Settings className="w-4 h-4" />
               </div>
               <div>
-                <h3 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+                <h3 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                   Configurações do Sistema
                 </h3>
-                <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   Gerencie preferências gerais, regras fiscais, depreciação e cópias de segurança
                 </p>
               </div>
@@ -203,7 +203,7 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
               onClick={close}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                 isLight
-                  ? 'text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0]'
+                  ? 'text-[#71717a] hover:text-[#09090b] hover:bg-[#e4e4e7]'
                   : 'text-slate-300 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -216,11 +216,11 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
             {/* Sidebar Navigation */}
             <div
               className={`w-52 border-r p-3 space-y-1 shrink-0 ${
-                isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+                isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
               }`}
             >
-              <div className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-[#94a3b8]' : 'text-[#71717a]'}`}>
-                Módulos
+              <div className={`px-3 py-1.5 text-[10.5px] font-medium ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
+                Seções
               </div>
               {tabItems.map((tab) => {
                 const Icon = tab.icon;
@@ -233,14 +233,14 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
                     className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-left ${
                       isActive
                         ? isLight
-                          ? 'bg-white text-blue-600 shadow-xs border border-[#cbd5e1]'
-                          : 'bg-[#27272a] text-white shadow-xs border border-[#3f3f46]'
+                          ? 'bg-emerald-500/8 text-emerald-700 shadow-xs border border-emerald-500/25'
+                          : 'bg-emerald-500/10 text-emerald-300 shadow-xs border border-emerald-500/20'
                         : isLight
-                          ? 'text-[#64748b] hover:bg-[#e2e8f0] hover:text-[#0f172a]'
-                          : 'text-[#a1a1aa] hover:bg-white/5 hover:text-white'
+                          ? 'text-[#71717a] hover:bg-[#e4e4e7] hover:text-[#09090b] border border-transparent'
+                          : 'text-[#a1a1aa] hover:bg-white/5 hover:text-white border border-transparent'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-blue-500' : 'opacity-70'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-emerald-500' : 'opacity-70'}`} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -296,15 +296,15 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
           {/* Footer */}
           <div
             className={`px-6 py-3.5 border-t flex items-center justify-between shrink-0 ${
-              isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#141418] border-[#27272a]'
+              isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
             }`}
           >
-            <div className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+            <div className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
               Workspace Fiscal v{CURRENT_APP_VERSION}
             </div>
             <button
               onClick={close}
-              className="px-5 py-1.5 bg-blue-600 hover:bg-blue-500 active:scale-95 text-xs font-semibold text-white rounded-lg shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-xs font-semibold text-[#022c22] rounded-lg transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Check className="w-3.5 h-3.5" />
               Concluído

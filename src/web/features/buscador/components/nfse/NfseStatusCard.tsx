@@ -31,25 +31,25 @@ export const NfseStatusCard: React.FC<NfseStatusCardProps> = ({
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold uppercase tracking-wider ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
                 isProd
                   ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-500'
                   : 'border-amber-500/35 bg-amber-500/10 text-amber-500'
               }`}
             >
               {isProd ? <ShieldCheck className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
-              {isProd ? 'Produção Oficial' : 'Produção Restrita (Testes)'}
+              {isProd ? 'Produção oficial' : 'Produção restrita (testes)'}
             </span>
           </div>
 
           <div className="flex items-center gap-3 border-l border-[var(--border-subtle)] pl-4 text-xs">
             <div>
-              <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Último NSU</span>
-              <div className="font-mono font-bold text-[var(--text-primary)]">{lastNsu || '0'}</div>
+              <span className="text-[10px] text-[var(--text-muted)]">Último NSU</span>
+              <div className="font-mono font-semibold mono-num text-[var(--text-primary)]">{lastNsu || '0'}</div>
             </div>
             <div>
-              <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">NSU Máximo</span>
-              <div className="font-mono font-bold text-[var(--text-primary)]">{maxNsu || '0'}</div>
+              <span className="text-[10px] text-[var(--text-muted)]">NSU máximo</span>
+              <div className="font-mono font-semibold mono-num text-[var(--text-primary)]">{maxNsu || '0'}</div>
             </div>
           </div>
         </div>
@@ -71,7 +71,7 @@ export const NfseStatusCard: React.FC<NfseStatusCardProps> = ({
             type="button"
             onClick={onSync}
             disabled={syncing || isRunning}
-            className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-40 transition cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#047857] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#059669] disabled:cursor-not-allowed disabled:opacity-40 transition cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${syncing || isRunning ? 'animate-spin' : ''}`} />
             <span>{syncing || isRunning ? 'Sincronizando...' : 'Sincronizar NFS-e'}</span>
@@ -83,7 +83,7 @@ export const NfseStatusCard: React.FC<NfseStatusCardProps> = ({
         <div className="flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-200">
           <Info className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <div className="font-semibold text-amber-300">Integração NFS-e Nacional protegida (Gate de contrato)</div>
+            <div className="font-semibold text-amber-400">Integração NFS-e Nacional protegida (gate de contrato)</div>
             <p className="text-[11px] leading-relaxed text-amber-200/90">{contractGateError}</p>
           </div>
         </div>

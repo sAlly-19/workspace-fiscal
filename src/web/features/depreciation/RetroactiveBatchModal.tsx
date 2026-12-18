@@ -129,14 +129,14 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         className={`w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] ${
-          isLight ? 'bg-white border border-[#cbd5e1]' : 'bg-[#18181b] border border-[#3f3f46]'
+          isLight ? 'bg-white border border-[#d4d4d8]' : 'bg-[#18181b] border border-[#3f3f46]'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div
           className={`px-5 py-4 border-b flex items-center justify-between shrink-0 ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#141418] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
           }`}
         >
           <div className="flex items-center gap-3">
@@ -144,10 +144,10 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
               <Calendar className="w-5 h-5" />
             </div>
             <div>
-              <h3 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+              <h3 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                 Depreciação Retroativa em Lote
               </h3>
-              <p className={`text-[11px] mt-0.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <p className={`text-[11px] mt-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 {assets.length} {assets.length === 1 ? 'bem selecionado' : 'bens selecionados'}
               </p>
             </div>
@@ -156,7 +156,7 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
             onClick={onClose}
             disabled={saving}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-              isLight ? 'text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0]' : 'text-slate-300 hover:text-white hover:bg-white/10'
+              isLight ? 'text-[#71717a] hover:text-[#09090b] hover:bg-[#e4e4e7]' : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
             <X className="w-4 h-4" />
@@ -167,25 +167,25 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
         <div className="p-5 space-y-4 overflow-y-auto text-xs">
           {/* Bens selecionados */}
           <div>
-            <label className={`block text-[10px] font-bold uppercase tracking-wider mb-2 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+            <label className={`block text-[10px] font-medium mb-2 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
               Bens incluídos
             </label>
             <div
               className={`rounded-lg border p-2 max-h-40 overflow-y-auto ${
-                isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+                isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
               }`}
             >
               {assets.map((a) => (
                 <div
                   key={a.id}
                   className={`flex items-center gap-2 px-2 py-1.5 text-[11px] ${
-                    isLight ? 'text-[#334155]' : 'text-[#d4d4d8]'
+                    isLight ? 'text-[#3f3f46]' : 'text-[#d4d4d8]'
                   }`}
                 >
                   <FileText className="w-3 h-3 text-blue-400 shrink-0" />
                   <span className="font-semibold truncate">{a.supplier}</span>
-                  <span className={`opacity-70 ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>· NF {a.documentNumber}</span>
-                  <span className={`ml-auto font-mono ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                  <span className={`opacity-70 ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>· NF {a.documentNumber}</span>
+                  <span className={`ml-auto font-mono ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                     {(a.acquisitionValue / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                   </span>
                 </div>
@@ -196,7 +196,7 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
           {/* Range de competências */}
           <div className="grid grid-cols-2 gap-3 items-end">
             <div>
-              <label className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <label className={`block text-[10px] font-medium mb-1.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Competência inicial
               </label>
               <CompetencePicker
@@ -207,7 +207,7 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
               />
             </div>
             <div>
-              <label className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <label className={`block text-[10px] font-medium mb-1.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Competência final
               </label>
               <CompetencePicker
@@ -226,7 +226,7 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
             }`}
           >
             <div>
-              <p className={`text-[10px] uppercase font-bold tracking-wider ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <p className={`text-[10px] font-bold ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Competências
               </p>
               <p className={`text-base font-black mt-0.5 ${isLight ? 'text-blue-700' : 'text-blue-400'}`}>
@@ -234,7 +234,7 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
               </p>
             </div>
             <div>
-              <p className={`text-[10px] uppercase font-bold tracking-wider ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <p className={`text-[10px] font-bold ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Bens
               </p>
               <p className={`text-base font-black mt-0.5 ${isLight ? 'text-blue-700' : 'text-blue-400'}`}>
@@ -242,7 +242,7 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
               </p>
             </div>
             <div>
-              <p className={`text-[10px] uppercase font-bold tracking-wider ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <p className={`text-[10px] font-bold ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Total a depreciar
               </p>
               <p className={`text-base font-black mt-0.5 ${isLight ? 'text-blue-700' : 'text-blue-400'}`}>
@@ -264,14 +264,14 @@ export function RetroactiveBatchModal({ isLight, assets, lastClosed, depreciatio
         {/* Footer */}
         <div
           className={`px-5 py-3.5 border-t flex items-center justify-end gap-2.5 shrink-0 ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
           }`}
         >
           <button
             onClick={onClose}
             disabled={saving}
             className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
-              isLight ? 'bg-[#e2e8f0] hover:bg-[#cbd5e1] text-[#334155]' : 'bg-[#27272a] hover:bg-[#3f3f46] text-white'
+              isLight ? 'bg-[#e4e4e7] hover:bg-[#d4d4d8] text-[#3f3f46]' : 'bg-[#27272a] hover:bg-[#3f3f46] text-white'
             }`}
           >
             Cancelar

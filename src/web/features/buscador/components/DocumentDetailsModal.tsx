@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, FileText, Download, FolderOpen } from 'lucide-react';
+import { X, FileText, Download, FolderOpen, Check } from 'lucide-react';
 import { FiscalDocument } from '@/core/buscador/domain/types';
 import { formatCNPJ } from '@/core/buscador/domain/cnpj';
 import { formatAccessKey } from '@/core/buscador/domain/access-key';
@@ -121,25 +121,31 @@ export const DocumentDetailsModal: React.FC<DocumentDetailsModalProps> = ({
           <span className="mb-2 block text-[11px] font-semibold text-[var(--text-muted)]">Situação dos Arquivos Físicos:</span>
           <div className="grid grid-cols-2 gap-3">
             <div
-              className={`flex items-center justify-between rounded border p-2.5 ${
+              className={`flex items-center justify-between rounded-lg border p-2.5 ${
                 hasXml
-                  ? 'border-[var(--success)]/30 bg-[var(--success)]/10 text-[var(--success)]'
+                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-header)] text-[var(--text-muted)]'
               }`}
             >
               <span>{isEventOnly ? 'XML do evento' : 'Arquivo XML'}</span>
-              <span className="font-bold">{hasXml ? '✓ DISPONÍVEL' : '✗ INDISPONÍVEL'}</span>
+              <span className="font-medium inline-flex items-center gap-1.5">
+                {hasXml ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
+                {hasXml ? 'Disponível' : 'Indisponível'}
+              </span>
             </div>
 
             <div
-              className={`flex items-center justify-between rounded border p-2.5 ${
+              className={`flex items-center justify-between rounded-lg border p-2.5 ${
                 hasPdf
-                  ? 'border-[var(--success)]/30 bg-[var(--success)]/10 text-[var(--success)]'
+                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-header)] text-[var(--text-muted)]'
               }`}
             >
               <span>Documento PDF</span>
-              <span className="font-bold">{hasPdf ? '✓ DISPONÍVEL' : '✗ INDISPONÍVEL'}</span>
+              <span className="font-medium inline-flex items-center gap-1.5">
+                {hasPdf ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
+                {hasPdf ? 'Disponível' : 'Indisponível'}
+              </span>
             </div>
           </div>
         </div>
@@ -174,7 +180,7 @@ export const DocumentDetailsModal: React.FC<DocumentDetailsModalProps> = ({
             type="button"
             onClick={() => onDownloadPdf(document.id)}
             disabled={!hasPdf}
-            className="flex items-center gap-1.5 rounded bg-[var(--primary)] px-3 py-1.5 font-semibold text-white transition hover:bg-[var(--primary)]/90 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 rounded bg-[#047857] px-3 py-1.5 font-semibold text-white transition hover:bg-[#059669] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
           >
             <Download className="h-3.5 w-3.5" />
             <span>{pdfButtonLabel}</span>

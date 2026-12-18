@@ -25,7 +25,15 @@ import {
 } from './components';
 import { useAssetFiltersAndSort } from './hooks/useAssetFiltersAndSort';
 
-export function DepreciationApp({ onBackToHome }: { onBackToHome?: () => void }) {
+export function DepreciationApp({
+  onBackToHome,
+  onNavigateNfView,
+  onNavigateBuscador,
+}: {
+  onBackToHome?: () => void;
+  onNavigateNfView?: () => void;
+  onNavigateBuscador?: () => void;
+}) {
   const { settings, updateSettings } = useWorkspaceStore();
   const currentTheme = settings.theme || 'dark';
   const isLight = currentTheme === 'light';
@@ -268,7 +276,7 @@ export function DepreciationApp({ onBackToHome }: { onBackToHome?: () => void })
     <div
       className={`flex flex-col h-screen w-screen overflow-hidden font-sans select-none theme-${
         isLight ? 'light' : 'dark'
-      } ${isLight ? 'bg-[#f8fafc] text-[#0f172a]' : 'bg-[#09090b] text-white'}`}
+      } ${isLight ? 'bg-[#fafafa] text-[#09090b]' : 'bg-[#09090b] text-white'}`}
       style={{ paddingTop: isElectron ? 36 : 0 }}
     >
       <TitleBar />
@@ -277,6 +285,8 @@ export function DepreciationApp({ onBackToHome }: { onBackToHome?: () => void })
       {/* Header / TopBar */}
       <DepreciationTopBar
         onBackToHome={onBackToHome}
+        onNavigateNfView={onNavigateNfView}
+        onNavigateBuscador={onNavigateBuscador}
         selectedCompany={selectedCompany}
         companies={companies}
         selectedCompanyId={selectedCompanyId}
@@ -291,14 +301,14 @@ export function DepreciationApp({ onBackToHome }: { onBackToHome?: () => void })
         <DepreciationSidebar tab={tab} onSelectTab={setTab} isLight={isLight} />
 
         {/* Main Content Area */}
-        <main className={`flex-1 overflow-y-auto ${isLight ? 'bg-[#eef2f7]' : 'bg-[#09090b]'}`}>
+        <main className={`flex-1 overflow-y-auto ${isLight ? 'bg-[#f4f4f5]' : 'bg-[#09090b]'}`}>
           {!selectedCompany && tab !== 'companies' ? (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center">
-              <Building2 className={`w-12 h-12 mb-3 ${isLight ? 'text-[#cbd5e1]' : 'text-[#3f3f46]'}`} />
-              <h3 className={`text-sm font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+              <Building2 className={`w-12 h-12 mb-3 ${isLight ? 'text-[#d4d4d8]' : 'text-[#3f3f46]'}`} />
+              <h3 className={`text-sm font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                 Nenhuma empresa cadastrada
               </h3>
-              <p className={`text-xs mt-1 ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+              <p className={`text-xs mt-1 ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                 Crie uma empresa para começar a cadastrar bens.
               </p>
               <button

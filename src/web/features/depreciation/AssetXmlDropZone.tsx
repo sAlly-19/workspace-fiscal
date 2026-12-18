@@ -113,7 +113,7 @@ export function AssetXmlDropZone({ onPrefill }: Props) {
         isDragging
           ? 'border-blue-500 bg-blue-500/10 scale-[1.01]'
           : isLight
-            ? 'border-[#cbd5e1] bg-[#f8fafc] hover:border-blue-400 hover:bg-blue-50/30'
+            ? 'border-[#d4d4d8] bg-[#fafafa] hover:border-blue-400 hover:bg-blue-50/30'
             : 'border-[#27272a] bg-[#111114] hover:border-blue-500/60 hover:bg-blue-500/5'
       }`}
       onClick={() => !isLoading && inputRef.current?.click()}
@@ -144,18 +144,18 @@ export function AssetXmlDropZone({ onPrefill }: Props) {
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <p className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+          <p className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
             {isLoading
               ? 'Lendo XML…'
               : isDragging
                 ? 'Solte o XML aqui'
                 : 'Auto-preencher de XML de NF-e'}
           </p>
-          <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+          <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
             Arraste um XML de NF-e de produto aqui — fornecedor, data, valor e descrição serão preenchidos.
           </p>
         </div>
-        <FileCheck className={`w-4 h-4 shrink-0 ${isLight ? 'text-[#94a3b8]' : 'text-[#52525b]'}`} />
+        <FileCheck className={`w-4 h-4 shrink-0 ${isLight ? 'text-[#a1a1aa]' : 'text-[#52525b]'}`} />
       </div>
     </div>
   );

@@ -50,7 +50,7 @@ export function UpdatePromptModal({
           transition={{ duration: 0.2 }}
           className={`w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border flex flex-col max-h-[85vh] ${
             isLight
-              ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+              ? 'bg-white border-[#d4d4d8] text-[#09090b]'
               : 'bg-[#18181b] border-[#3f3f46] text-white'
           }`}
         >

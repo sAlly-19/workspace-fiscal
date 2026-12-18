@@ -35,9 +35,10 @@ function formatLocalDate(date: Date): string {
 export interface BuscadorAppProps {
   onBackToHome?: () => void;
   onNavigateNfView?: (folderId: string | null, folderName: string) => void;
+  onNavigateDepreciation?: () => void;
 }
 
-export function BuscadorApp({ onBackToHome, onNavigateNfView }: BuscadorAppProps) {
+export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDepreciation }: BuscadorAppProps) {
   const { settings: wfSettings, updateSettings: updateWfSettings } = useWorkspaceStore();
   const theme = (wfSettings.theme || 'dark') as 'dark' | 'light';
   const toggleTheme = () => updateWfSettings({ theme: theme === 'dark' ? 'light' : 'dark' });
@@ -563,6 +564,8 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView }: BuscadorAppProps
           onWorkspaceModeChange={handleWorkspaceModeChange}
           theme={theme}
           onBackToHome={onBackToHome}
+          onNavigateNfView={onNavigateNfView}
+          onNavigateDepreciation={onNavigateDepreciation}
           onToggleTheme={toggleTheme}
           onThemeChange={(nextTheme) => updateWfSettings({ theme: nextTheme })}
           onOpenSettings={() => setIsSettingsModalOpen(true)}

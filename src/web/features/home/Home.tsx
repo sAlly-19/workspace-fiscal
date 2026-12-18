@@ -1,9 +1,23 @@
-import { useEffect } from 'react';
-import { motion } from 'motion/react';
-import { FileText, Sparkles, ArrowRight, Wand2, Zap, Shield, Layers, Clock, TrendingDown, Building2, Package, Search } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Boxes,
+  FileSearch,
+  FileText,
+  Folder,
+  FolderOpen,
+  Radar,
+  Search,
+  Settings,
+  Sun,
+  Moon,
+  TrendingDown,
+  X,
+} from 'lucide-react';
 import { useWorkspaceStore } from '../../stores/workspace.store';
 import { useDepreciationStore } from '../../stores/depreciation.store';
 import { TitleBar } from '../../components/TitleBar';
+import { CURRENT_APP_VERSION } from '../../components/whats-new/whatsNewData';
 
 interface HomeProps {
   onOpenNFView: () => void;
@@ -11,332 +25,672 @@ interface HomeProps {
   onOpenBuscador: () => void;
 }
 
+type CommandItem =
+  | {
+      kind: 'module';
+      id: string;
+      title: string;
+      subtitle: string;
+      meta?: string;
+      icon: typeof FileText;
+      run: () => void;
+    }
+  | {
+      kind: 'document';
+      id: string;
+      title: string;
+      subtitle: string;
+      meta?: string;
+      run: () => void;
+    }
+  | {
+      kind: 'folder';
+      id: string;
+      title: string;
+      subtitle: string;
+      meta?: string;
+      run: () => void;
+    };
+
+function formatBRL(cents: number): string {
+  return (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function formatDateShort(value?: string): string {
+  if (!value) return '—';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleDateString('pt-BR');
+}
+
+function typeBadgeClass(type?: string): string {
+  const t = (type || '').toUpperCase();
+  if (t.includes('CTE')) return 'pd-badge pd-badge-cte';
+  if (t.includes('NFSE')) return 'pd-badge pd-badge-nfse';
+  if (t.includes('NFE') || t.includes('NFCE')) return 'pd-badge pd-badge-nfe';
+  return 'pd-badge pd-badge-neutral';
+}
+
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeProps) {
-  const { settings, documents, folders } = useWorkspaceStore();
+  const {
+    settings,
+    documents,
+    folders,
+    fetchWorkspace,
+    fetchDocuments,
+    selectFolder,
+    selectDocument,
+    setIsSettingsOpen,
+    updateSettings,
+  } = useWorkspaceStore();
   const dep = useDepreciationStore();
   const currentTheme = settings.theme || 'dark';
   const isLight = currentTheme === 'light';
 
-  const docCount = documents.length;
-  const folderCount = folders.length;
-  const assetCount = dep.assets.length || 0;
-  const companyCount = dep.companies.length || 0;
+  const [query, setQuery] = useState('');
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    fetchWorkspace();
+    fetchDocuments();
     dep.fetchCompanies().then(() => {
-      if (dep.selectedCompanyId) {
+      if (useDepreciationStore.getState().selectedCompanyId) {
         dep.fetchAssets();
       }
     });
-    // also fetch global categories/assets counts via companies
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const isElectron = typeof window !== 'undefined' && (window as any).api;
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      } else if (e.key === 'Escape' && document.activeElement === inputRef.current) {
+        setQuery('');
+        inputRef.current?.blur();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
+        setIsSearchFocused(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, []);
+
+  const docCount = documents.length;
+  const folderCount = folders.length;
+  const assetCount = dep.assets.length;
+  const companyCount = dep.companies.length;
+  const assetsAcquisitionTotal = useMemo(
+    () => dep.assets.reduce((sum, a) => sum + (Number(a.acquisitionValue) || 0), 0),
+    [dep.assets]
+  );
+
+  const flattenFolders = useMemo(() => {
+    const out: Array<{ id: string; name: string; count?: number; updatedAt?: string; path: string }> = [];
+    const walk = (nodes: any[], prefix = '') => {
+      for (const n of nodes || []) {
+        const path = prefix ? `${prefix} / ${n.name}` : n.name;
+        out.push({ id: n.id, name: n.name, count: n.documentCount, updatedAt: n.updatedAt, path });
+        if (n.children?.length) walk(n.children, path);
+      }
+    };
+    walk(folders);
+    return out;
+  }, [folders]);
+
+  const openDocument = (doc: any) => {
+    selectFolder(doc.batchId ?? null);
+    selectDocument(doc.id, `${doc.type} ${doc.number || ''}`);
+    onOpenNFView();
+  };
+
+  const openFolder = (folder: { id: string; name: string }) => {
+    selectFolder(folder.id, folder.name);
+    onOpenNFView();
+  };
+
+  const commands: CommandItem[] = useMemo(() => {
+    const moduleCommands: CommandItem[] = [
+      {
+        kind: 'module',
+        id: 'module-nfview',
+        title: 'Abrir NF View',
+        subtitle: 'Visualizador de DANFE, DACTE, DANFSE e XML bruto',
+        icon: FileSearch,
+        run: onOpenNFView,
+      },
+      {
+        kind: 'module',
+        id: 'module-depreciation',
+        title: 'Abrir Depreciação Fiscal',
+        subtitle: 'Controle patrimonial, quotas e exportação CSV',
+        icon: TrendingDown,
+        run: onOpenDepreciation,
+      },
+      {
+        kind: 'module',
+        id: 'module-buscador',
+        title: 'Abrir Buscador NF',
+        subtitle: 'Consulta e distribuição SEFAZ e ADN NFS-e',
+        icon: Radar,
+        run: onOpenBuscador,
+      },
+      {
+        kind: 'module',
+        id: 'module-settings',
+        title: 'Abrir Configurações',
+        subtitle: 'Preferências, backup .wfb, logs e certificados',
+        icon: Settings,
+        run: () => setIsSettingsOpen(true),
+      },
+    ];
+
+    const folderCommands: CommandItem[] = flattenFolders.slice(0, 40).map((f) => ({
+      kind: 'folder' as const,
+      id: `folder-${f.id}`,
+      title: f.name,
+      subtitle: f.path,
+      meta: f.count !== undefined ? `${f.count} doc.` : undefined,
+      run: () => openFolder(f),
+    }));
+
+    const docCommands: CommandItem[] = documents.slice(0, 120).map((doc) => ({
+      kind: 'document' as const,
+      id: `doc-${doc.id}`,
+      title: `${doc.type || 'NF-e'} ${doc.number || 'S/N'}`,
+      subtitle: doc.issuerName || doc.recipientName || doc.accessKey || 'Documento fiscal',
+      meta: doc.totalAmount ? formatBRL(doc.totalAmount) : formatDateShort(doc.issueDate),
+      run: () => openDocument(doc),
+    }));
+
+    return [...moduleCommands, ...folderCommands, ...docCommands];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [documents, flattenFolders, onOpenNFView, onOpenDepreciation, onOpenBuscador, setIsSettingsOpen]);
+
+  const results = useMemo(() => {
+    const q = normalizeText(query.trim());
+    if (!q) return commands.filter((c) => c.kind === 'module');
+    return commands
+      .filter((c) => {
+        if (c.kind === 'document') {
+          return normalizeText(
+            `${c.title} ${c.subtitle} ${(c as any).meta || ''} ${
+              documents.find((d) => `doc-${d.id}` === c.id)?.accessKey || ''
+            }`
+          ).includes(q);
+        }
+        return normalizeText(`${c.title} ${c.subtitle} ${(c as any).meta || ''}`).includes(q);
+      })
+      .slice(0, 10);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, commands, documents]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query]);
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((i) => Math.min(results.length - 1, i + 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((i) => Math.max(0, i - 1));
+    } else if (e.key === 'Enter') {
+      const item = results[activeIndex];
+      if (item) {
+        e.preventDefault();
+        item.run();
+        setIsSearchFocused(false);
+        setQuery('');
+      }
+    }
+  };
+
+  const recentDocs = useMemo(() => {
+    return [...documents]
+      .sort((a, b) => {
+        const da = a.issueDate ? new Date(a.issueDate).getTime() : 0;
+        const db = b.issueDate ? new Date(b.issueDate).getTime() : 0;
+        return db - da;
+      })
+      .slice(0, 4);
+  }, [documents]);
+
+  const recentFolders = useMemo(() => {
+    return flattenFolders
+      .slice()
+      .sort((a, b) => {
+        const da = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+        const db = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+        return db - da;
+      })
+      .slice(0, 3);
+  }, [flattenFolders]);
+
+  const hasActivity = recentDocs.length > 0 || recentFolders.length > 0;
+  const isElectron = typeof window !== 'undefined' && Boolean((window as any).api);
 
   return (
-    <>
+    <div
+      className={`theme-${currentTheme} min-h-screen w-full flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)] select-none`}
+      style={{ paddingTop: isElectron ? 36 : 0 }}
+    >
       <TitleBar />
-      <div
-        className={`min-h-screen w-full flex flex-col items-center justify-center p-6 md:p-10 relative overflow-hidden select-none ${
-          isLight ? 'bg-[#f8fafc] text-[#0f172a]' : 'bg-[#09090b] text-white'
-        }`}
-        style={{ paddingTop: isElectron ? 56 : undefined }}
-      >
-      {/* Background orbs */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className={`absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full blur-[90px] ${isLight ? 'bg-blue-200/60' : 'bg-blue-600/20'}`} />
-        <div className={`absolute -bottom-40 -right-32 w-[600px] h-[600px] rounded-full blur-[100px] ${isLight ? 'bg-violet-200/50' : 'bg-violet-600/15'}`} />
-        <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full blur-[130px] ${isLight ? 'bg-cyan-100/40' : 'bg-cyan-600/10'}`} />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: `linear-gradient(${isLight ? '#0f172a' : '#fff'} 1px, transparent 1px), linear-gradient(90deg, ${isLight ? '#0f172a' : '#fff'} 1px, transparent 1px)`,
-            backgroundSize: '32px 32px',
-          }}
-        />
-      </div>
 
-      {/* Header brand */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="relative z-10 flex flex-col items-center text-center mb-10"
-      >
-        <div className="flex items-center gap-3 mb-4">
-          <img
-            src="/icon.png"
-            alt="App"
-            className={`w-12 h-12 rounded-2xl object-cover shadow-xl border ${isLight ? 'border-blue-200 shadow-blue-500/20' : 'border-blue-500/30 shadow-blue-500/30'}`}
-          />
-          <div className="text-left">
-            <div className={`text-lg font-black tracking-tight leading-none ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+      {/* Top bar */}
+      <header className="h-16 shrink-0 border-b border-[var(--border-app)] bg-[var(--bg-header)] flex items-center justify-between px-5 gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-emerald-500/12 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+            <Boxes className="w-4.5 h-4.5" />
+          </div>
+          <div className="leading-tight min-w-0">
+            <div className="text-[13px] font-semibold tracking-tight truncate">Workspace Fiscal</div>
+            <div className="text-[10.5px] text-[var(--text-muted)] truncate">Hub fiscal desktop</div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden sm:flex items-center gap-1.5 mr-1 text-[11px] text-[var(--text-muted)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span>Ambiente local</span>
+          </div>
+          <div className="flex items-center p-0.5 rounded-lg border border-[var(--border-app)] bg-[var(--surface-inset)]">
+            <button
+              type="button"
+              onClick={() => updateSettings({ theme: 'light' })}
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                isLight ? 'bg-white text-amber-500 shadow-xs' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+              title="Tema claro"
+              aria-label="Ativar tema claro"
+            >
+              <Sun className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => updateSettings({ theme: 'dark' })}
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                !isLight ? 'bg-[#27272a] text-emerald-400 shadow-xs' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+              title="Tema escuro"
+              aria-label="Ativar tema escuro"
+            >
+              <Moon className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsSettingsOpen(true)}
+            className="p-2 rounded-lg border border-[var(--border-app)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            title="Configurações do sistema"
+            aria-label="Configurações do sistema"
+          >
+            <Settings className="w-4 h-4" />
+          </button>
+        </div>
+      </header>
+
+      {/* Main */}
+      <main className="flex-1 overflow-y-auto">
+        <div className="w-full max-w-6xl mx-auto px-5 md:px-7 py-7 md:py-8">
+          <div className="pd-fade-up">
+            <h1 className="text-[22px] md:text-[24px] font-semibold tracking-tight leading-tight">
               Workspace Fiscal
-            </div>
-            <div className={`text-[11px] font-medium tracking-widest uppercase ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
-              Hub • Ferramentas inteligentes
-            </div>
-          </div>
-        </div>
-
-        <h1 className={`text-3xl md:text-5xl font-black tracking-tight leading-none ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
-          Bem-vindo ao seu
-          <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 bg-clip-text text-transparent"> Hub Fiscal</span>
-        </h1>
-        <p className={`mt-3 max-w-2xl text-sm md:text-[15px] leading-relaxed ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-          Três ferramentas fiscais em um só hub: <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>NF View</b> para DANFE, <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>Depreciação</b> para controle patrimonial e <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>Buscador NF</b> para consulta e distribuição na SEFAZ e ADN NFS-e.
-        </p>
-
-        {/* Stats pill */}
-        {(docCount > 0 || folderCount > 0) && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3 }}
-            className={`mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border shadow-sm ${
-              isLight ? 'bg-white border-[#e2e8f0] text-[#475569]' : 'bg-white/5 border-white/10 text-[#d4d4d8] backdrop-blur'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{docCount} documentos</span>
-            <span className={isLight ? 'text-[#cbd5e1]' : 'text-white/20'}>•</span>
-            <span>{folderCount} pastas</span>
-          </motion.div>
-        )}
-      </motion.div>
-
-      {/* Cards Grid */}
-      <div className="relative z-10 w-full max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-        {/* Card NF View - Ativo */}
-        <motion.button
-          onClick={onOpenNFView}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.5, ease: 'easeOut' }}
-          whileHover={{ y: -6, scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
-          className="group text-left relative overflow-hidden rounded-[24px] p-[1px] cursor-pointer"
-          style={{
-            background: isLight
-              ? 'linear-gradient(135deg, #2563eb, #06b6d4, #7c3aed)'
-              : 'linear-gradient(135deg, #2563eb, #06b6d4, #7c3aed)',
-          }}
-        >
-          <div
-            className={`relative h-full rounded-[23px] p-6 md:p-7 flex flex-col overflow-hidden transition-colors ${
-              isLight ? 'bg-white' : 'bg-[#0f0f12]'
-            }`}
-          >
-            {/* Glow on hover */}
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-blue-500/15 via-cyan-500/10 to-violet-500/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-            {/* Badge */}
-            <div className="relative flex items-center justify-between mb-5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-bold tracking-widest uppercase shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                Disponível
-              </span>
-              <span className={`text-[10px] font-semibold px-2 py-1 rounded-full border ${isLight ? 'bg-[#eff6ff] border-blue-200 text-blue-700' : 'bg-blue-500/10 border-blue-500/20 text-blue-400'}`}>
-                NF-e • NFC-e • CT-e • NFS-e
-              </span>
-            </div>
-
-            {/* Icon */}
-            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/25 mb-5 group-hover:shadow-xl group-hover:shadow-blue-500/30 group-hover:scale-105 transition-all duration-300">
-              <FileText className="w-7 h-7" strokeWidth={2.2} />
-              <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white flex items-center justify-center shadow-md">
-                <Zap className="w-3.5 h-3.5 text-blue-600" />
-              </div>
-            </div>
-
-            <h3 className={`relative text-xl font-black tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
-              NF View
-              <span className="ml-2 text-xs font-bold px-1.5 py-0.5 rounded bg-blue-500 text-white align-middle">DANFE A4</span>
-            </h3>
-            <p className={`relative mt-2 text-sm leading-relaxed ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-              Visualize, converta e organize seus XMLs fiscais em <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>DANFE padrão SEFAZ</b>. Workspace com pastas, busca e impressão em lote.
+            </h1>
+            <p className="mt-1.5 text-[12.5px] text-[var(--text-secondary)]">
+              Command Center · Selecione um módulo ou pressione{' '}
+              <span className="pd-kbd align-middle">Ctrl K</span> para busca rápida
             </p>
+          </div>
 
-            {/* Features mini */}
-            <div className="relative mt-4 flex flex-wrap gap-1.5">
-              {[
-                { icon: Layers, label: 'Workspaces' },
-                { icon: Shield, label: 'Offline-first' },
-                { icon: Clock, label: 'Impressão A4' },
-              ].map((f) => (
-                <span
-                  key={f.label}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium border ${isLight ? 'bg-[#eff6ff] border-blue-200 text-blue-800' : 'bg-blue-500/10 border-blue-500/20 text-blue-300'}`}
+          {/* Global Search / Command Palette */}
+          <div ref={searchWrapRef} className="relative mt-5 pd-fade-up" style={{ animationDelay: '40ms' }}>
+            <div
+              className={`flex items-center gap-2.5 h-11 px-3.5 rounded-xl border bg-[var(--bg-card)] transition-colors ${
+                isSearchFocused
+                  ? 'border-emerald-500/60 ring-2 ring-emerald-500/15'
+                  : 'border-[var(--border-app)] hover:border-[var(--border-strong)]'
+              }`}
+            >
+              <Search className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onFocus={() => setIsSearchFocused(true)}
+                onKeyDown={handleSearchKeyDown}
+                placeholder="Buscar módulo, pasta, nota, chave de acesso, CNPJ ou valor..."
+                aria-label="Busca global do Workspace Fiscal"
+                className="flex-1 h-full bg-transparent border-none outline-none text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                  className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] cursor-pointer"
+                  aria-label="Limpar busca"
                 >
-                  <f.icon className="w-3 h-3" />
-                  {f.label}
-                </span>
-              ))}
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <span className="pd-kbd shrink-0">Ctrl K</span>
+              )}
             </div>
 
-            {/* CTA */}
-            <div className="relative mt-6 flex items-center gap-2 text-sm font-bold text-blue-600 group-hover:text-blue-500 transition-colors">
-              <span>Abrir NF View</span>
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center group-hover:translate-x-1 group-hover:bg-blue-500 transition-all">
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-              <span className={`ml-auto text-xs font-medium ${isLight ? 'text-[#94a3b8]' : 'text-[#71717a]'}`}>
-                Visualizador DANFE →
-              </span>
-            </div>
-          </div>
-        </motion.button>
-
-        {/* Card Depreciação - Novo */}
-        <motion.button
-          onClick={onOpenDepreciation}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.5, ease: 'easeOut' }}
-          whileHover={{ y: -6, scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
-          className="group text-left relative overflow-hidden rounded-[24px] p-[1px] cursor-pointer"
-          style={{
-            background: 'linear-gradient(135deg, #059669, #0d9488, #0891b2)',
-          }}
-        >
-          <div className={`relative h-full rounded-[23px] p-6 md:p-7 flex flex-col overflow-hidden transition-colors ${isLight ? 'bg-white' : 'bg-[#0f1412]'}`}>
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-cyan-500/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-            <div className="relative flex items-center justify-between mb-5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-bold tracking-widest uppercase shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                Disponível
-              </span>
-              <span className={`text-[10px] font-semibold px-2 py-1 rounded-full border ${isLight ? 'bg-[#f0fdf4] border-emerald-200 text-emerald-700' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'}`}>
-                Ativo • CSV • Auditoria
-              </span>
-            </div>
-
-            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/25 mb-5 group-hover:shadow-xl group-hover:scale-105 transition-all duration-300">
-              <TrendingDown className="w-7 h-7" strokeWidth={2.2} />
-              <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white flex items-center justify-center shadow-md">
-                <FileText className="w-3.5 h-3.5 text-emerald-600" />
+            {isSearchFocused && (
+              <div
+                role="listbox"
+                aria-label="Resultados da busca"
+                className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 rounded-xl border border-[var(--border-app)] bg-[var(--bg-card)] shadow-2xl shadow-black/40 overflow-hidden"
+              >
+                <div className="px-3 py-1.5 border-b border-[var(--border-app)] text-[10px] font-medium text-[var(--text-muted)] flex items-center justify-between">
+                  <span>{query.trim() ? 'Resultados' : 'Ações rápidas'}</span>
+                  <span className="normal-case font-normal tracking-normal flex items-center gap-1">
+                    <span className="pd-kbd">↑↓</span> navegar <span className="pd-kbd">Enter</span> abrir{' '}
+                    <span className="pd-kbd">Esc</span> fechar
+                  </span>
+                </div>
+                {results.length === 0 ? (
+                  <div className="px-3.5 py-5 text-xs text-[var(--text-muted)] text-center">
+                    Nenhum módulo, pasta ou nota encontrada para “{query.trim()}”.
+                  </div>
+                ) : (
+                  <div className="max-h-72 overflow-y-auto p-1">
+                    {results.map((item, index) => {
+                      const isActive = index === activeIndex;
+                      const isDoc = item.kind === 'document';
+                      const isFolder = item.kind === 'folder';
+                      const Icon =
+                        item.kind === 'module'
+                          ? item.icon
+                          : isFolder
+                          ? Folder
+                          : FileText;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isActive}
+                          onMouseEnter={() => setActiveIndex(index)}
+                          onClick={() => {
+                            item.run();
+                            setIsSearchFocused(false);
+                            setQuery('');
+                          }}
+                          className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer ${
+                            isActive ? 'bg-emerald-500/10' : 'hover:bg-[var(--surface-hover)]'
+                          }`}
+                        >
+                          <span
+                            className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                              isActive
+                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                                : 'border-[var(--border-app)] bg-[var(--surface-inset)] text-[var(--text-secondary)]'
+                            }`}
+                          >
+                            <Icon className="w-3.5 h-3.5" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[12.5px] font-medium text-[var(--text-primary)] truncate">
+                              {item.title}
+                            </span>
+                            <span className="block text-[11px] text-[var(--text-muted)] truncate">
+                              {item.subtitle}
+                            </span>
+                          </span>
+                          {item.meta && (
+                            <span className="mono-num text-[11px] text-[var(--text-secondary)] shrink-0">
+                              {item.meta}
+                            </span>
+                          )}
+                          {isDoc && (
+                            <span
+                              className={typeBadgeClass(
+                                documents.find((d) => `doc-${d.id}` === item.id)?.type
+                              )}
+                            >
+                              {documents.find((d) => `doc-${d.id}` === item.id)?.type || 'NF-e'}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-            </div>
-
-            <h3 className={`relative text-xl font-black tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
-              Depreciação
-              <span className="ml-2 text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-500 text-white align-middle">NOVO</span>
-            </h3>
-            <p className={`relative mt-2 text-sm leading-relaxed ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-              Controle patrimonial completo: <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>cálculo em centavos</b>, proporcional por dias, histórico e <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>CSV contábil</b> sem duplicidade.
-            </p>
-
-            <div className="relative mt-4 flex flex-wrap gap-1.5">
-              {[
-                { icon: Clock, label: 'Cálculo por Dia' },
-                { icon: FileText, label: 'CSV Contábil' },
-                { icon: Shield, label: 'Auditoria de Bens' },
-              ].map((f) => (
-                <span key={f.label} className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium border ${isLight ? 'bg-[#f0fdf4] border-emerald-200 text-emerald-800' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'}`}>
-                  <f.icon className="w-3 h-3" />
-                  {f.label}
-                </span>
-              ))}
-            </div>
-
-            <div className="relative mt-6 flex items-center gap-2 text-sm font-bold text-emerald-600 group-hover:text-emerald-500 transition-colors">
-              <span>Abrir Depreciação</span>
-              <span className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center group-hover:translate-x-1 group-hover:bg-emerald-500 transition-all">
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-              <span className={`ml-auto text-xs font-medium ${isLight ? 'text-[#94a3b8]' : 'text-[#71717a]'}`}>Controle patrimonial →</span>
-            </div>
+            )}
           </div>
-        </motion.button>
 
-        {/* Card Buscador NF - Terceiro Módulo */}
-        <motion.button
-          onClick={onOpenBuscador}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.5, ease: 'easeOut' }}
-          whileHover={{ y: -6, scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
-          className="group text-left relative overflow-hidden rounded-[24px] p-[1px] cursor-pointer"
-          style={{
-            background: 'linear-gradient(135deg, #7c3aed, #9333ea, #c026d3)',
-          }}
-        >
-          <div className={`relative h-full rounded-[23px] p-6 md:p-7 flex flex-col overflow-hidden transition-colors ${isLight ? 'bg-white' : 'bg-[#120f17]'}`}>
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-purple-500/15 via-fuchsia-500/10 to-violet-500/15 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-500/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-            <div className="relative flex items-center justify-between mb-5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-bold tracking-widest uppercase shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                Disponível
+          {/* Module cards */}
+          <section aria-label="Módulos" className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button
+              type="button"
+              onClick={onOpenNFView}
+              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
+              style={{ animationDelay: '80ms' }}
+            >
+              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+                <FileSearch className="w-4.5 h-4.5" />
               </span>
-              <span className={`text-[10px] font-semibold px-2 py-1 rounded-full border ${isLight ? 'bg-[#faf5ff] border-purple-200 text-purple-700' : 'bg-purple-500/10 border-purple-500/20 text-purple-400'}`}>
-                SEFAZ • ADN • NFS-e
+              <span className="mt-4 text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
+                NF View
               </span>
-            </div>
-
-            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/25 mb-5 group-hover:shadow-xl group-hover:scale-105 transition-all duration-300">
-              <Search className="w-7 h-7" strokeWidth={2.2} />
-              <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white flex items-center justify-center shadow-md">
-                <Building2 className="w-3.5 h-3.5 text-purple-600" />
-              </div>
-            </div>
-
-            <h3 className={`relative text-xl font-black tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
-              Buscador NF
-              <span className="ml-2 text-xs font-bold px-1.5 py-0.5 rounded bg-purple-600 text-white align-middle">SEFAZ & ADN</span>
-            </h3>
-            <p className={`relative mt-2 text-sm leading-relaxed ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-              Consulte e sincronize documentos fiscais diretamente da <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>SEFAZ Nacional</b> e <b className={isLight ? 'text-[#0f172a]' : 'text-white'}>ADN / SEFIN (NFS-e)</b> com certificados A1 e controle inteligente de NSU.
-            </p>
-
-            <div className="relative mt-4 flex flex-wrap gap-1.5">
-              {[
-                { icon: Shield, label: 'Certificados A1' },
-                { icon: Layers, label: 'NF-e, CT-e e NFS-e' },
-                { icon: Clock, label: 'Controle NSU' },
-              ].map((f) => (
-                <span key={f.label} className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium border ${isLight ? 'bg-[#faf5ff] border-purple-200 text-purple-800' : 'bg-purple-500/10 border-purple-500/20 text-purple-300'}`}>
-                  <f.icon className="w-3 h-3" />
-                  {f.label}
+              <span className="mt-1 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                Visualização, auditoria e organização de XMLs fiscais (NF-e, CT-e, NFS-e).
+              </span>
+              <span className="mt-3 mono-num text-[11.5px] text-emerald-400">
+                {docCount.toLocaleString('pt-BR')} XMLs indexados
+                <span className="text-[var(--text-muted)]"> · </span>
+                {folderCount} {folderCount === 1 ? 'pasta' : 'pastas'}
+              </span>
+              <span className="mt-4 pt-3 border-t border-[var(--border-app)] flex items-center justify-end">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
+                  Gerenciar XMLs
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
-              ))}
-            </div>
-
-            <div className="relative mt-6 flex items-center gap-2 text-sm font-bold text-purple-600 group-hover:text-purple-500 transition-colors">
-              <span>Abrir Buscador NF</span>
-              <span className="w-7 h-7 rounded-full bg-purple-600 text-white flex items-center justify-center group-hover:translate-x-1 group-hover:bg-purple-500 transition-all">
-                <ArrowRight className="w-3.5 h-3.5" />
               </span>
-              <span className={`ml-auto text-xs font-medium ${isLight ? 'text-[#94a3b8]' : 'text-[#71717a]'}`}>Consulta SEFAZ & ADN →</span>
-            </div>
-          </div>
-        </motion.button>
-      </div>
+            </button>
 
-      {/* Footer */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className={`relative z-10 mt-10 flex flex-col items-center gap-2 text-xs ${isLight ? 'text-[#94a3b8]' : 'text-[#71717a]'}`}
-      >
-        <div className="flex items-center gap-2">
-          <span>Desenvolvido por</span>
-          <span className={`font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>Café — Sistemas & Softwares</span>
-          <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${isLight ? 'bg-white border-[#e2e8f0] text-[#475569]' : 'bg-white/5 border-white/10 text-[#a1a1aa]'}`}>v3.0</span>
+            <button
+              type="button"
+              onClick={onOpenDepreciation}
+              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
+              style={{ animationDelay: '120ms' }}
+            >
+              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+                <TrendingDown className="w-4.5 h-4.5" />
+              </span>
+              <span className="mt-4 text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
+                Depreciação Fiscal
+              </span>
+              <span className="mt-1 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                Controle patrimonial e cálculo de quotas lineares em centavos.
+              </span>
+              <span className="mt-3 mono-num text-[11.5px] text-emerald-400">
+                {assetCount} {assetCount === 1 ? 'bem' : 'bens'} cadastrados
+                <span className="text-[var(--text-muted)]"> · </span>
+                {assetsAcquisitionTotal > 0 ? `${formatBRL(assetsAcquisitionTotal)} em aquisição` : `${companyCount} empresas`}
+              </span>
+              <span className="mt-4 pt-3 border-t border-[var(--border-app)] flex items-center justify-end">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
+                  Calcular Quotas
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenBuscador}
+              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
+              style={{ animationDelay: '160ms' }}
+            >
+              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+                <Radar className="w-4.5 h-4.5" />
+              </span>
+              <span className="mt-4 text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
+                Buscador NF
+              </span>
+              <span className="mt-1 text-[12px] leading-relaxed text-[var(--text-secondary)]">
+                Distribuição automática SEFAZ e consulta NFS-e Nacional.
+              </span>
+              <span className="mt-3 mono-num text-[11.5px] text-emerald-400">
+                {companyCount} {companyCount === 1 ? 'empresa' : 'empresas'}
+                <span className="text-[var(--text-muted)]"> · </span>
+                NF-e · CT-e · NFS-e
+              </span>
+              <span className="mt-4 pt-3 border-t border-[var(--border-app)] flex items-center justify-end">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
+                  Consultar SEFAZ
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </span>
+            </button>
+          </section>
+
+          {/* Recent activity */}
+          <section aria-label="Atividade recente" className="mt-8 pd-fade-up" style={{ animationDelay: '200ms' }}>
+            <div className="flex items-center justify-between mb-2.5">
+              <h2 className="text-[13px] font-semibold tracking-tight text-[var(--text-primary)]">
+                Atividade recente
+              </h2>
+              {(docCount > 0 || folderCount > 0) && (
+                <button
+                  type="button"
+                  onClick={onOpenNFView}
+                  className="text-[11.5px] font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                >
+                  Ver no NF View
+                </button>
+              )}
+            </div>
+
+            <div className="rounded-xl border border-[var(--border-app)] bg-[var(--bg-card)] overflow-hidden">
+              {!hasActivity ? (
+                <div className="px-5 py-8 text-center">
+                  <p className="text-[12.5px] font-medium text-[var(--text-primary)]">
+                    Nenhuma atividade registrada ainda
+                  </p>
+                  <p className="mt-1 text-[11.5px] text-[var(--text-muted)]">
+                    Importe XMLs no NF View para acompanhar pastas e documentos recentes aqui.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={onOpenNFView}
+                    className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#047857] hover:bg-[#059669] text-white text-[11.5px] font-semibold transition-colors cursor-pointer"
+                  >
+                    Abrir NF View
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <ul className="divide-y divide-[var(--border-app)]">
+                  {recentDocs.map((doc) => (
+                    <li key={doc.id}>
+                      <button
+                        type="button"
+                        onClick={() => openDocument(doc)}
+                        className="w-full grid grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_auto_auto_auto] items-center gap-3 px-4 py-2.5 text-left hover:bg-[var(--surface-hover)]/60 transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <FileText className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                          <span className="truncate text-[12px] font-medium text-[var(--text-primary)]">
+                            {doc.type || 'NF-e'} {doc.number || 'S/N'}
+                          </span>
+                        </span>
+                        <span className="truncate text-[11.5px] text-[var(--text-secondary)]">
+                          {doc.issuerName || doc.recipientName || 'Documento fiscal'}
+                        </span>
+                        <span className="mono-num text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+                          {formatDateShort(doc.issueDate)}
+                        </span>
+                        <span className="mono-num text-[11.5px] font-semibold text-emerald-400 whitespace-nowrap text-right min-w-[92px]">
+                          {doc.totalAmount ? formatBRL(doc.totalAmount) : '—'}
+                        </span>
+                        <span className={typeBadgeClass(doc.type)}>{doc.type || 'NF-e'}</span>
+                      </button>
+                    </li>
+                  ))}
+                  {recentFolders.map((folder) => (
+                    <li key={`folder-${folder.id}`}>
+                      <button
+                        type="button"
+                        onClick={() => openFolder(folder)}
+                        className="w-full grid grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_auto_auto_auto] items-center gap-3 px-4 py-2.5 text-left hover:bg-[var(--surface-hover)]/60 transition-colors cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <FolderOpen className="w-3.5 h-3.5 text-amber-400/80 shrink-0" />
+                          <span className="truncate text-[12px] font-medium text-[var(--text-primary)]">
+                            {folder.name}
+                          </span>
+                        </span>
+                        <span className="truncate text-[11.5px] text-[var(--text-secondary)]">
+                          Pasta do workspace
+                        </span>
+                        <span className="mono-num text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+                          {formatDateShort(folder.updatedAt)}
+                        </span>
+                        <span className="mono-num text-[11.5px] text-[var(--text-secondary)] whitespace-nowrap text-right min-w-[92px]">
+                          {folder.count !== undefined ? `${folder.count} docs` : '—'}
+                        </span>
+                        <span className="pd-badge pd-badge-neutral">Pasta</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
         </div>
-        <div className={`text-[11px] ${isLight ? 'text-[#cbd5e1]' : 'text-[#52525b]'}`}>
-          Dica: use <b>Ctrl+K</b> para busca rápida • Arraste XMLs para importar
+      </main>
+
+      {/* Status bar 24px */}
+      <footer className="h-6 shrink-0 border-t border-[var(--border-app)] bg-[#09090b] flex items-center justify-between px-3.5 text-[10.5px] text-[var(--text-muted)]">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="flex items-center gap-1.5 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span>Workspace local</span>
+          </span>
+          <span className="opacity-40">|</span>
+          <span className="hidden sm:inline shrink-0">SQLite WAL</span>
+          <span className="hidden sm:inline opacity-40">|</span>
+          <span className="mono-num truncate">
+            {docCount} {docCount === 1 ? 'documento' : 'documentos'} · {folderCount}{' '}
+            {folderCount === 1 ? 'pasta' : 'pastas'}
+          </span>
         </div>
-      </motion.div>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <span className="hidden md:inline">Atalhos: <span className="pd-kbd">Ctrl K</span> busca</span>
+          <span className="opacity-40 hidden md:inline">|</span>
+          <span className="mono-num">v{CURRENT_APP_VERSION}</span>
+        </div>
+      </footer>
     </div>
-    </>
   );
 }

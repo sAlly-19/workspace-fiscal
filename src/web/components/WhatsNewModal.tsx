@@ -87,7 +87,7 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
           transition={{ duration: 0.25, ease: 'easeOut' }}
           className={`w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border flex flex-col max-h-[90vh] ${
             isLight
-              ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+              ? 'bg-white border-[#d4d4d8] text-[#09090b]'
               : 'bg-[#18181b] border-[#3f3f46] text-white'
           }`}
         >
@@ -95,24 +95,24 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
           <div
             className={`px-6 py-5 border-b flex items-center justify-between ${
               isLight
-                ? 'bg-gradient-to-r from-purple-50 via-indigo-50/50 to-white border-[#e2e8f0]'
-                : 'bg-gradient-to-r from-purple-900/30 via-indigo-900/20 to-[#18181b] border-[#27272a]'
+                ? 'bg-[#fafafa] border-[#e4e4e7]'
+                : 'bg-[#141417] border-[#27272a]'
             }`}
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-purple-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
+              <div className="w-10 h-10 rounded-xl bg-[#047857] flex items-center justify-center text-white">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-extrabold text-base tracking-tight">
-                    Novidades da Versão
+                  <h2 className="font-semibold text-base tracking-tight">
+                    Novidades da versão
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-purple-600 text-white shadow-xs tracking-wide">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                     v{CURRENT_APP_VERSION}
                   </span>
                 </div>
-                <p className={`text-xs mt-0.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                <p className={`text-xs mt-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   Confira os novos recursos, correções e melhorias disponíveis para seu fluxo fiscal.
                 </p>
               </div>
@@ -120,7 +120,7 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
             <button
               onClick={handleClose}
               className={`p-2 rounded-xl transition-colors cursor-pointer ${
-                isLight ? 'hover:bg-[#e2e8f0] text-[#64748b]' : 'hover:bg-white/10 text-[#a1a1aa]'
+                isLight ? 'hover:bg-[#e4e4e7] text-[#71717a]' : 'hover:bg-white/10 text-[#a1a1aa]'
               }`}
               title="Fechar"
             >
@@ -131,20 +131,20 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
           {/* Abas de Navegação entre Versões */}
           <div
             className={`px-6 py-2.5 border-b flex items-center justify-between gap-3 ${
-              isLight ? 'bg-slate-50 border-[#e2e8f0]' : 'bg-[#141418] border-[#27272a]'
+              isLight ? 'bg-slate-50 border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
             }`}
           >
             <div className="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full">
-              <span className={`text-[11px] font-bold mr-1 uppercase tracking-wider shrink-0 ${isLight ? 'text-slate-500' : 'text-zinc-500'}`}>
+              <span className={`text-[11px] font-bold mr-1 shrink-0 ${isLight ? 'text-slate-500' : 'text-zinc-500'}`}>
                 Versão:
               </span>
               {WHATS_NEW_VERSIONS.map((v) => (
                 <button
                   key={v.id}
                   onClick={() => setActiveVersion(v.id)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     activeVersion === v.id
-                      ? 'bg-purple-600 text-white shadow-xs'
+                      ? 'bg-[#047857] text-white'
                       : isLight
                         ? 'bg-white hover:bg-slate-200 text-slate-700 border border-slate-200'
                         : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700'
@@ -174,10 +174,10 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
           {/* Footer */}
           <div
             className={`px-6 py-4 border-t flex items-center justify-between gap-3 shrink-0 ${
-              isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+              isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
             }`}
           >
-            <div className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+            <div className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
               Este aviso é exibido apenas uma vez por atualização.
             </div>
             <button

@@ -16,13 +16,12 @@ export function DanfeView({ doc, theme }: DanfeViewProps) {
     return <DanfeNFCe doc={doc} />;
   }
   if (docType === 'CTE') {
-    return <DanfeDACTE doc={doc} />;
+    return <DanfeDACTE doc={doc} theme={theme} />;
   }
   if (docType === 'NFSE' || docType === 'NFS-E' || docType === 'NFS_E') {
-    return <DanfeNFSe doc={doc} />;
+    return <DanfeNFSe doc={doc} theme={theme} />;
   }
 
   // NF-e → Padrão SEFAZ DANFE Oficial
   return <DanfeNFeView doc={doc} theme={theme} />;
 }
-

@@ -79,7 +79,7 @@ export function CompetencePicker({ value, onChange, isLight = false, min, max, l
         aria-label="Competência anterior"
         className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
           isLight
-            ? 'bg-white border-[#cbd5e1] hover:bg-[#f1f5f9] text-[#475569]'
+            ? 'bg-white border-[#d4d4d8] hover:bg-[#f4f4f5] text-[#52525b]'
             : 'bg-[#18181b] border-[#27272a] hover:bg-[#27272a] text-[#a1a1aa] hover:text-white'
         }`}
       >
@@ -92,7 +92,7 @@ export function CompetencePicker({ value, onChange, isLight = false, min, max, l
           onClick={() => setShowPicker((v) => !v)}
           className={`px-3 py-1.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${
             isLight
-              ? 'bg-white border-[#cbd5e1] hover:bg-[#f1f5f9] text-[#0f172a]'
+              ? 'bg-white border-[#d4d4d8] hover:bg-[#f4f4f5] text-[#09090b]'
               : 'bg-[#18181b] border-[#3f3f46] hover:bg-[#27272a] text-white'
           }`}
         >
@@ -111,7 +111,7 @@ export function CompetencePicker({ value, onChange, isLight = false, min, max, l
               exit={{ opacity: 0, y: -4, scale: 0.95 }}
               transition={{ duration: 0.12 }}
               className={`absolute top-full mt-1 left-0 z-50 rounded-xl shadow-2xl border p-3 w-[260px] ${
-                isLight ? 'bg-white border-[#cbd5e1]' : 'bg-[#18181b] border-[#3f3f46]'
+                isLight ? 'bg-white border-[#d4d4d8]' : 'bg-[#18181b] border-[#3f3f46]'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
@@ -119,19 +119,19 @@ export function CompetencePicker({ value, onChange, isLight = false, min, max, l
                   type="button"
                   onClick={() => setViewYear((y) => Math.max(minY, y - 1))}
                   className={`p-1 rounded cursor-pointer ${
-                    isLight ? 'hover:bg-[#e2e8f0] text-[#64748b]' : 'hover:bg-white/10 text-[#a1a1aa]'
+                    isLight ? 'hover:bg-[#e4e4e7] text-[#71717a]' : 'hover:bg-white/10 text-[#a1a1aa]'
                   }`}
                 >
                   <ChevronLeft className="w-3 h-3" />
                 </button>
-                <span className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+                <span className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                   {viewYear}
                 </span>
                 <button
                   type="button"
                   onClick={() => setViewYear((y) => Math.min(maxY, y + 1))}
                   className={`p-1 rounded cursor-pointer ${
-                    isLight ? 'hover:bg-[#e2e8f0] text-[#64748b]' : 'hover:bg-white/10 text-[#a1a1aa]'
+                    isLight ? 'hover:bg-[#e4e4e7] text-[#71717a]' : 'hover:bg-white/10 text-[#a1a1aa]'
                   }`}
                 >
                   <ChevronRight className="w-3 h-3" />
@@ -152,7 +152,7 @@ export function CompetencePicker({ value, onChange, isLight = false, min, max, l
                         isCurrent
                           ? 'bg-blue-600 text-white'
                           : isLight
-                            ? 'text-[#475569] hover:bg-[#f1f5f9] hover:text-blue-700'
+                            ? 'text-[#52525b] hover:bg-[#f4f4f5] hover:text-blue-700'
                             : 'text-[#a1a1aa] hover:bg-white/10 hover:text-white'
                       }`}
                     >
@@ -172,7 +172,7 @@ export function CompetencePicker({ value, onChange, isLight = false, min, max, l
         aria-label="Próxima competência"
         className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
           isLight
-            ? 'bg-white border-[#cbd5e1] hover:bg-[#f1f5f9] text-[#475569]'
+            ? 'bg-white border-[#d4d4d8] hover:bg-[#f4f4f5] text-[#52525b]'
             : 'bg-[#18181b] border-[#27272a] hover:bg-[#27272a] text-[#a1a1aa] hover:text-white'
         }`}
       >

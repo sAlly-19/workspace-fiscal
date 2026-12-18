@@ -55,7 +55,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
                 <h2 className="text-base font-bold text-[var(--text-primary)]">
                   NFS-e Nacional nº {doc.document_number || '—'}
                 </h2>
-                <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-purple-400">
+                <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium text-purple-400">
                   Série {doc.series || '—'}
                 </span>
               </div>
@@ -75,7 +75,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
         <div className="flex-1 space-y-5 overflow-y-auto p-6 text-xs">
           {/* Chave de Acesso de 50 dígitos */}
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-workspace)] p-3.5">
-            <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="mb-1 text-[10px] font-medium text-[var(--text-muted)]">
               Chave de Acesso (50 dígitos)
             </div>
             <div className="flex items-center justify-between gap-2">
@@ -97,7 +97,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Prestador */}
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-workspace)] p-4 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="flex items-center gap-1.5 text-[10px] font-medium text-[var(--text-muted)]">
                 <Building className="h-3.5 w-3.5" />
                 <span>Prestador de Serviços</span>
               </div>
@@ -111,7 +111,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
 
             {/* Tomador */}
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-workspace)] p-4 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="flex items-center gap-1.5 text-[10px] font-medium text-[var(--text-muted)]">
                 <Building className="h-3.5 w-3.5" />
                 <span>Tomador de Serviços</span>
               </div>
@@ -127,7 +127,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
           {/* Valores, Datas e Situação */}
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-workspace)] p-3">
-              <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-[var(--text-muted)]">
                 <Calendar className="h-3 w-3" />
                 <span>Emissão</span>
               </div>
@@ -135,7 +135,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
             </div>
 
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-workspace)] p-3">
-              <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-[var(--text-muted)]">
                 <DollarSign className="h-3 w-3" />
                 <span>Valor Total</span>
               </div>
@@ -143,7 +143,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
             </div>
 
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-workspace)] p-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="text-[10px] font-medium text-[var(--text-muted)]">
                 Situação Fiscal
               </div>
               <div className="mt-1">
@@ -183,7 +183,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
           {/* Timeline de Eventos */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+              <h3 className="text-xs font-medium text-[var(--text-primary)]">
                 Eventos Vinculados ({events.length})
               </h3>
               {eventsLoading && <span className="text-[10px] text-[var(--text-muted)]">Carregando eventos...</span>}

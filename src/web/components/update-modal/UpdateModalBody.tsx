@@ -30,7 +30,7 @@ export function UpdateModalBody({
       {status === 'checking' && (
         <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
           <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
-          <p className={`${isLight ? 'text-[#475569]' : 'text-[#d4d4d8]'}`}>
+          <p className={`${isLight ? 'text-[#52525b]' : 'text-[#d4d4d8]'}`}>
             Conectando ao GitHub para verificar novas versões...
           </p>
         </div>
@@ -44,7 +44,7 @@ export function UpdateModalBody({
           </div>
           <div>
             <h4 className="font-bold text-sm">Tudo em dia!</h4>
-            <p className={`text-xs mt-1 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+            <p className={`text-xs mt-1 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
               Você está rodando a versão <b>v{updateInfo?.currentVersion || '3.0.0'}</b> do Workspace Fiscal.
             </p>
           </div>
@@ -57,11 +57,11 @@ export function UpdateModalBody({
           {/* Version Transition Badge */}
           <div
             className={`p-3 rounded-xl border flex items-center justify-between ${
-              isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+              isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
             }`}
           >
             <div>
-              <span className={`text-[11px] font-medium ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+              <span className={`text-[11px] font-medium ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                 Versão instalada
               </span>
               <div className="font-bold text-sm">v{updateInfo.currentVersion}</div>
@@ -70,7 +70,7 @@ export function UpdateModalBody({
               <ArrowRight className="w-5 h-5" />
             </div>
             <div className="text-right">
-              <span className={`text-[11px] font-medium ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+              <span className={`text-[11px] font-medium ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                 Nova versão
               </span>
               <div className="font-bold text-sm text-blue-500">v{updateInfo.version}</div>
@@ -106,15 +106,15 @@ export function UpdateModalBody({
           {updateInfo.releaseNotes && (
             <div>
               <label
-                className={`text-xs font-bold uppercase tracking-wider block mb-1.5 ${
-                  isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'
+                className={`text-xs font-medium block mb-1.5 ${
+                  isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'
                 }`}
               >
                 O que há de novo:
               </label>
               <div
                 className={`p-3.5 rounded-xl border max-h-52 overflow-y-auto ${
-                  isLight ? 'bg-[#f8fafc] border-[#cbd5e1]' : 'bg-[#09090b] border-[#27272a]'
+                  isLight ? 'bg-[#fafafa] border-[#d4d4d8]' : 'bg-[#09090b] border-[#27272a]'
                 }`}
               >
                 <ReleaseNotesRenderer content={updateInfo.releaseNotes} isLight={isLight} />
@@ -158,7 +158,7 @@ export function UpdateModalBody({
             </span>
           </div>
 
-          <p className={`text-[11px] mt-2 ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+          <p className={`text-[11px] mt-2 ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
             O download está sendo executado internamente. Você pode continuar trabalhando enquanto o processo finaliza.
           </p>
         </div>
@@ -182,7 +182,7 @@ export function UpdateModalBody({
               </p>
             </div>
           </div>
-          <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+          <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
             Se você escolher "Depois", o arquivo baixado permanecerá guardado e você poderá atualizar quando desejar.
           </p>
         </div>
@@ -193,7 +193,7 @@ export function UpdateModalBody({
         <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
           <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
           <h4 className="font-bold text-sm">Preparando para reiniciar...</h4>
-          <p className={`text-xs ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+          <p className={`text-xs ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
             O Workspace Fiscal será encerrado para que o instalador NSIS conclua a atualização.
           </p>
         </div>

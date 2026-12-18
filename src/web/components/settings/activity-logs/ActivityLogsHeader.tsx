@@ -112,10 +112,10 @@ export function ActivityLogsHeader({
           }`}
         >
           <div>
-            <span className={`text-[10px] font-bold uppercase tracking-wider ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
+            <span className={`text-[10px] font-medium ${isLight ? 'text-slate-500' : 'text-zinc-400'}`}>
               Total Registros
             </span>
-            <div className={`text-base font-black ${isLight ? 'text-slate-900' : 'text-white'}`}>
+            <div className={`text-base font-semibold mono-num ${isLight ? 'text-slate-900' : 'text-white'}`}>
               {stats.total.toLocaleString('pt-BR')}
             </div>
           </div>
@@ -131,10 +131,10 @@ export function ActivityLogsHeader({
           }`}
         >
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500">
+            <span className="text-[10px] font-medium text-emerald-500">
               Sucessos
             </span>
-            <div className="text-base font-black text-emerald-400">
+            <div className="text-base font-semibold mono-num text-emerald-400">
               {stats.successCount.toLocaleString('pt-BR')}
             </div>
           </div>
@@ -150,10 +150,10 @@ export function ActivityLogsHeader({
           }`}
         >
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-red-500">
+            <span className="text-[10px] font-medium text-red-500">
               Falhas / Erros
             </span>
-            <div className="text-base font-black text-red-400">
+            <div className="text-base font-semibold mono-num text-red-400">
               {stats.errorCount.toLocaleString('pt-BR')}
             </div>
           </div>
@@ -169,10 +169,10 @@ export function ActivityLogsHeader({
           }`}
         >
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-500">
+            <span className="text-[10px] font-medium text-amber-500">
               Avisos
             </span>
-            <div className="text-base font-black text-amber-400">
+            <div className="text-base font-semibold mono-num text-amber-400">
               {stats.warnCount.toLocaleString('pt-BR')}
             </div>
           </div>

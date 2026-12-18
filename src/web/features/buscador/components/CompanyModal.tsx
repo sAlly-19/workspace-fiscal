@@ -221,7 +221,7 @@ export const CompanyModal: React.FC<CompanyModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded bg-[var(--primary)] px-4 py-2 font-semibold text-white shadow-xs transition hover:bg-[var(--primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-50 cursor-pointer"
+              className="rounded bg-[#047857] px-4 py-2 font-semibold text-white shadow-xs transition hover:bg-[#059669] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? 'Salvando...' : 'Salvar Empresa'}
             </button>

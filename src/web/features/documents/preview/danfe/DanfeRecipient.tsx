@@ -1,3 +1,5 @@
+import { CARD_CLASS, FIELD_LABEL_CLASS, FIELD_VALUE_CLASS } from '../shared/document-styles';
+
 export interface DanfeRecipientProps {
   recipientName: string;
   recipientDoc: string;
@@ -12,6 +14,8 @@ export interface DanfeRecipientProps {
   recipientIE: string;
   exitTimeStr: string;
 }
+
+const CELL = 'border-r border-zinc-200 px-3 py-2 last:border-r-0';
 
 export function DanfeRecipient({
   recipientName,
@@ -28,65 +32,76 @@ export function DanfeRecipient({
   exitTimeStr,
 }: DanfeRecipientProps) {
   return (
-    <>
-      <div className="text-[8px] font-black uppercase text-black mb-0.5">DESTINATÁRIO / REMETENTE</div>
-      <div className="border border-black mb-1.5 text-[8px]">
-        <div className="flex border-b border-black">
-          <div className="w-[60%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">NOME / RAZÃO SOCIAL</div>
-            <div className="font-black uppercase">{recipientName}</div>
-          </div>
-          <div className="w-[25%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">CNPJ / CPF</div>
-            <div className="font-black font-mono">{recipientDoc}</div>
-          </div>
-          <div className="w-[15%] p-1">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">DATA DA EMISSÃO</div>
-            <div className="font-bold">{issueDateStr}</div>
-          </div>
-        </div>
-        <div className="flex border-b border-black">
-          <div className="w-[45%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">ENDEREÇO</div>
-            <div className="font-bold uppercase">{recipientStreet}</div>
-          </div>
-          <div className="w-[25%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">BAIRRO / DISTRITO</div>
-            <div className="font-bold uppercase">{recipientBairro}</div>
-          </div>
-          <div className="w-[15%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">CEP</div>
-            <div className="font-bold font-mono">{recipientCep}</div>
-          </div>
-          <div className="w-[15%] p-1">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">DATA DA SAÍDA/ENTRADA</div>
-            <div className="font-bold">{exitDateStr}</div>
-          </div>
-        </div>
+    <section className="mb-3 last:mb-0">
+      <h3 className="mb-1.5 text-[9px] font-bold uppercase leading-none tracking-[0.09em] text-zinc-900">
+        Destinatário / Remetente
+      </h3>
+      <div className={`${CARD_CLASS} divide-y divide-zinc-200 text-[8px]`}>
         <div className="flex">
-          <div className="w-[35%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">MUNICÍPIO</div>
-            <div className="font-bold uppercase">{recipientCity}</div>
+          <div className={`${CELL} w-[60%]`}>
+            <div className={FIELD_LABEL_CLASS}>Nome / Razão social</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5 uppercase`}>{recipientName}</div>
           </div>
-          <div className="w-[8%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">UF</div>
-            <div className="font-bold uppercase">{recipientState}</div>
+          <div className={`${CELL} w-[25%]`}>
+            <div className={FIELD_LABEL_CLASS}>CNPJ / CPF</div>
+            <div className="mt-0.5 break-all font-mono text-[8.5px] font-semibold leading-snug text-zinc-900">
+              {recipientDoc}
+            </div>
           </div>
-          <div className="w-[22%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">FONE / FAX</div>
-            <div className="font-bold font-mono">{recipientPhone}</div>
+          <div className={`${CELL} w-[15%]`}>
+            <div className={FIELD_LABEL_CLASS}>Data da emissão</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5`}>{issueDateStr}</div>
           </div>
-          <div className="w-[20%] p-1 border-r border-black">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">INSCRIÇÃO ESTADUAL</div>
-            <div className="font-bold font-mono">{recipientIE}</div>
+        </div>
+
+        <div className="flex">
+          <div className={`${CELL} w-[45%]`}>
+            <div className={FIELD_LABEL_CLASS}>Endereço</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5 uppercase`}>{recipientStreet}</div>
           </div>
-          <div className="w-[15%] p-1">
-            <div className="text-[7px] text-gray-600 font-bold uppercase">HORA DA SAÍDA/ENTRADA</div>
-            <div className="font-bold">{exitTimeStr}</div>
+          <div className={`${CELL} w-[25%]`}>
+            <div className={FIELD_LABEL_CLASS}>Bairro / Distrito</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5 uppercase`}>{recipientBairro}</div>
+          </div>
+          <div className={`${CELL} w-[15%]`}>
+            <div className={FIELD_LABEL_CLASS}>CEP</div>
+            <div className="mt-0.5 font-mono text-[8.5px] font-semibold leading-snug text-zinc-900">
+              {recipientCep}
+            </div>
+          </div>
+          <div className={`${CELL} w-[15%]`}>
+            <div className={FIELD_LABEL_CLASS}>Data da saída/entrada</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5`}>{exitDateStr}</div>
+          </div>
+        </div>
+
+        <div className="flex">
+          <div className={`${CELL} w-[35%]`}>
+            <div className={FIELD_LABEL_CLASS}>Município</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5 uppercase`}>{recipientCity}</div>
+          </div>
+          <div className={`${CELL} w-[8%]`}>
+            <div className={FIELD_LABEL_CLASS}>UF</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5 uppercase`}>{recipientState}</div>
+          </div>
+          <div className={`${CELL} w-[22%]`}>
+            <div className={FIELD_LABEL_CLASS}>Fone / Fax</div>
+            <div className="mt-0.5 font-mono text-[8.5px] font-semibold leading-snug text-zinc-900">
+              {recipientPhone}
+            </div>
+          </div>
+          <div className={`${CELL} w-[20%]`}>
+            <div className={FIELD_LABEL_CLASS}>Inscrição estadual</div>
+            <div className="mt-0.5 break-all font-mono text-[8.5px] font-semibold leading-snug text-zinc-900">
+              {recipientIE}
+            </div>
+          </div>
+          <div className={`${CELL} w-[15%]`}>
+            <div className={FIELD_LABEL_CLASS}>Hora da saída/entrada</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5`}>{exitTimeStr}</div>
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 }
-

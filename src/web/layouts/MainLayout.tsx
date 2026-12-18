@@ -14,8 +14,23 @@ import { DocumentListPane } from '../features/documents/workspace/DocumentListPa
 import { DocumentPreviewEmptyState } from '../features/documents/workspace/DocumentPreviewEmptyState';
 import { DepreciateDocumentModal } from '../features/documents/modals/DepreciateDocumentModal';
 import { isUnidentifiedDocument } from '../features/documents/workspace/unidentified-documents.utils';
+import type { SettingsTabType } from '../components/SettingsModal';
 
-export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
+interface MainLayoutProps {
+  onBackToHome?: () => void;
+  onNavigateDepreciation?: () => void;
+  onNavigateBuscador?: () => void;
+  onOpenSettingsTab?: (tab: SettingsTabType) => void;
+  settingsInitialTab?: SettingsTabType;
+}
+
+export function MainLayout({
+  onBackToHome,
+  onNavigateDepreciation,
+  onNavigateBuscador,
+  onOpenSettingsTab,
+  settingsInitialTab = 'general',
+}: MainLayoutProps) {
   const {
     folders,
     documents,
@@ -113,8 +128,8 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
   const [isConfirmLoading, setIsConfirmLoading] = useState(false);
 
   // Resizable sidebar states
-  const [treeWidth, setTreeWidth] = useState(250);
-  const [listWidth, setListWidth] = useState(330);
+  const [treeWidth, setTreeWidth] = useState(220);
+  const [listWidth, setListWidth] = useState(320);
   const [isTreeCollapsed, setIsTreeCollapsed] = useState(false);
 
   const isResizingTreeRef = useRef(false);
@@ -187,7 +202,7 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
 
     const onMouseMove = (e: MouseEvent) => {
       if (!isResizingTreeRef.current) return;
-      setTreeWidth(Math.max(180, Math.min(450, e.clientX)));
+      setTreeWidth(Math.max(180, Math.min(420, e.clientX)));
     };
 
     const onMouseUp = () => {
@@ -211,7 +226,7 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
       if (!isResizingListRef.current) return;
       const effectiveTreeWidth = isTreeCollapsed ? 0 : treeWidth;
       const newWidth = e.clientX - effectiveTreeWidth;
-      setListWidth(Math.max(260, Math.min(600, newWidth)));
+      setListWidth(Math.max(280, Math.min(520, newWidth)));
     };
 
     const onMouseUp = () => {
@@ -889,7 +904,7 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
   return (
     <div
       className={`flex flex-col h-screen w-screen overflow-hidden font-sans select-none relative transition-colors duration-200 theme-${currentTheme} ${
-        currentTheme === 'light' ? 'bg-[#f8fafc] text-[#0f172a]' : 'bg-[#09090b] text-[#fafafa]'
+        currentTheme === 'light' ? 'bg-[#fafafa] text-[#09090b]' : 'bg-[#09090b] text-[#fafafa]'
       } ${typeof window !== 'undefined' && (window as any).api ? 'electron-app' : ''}`}
       style={{ paddingTop: typeof window !== 'undefined' && (window as any).api ? 36 : 0 }}
       onDragOver={handleDragOver}
@@ -905,6 +920,7 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
       {/* Workspace Modals (Confirmation, Import Progress, Move picker, Splash, Settings) */}
       <WorkspaceModals
         showSplash={showSplash}
+        settingsInitialTab={settingsInitialTab}
         onFinishSplash={() => setShowSplash(false)}
         confirmConfig={confirmConfig}
         isConfirmLoading={isConfirmLoading}
@@ -964,6 +980,8 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
       {/* Top Header */}
       <MainHeader
         onBackToHome={onBackToHome}
+        onNavigateDepreciation={onNavigateDepreciation}
+        onNavigateBuscador={onNavigateBuscador}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         searchType={searchType}
@@ -990,9 +1008,7 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
         {!isTreeCollapsed && (
           <aside
             style={{ width: `${treeWidth}px` }}
-            className={`h-full flex flex-col shrink-0 print:hidden overflow-hidden border-r ${
-              currentTheme === 'light' ? 'bg-[#f1f5f9] border-[#e2e8f0]' : 'bg-[#0d0d10] border-[#27272a]'
-            }`}
+            className="h-full flex flex-col shrink-0 print:hidden overflow-hidden border-r border-[var(--border-app)] bg-[var(--bg-panel-left)]"
           >
             <WorkspaceTree onImportToFolder={handleImportToSpecificFolder} />
           </aside>
@@ -1001,9 +1017,7 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
         {/* Tree Resizer Handle & Collapse Toggle */}
         <div
           onMouseDown={startResizingTree}
-          className={`w-1.5 hover:bg-blue-500/80 active:bg-blue-600 transition-colors cursor-col-resize flex items-center justify-center relative z-10 shrink-0 group print:hidden select-none ${
-            currentTheme === 'light' ? 'bg-[#e2e8f0]' : 'bg-[#18181b]'
-          }`}
+          className="w-1 hover:bg-emerald-500/70 active:bg-emerald-500 transition-colors cursor-col-resize flex items-center justify-center relative z-10 shrink-0 group print:hidden select-none bg-[var(--border-app)]"
           title="Arraste para redimensionar o Workspace"
         >
           <button
@@ -1011,12 +1025,13 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
               e.stopPropagation();
               setIsTreeCollapsed(!isTreeCollapsed);
             }}
-            className={`absolute -right-2.5 top-2 z-20 w-5 h-5 rounded-full flex items-center justify-center shadow-md transition-all cursor-pointer border ${
+            className={`absolute -right-2.5 top-2 z-20 w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer border ${
               currentTheme === 'light'
-                ? 'bg-white hover:bg-blue-600 hover:text-white text-[#334155] border-[#cbd5e1]'
-                : 'bg-[#27272a] hover:bg-blue-600 border-[#3f3f46] text-white'
+                ? 'bg-white hover:bg-emerald-500 hover:text-white text-[#52525b] border-[#d4d4d8]'
+                : 'bg-[#18181b] hover:bg-emerald-500 hover:text-[#052e22] border-[#3f3f46] text-[#d4d4d8]'
             }`}
             title={isTreeCollapsed ? 'Expandir pastas' : 'Ocultar pastas'}
+            aria-label={isTreeCollapsed ? 'Expandir pastas' : 'Ocultar pastas'}
           >
             {isTreeCollapsed ? <ChevronRight className="w-3 h-3" /> : <ChevronLeft className="w-3 h-3" />}
           </button>
@@ -1054,17 +1069,13 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
         {/* Document List Resizer Handle */}
         <div
           onMouseDown={startResizingList}
-          className={`w-1.5 hover:bg-blue-500/80 active:bg-blue-600 transition-colors cursor-col-resize flex items-center justify-center relative z-10 shrink-0 group print:hidden select-none ${
-            currentTheme === 'light' ? 'bg-[#e2e8f0]' : 'bg-[#18181b]'
-          }`}
+          className="w-1 hover:bg-emerald-500/70 active:bg-emerald-500 transition-colors cursor-col-resize flex items-center justify-center relative z-10 shrink-0 group print:hidden select-none bg-[var(--border-app)]"
           title="Arraste para redimensionar a lista de documentos"
         />
 
         {/* Column 3: DANFE / PDF Viewer & Converter Area */}
         <main
-          className={`flex-1 flex flex-col overflow-hidden select-text print:overflow-visible print:bg-white ${
-            currentTheme === 'light' ? 'bg-[#e2e8f0]' : 'bg-[#18181b]'
-          }`}
+          className="flex-1 flex flex-col overflow-hidden select-text print:overflow-visible print:bg-white bg-[var(--preview-canvas-bg)]"
         >
           {docDetails ? (
             <DocumentPreview
@@ -1083,6 +1094,7 @@ export function MainLayout({ onBackToHome }: { onBackToHome?: () => void }) {
         selectedFolderName={selectedFolderName}
         documentsCount={documents.length}
         selectedCount={selectedDocIds.length}
+        onOpenLogs={onOpenSettingsTab ? () => onOpenSettingsTab('logs') : undefined}
       />
     </div>
   );

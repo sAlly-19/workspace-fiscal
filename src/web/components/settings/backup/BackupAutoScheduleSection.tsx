@@ -32,20 +32,20 @@ export function BackupAutoScheduleSection({
 }: BackupAutoScheduleSectionProps) {
   return (
     <div>
-      <div className={`flex items-center gap-2 mb-3 font-bold text-xs uppercase tracking-wider ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+      <div className={`flex items-center gap-2 mb-3 font-bold text-xs  ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
         <Clock className="w-4 h-4 text-purple-400" />
-        <span>Rotina de Backup Automático</span>
+        <span>Rotina de backup automático</span>
       </div>
 
       <div
         className={`rounded-xl p-4 space-y-3 border ${
-          isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+          isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
         }`}
       >
         <label className="flex items-center justify-between cursor-pointer">
           <div>
-            <div className={`font-semibold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>Backup automático habilitado</div>
-            <div className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+            <div className={`font-semibold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>Backup automático habilitado</div>
+            <div className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
               Gera uma cópia de segurança periódica na abertura do aplicativo
             </div>
           </div>
@@ -60,7 +60,7 @@ export function BackupAutoScheduleSection({
 
         <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
           <div>
-            <label className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+            <label className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
               Intervalo (dias)
             </label>
             <input
@@ -74,12 +74,12 @@ export function BackupAutoScheduleSection({
               }}
               onBlur={() => backupConfig && saveConfig({ intervalDays: backupConfig.intervalDays })}
               className={`w-full mt-1 px-2.5 py-1.5 text-xs rounded-md border outline-none ${
-                isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a] focus:border-blue-500' : 'bg-[#18181b] border-[#3f3f46] text-white focus:border-blue-500'
+                isLight ? 'bg-white border-[#d4d4d8] text-[#09090b] focus:border-blue-500' : 'bg-[#18181b] border-[#3f3f46] text-white focus:border-blue-500'
               }`}
             />
           </div>
           <div>
-            <label className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+            <label className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
               Retenção (máximo de backups mantidos)
             </label>
             <input
@@ -93,15 +93,15 @@ export function BackupAutoScheduleSection({
               }}
               onBlur={() => backupConfig && saveConfig({ retentionCount: backupConfig.retentionCount })}
               className={`w-full mt-1 px-2.5 py-1.5 text-xs rounded-md border outline-none ${
-                isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a] focus:border-blue-500' : 'bg-[#18181b] border-[#3f3f46] text-white focus:border-blue-500'
+                isLight ? 'bg-white border-[#d4d4d8] text-[#09090b] focus:border-blue-500' : 'bg-[#18181b] border-[#3f3f46] text-white focus:border-blue-500'
               }`}
             />
           </div>
         </div>
 
         <div className="pt-2 border-t border-white/10">
-          <label className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-            Pasta de Destino
+          <label className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
+            Pasta de destino
           </label>
           <input
             type="text"
@@ -110,13 +110,13 @@ export function BackupAutoScheduleSection({
             onBlur={() => backupConfig && saveConfig({ destination: backupConfig.destination })}
             placeholder="/caminho/absoluto/para/backups"
             className={`w-full mt-1 px-2.5 py-1.5 text-xs rounded-md border outline-none font-mono ${
-              isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a] focus:border-blue-500' : 'bg-[#18181b] border-[#3f3f46] text-white focus:border-blue-500'
+              isLight ? 'bg-white border-[#d4d4d8] text-[#09090b] focus:border-blue-500' : 'bg-[#18181b] border-[#3f3f46] text-white focus:border-blue-500'
             }`}
           />
         </div>
 
         <div className="flex items-center justify-between pt-2 border-t border-white/10">
-          <div className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+          <div className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
             {backupList.length === 0 ? (
               'Nenhum backup automático salvo ainda.'
             ) : (

@@ -104,7 +104,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
       {company && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-2.5 text-xs text-[var(--text-secondary)] select-none">
           <div className="truncate pr-4">
-            Empresa Ativa: <strong className="font-semibold text-[var(--text-primary)]">{company.name}</strong>{' '}
+            Empresa ativa: <strong className="font-semibold text-[var(--text-primary)]">{company.name}</strong>{' '}
             <span className="font-mono text-[var(--text-muted)]">({formatCNPJ(company.cnpj)})</span>
           </div>
           <div className="flex items-center gap-4">
@@ -211,12 +211,12 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                       {cert.subject}
                     </span>
                     {cert.is_expired ? (
-                      <span className="shrink-0 rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-500">
-                        EXPIRADO
+                      <span className="shrink-0 rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-400">
+                        Expirado
                       </span>
                     ) : (
-                      <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-500">
-                        VÁLIDO até {formattedExp}
+                      <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                        Válido até {formattedExp}
                       </span>
                     )}
                   </div>
@@ -233,7 +233,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                             matchesCompany ? 'text-[var(--success)] font-bold' : 'text-[var(--text-primary)]'
                           }`}
                         >
-                          {formatCNPJ(cert.extracted_cnpj)} {matchesCompany && '★ (Empresa Atual)'}
+                          {formatCNPJ(cert.extracted_cnpj)}{matchesCompany && ' (Empresa atual)'}
                         </strong>
                       </span>
                     )}
@@ -266,7 +266,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             type="button"
             onClick={handleAssociate}
             disabled={!selectedThumbprint || isAssociating}
-            className="rounded bg-[var(--primary)] px-4 py-2 font-semibold text-white shadow-xs transition hover:bg-[var(--primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-50"
+            className="rounded bg-[#047857] px-4 py-2 font-semibold text-white shadow-xs transition hover:bg-[#059669] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-50"
           >
             {isAssociating ? 'Vinculando...' : 'Vincular à Empresa'}
           </button>

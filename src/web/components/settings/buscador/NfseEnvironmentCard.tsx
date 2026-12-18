@@ -14,8 +14,8 @@ export function NfseEnvironmentCard({
   return (
     <div>
       <div
-        className={`flex items-center gap-2 mb-3 font-bold text-xs uppercase tracking-wider ${
-          isLight ? 'text-[#0f172a]' : 'text-white'
+        className={`flex items-center gap-2 mb-3 font-bold text-xs ${
+          isLight ? 'text-[#09090b]' : 'text-white'
         }`}
       >
         <Globe className="w-4 h-4 text-purple-500" />

@@ -27,7 +27,7 @@ export function UpdateModalHeader({
             ? 'bg-emerald-50/70 border-emerald-200'
             : 'bg-emerald-500/10 border-emerald-500/20'
           : isLight
-          ? 'bg-blue-50/70 border-[#e2e8f0]'
+          ? 'bg-blue-50/70 border-[#e4e4e7]'
           : 'bg-blue-500/10 border-[#27272a]'
       }`}
     >
@@ -68,7 +68,7 @@ export function UpdateModalHeader({
             {status === 'installing' && 'Instalando Atualização...'}
             {status === 'error' && 'Falha na Atualização'}
           </h3>
-          <div className={`text-xs ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+          <div className={`text-xs ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
             {status === 'checking' && 'Consultando lançamentos no GitHub Releases...'}
             {status === 'not-available' && 'Você já está utilizando a versão mais recente.'}
             {status === 'available' && 'Um novo instalador está pronto para download no aplicativo.'}
@@ -83,7 +83,7 @@ export function UpdateModalHeader({
         <button
           onClick={onClose}
           className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-            isLight ? 'hover:bg-[#e2e8f0] text-[#64748b]' : 'hover:bg-white/10 text-[#a1a1aa]'
+            isLight ? 'hover:bg-[#e4e4e7] text-[#71717a]' : 'hover:bg-white/10 text-[#a1a1aa]'
           }`}
           title="Fechar"
         >

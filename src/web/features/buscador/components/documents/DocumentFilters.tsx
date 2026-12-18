@@ -68,7 +68,7 @@ export const DocumentFilters: React.FC<DocumentFiltersProps> = ({
 
     <div className="flex flex-wrap items-end gap-2.5">
       <label className="font-medium text-[var(--text-secondary)]">
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Exibir de</span>
+        <span className="block text-[10px] font-medium text-[var(--text-muted)]">Exibir de</span>
         <input
           type="date"
           value={startDate}
@@ -78,7 +78,7 @@ export const DocumentFilters: React.FC<DocumentFiltersProps> = ({
       </label>
 
       <label className="font-medium text-[var(--text-secondary)]">
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Exibir até</span>
+        <span className="block text-[10px] font-medium text-[var(--text-muted)]">Exibir até</span>
         <input
           type="date"
           value={endDate}
@@ -88,7 +88,7 @@ export const DocumentFilters: React.FC<DocumentFiltersProps> = ({
       </label>
 
       <label className="min-w-64 flex-1 font-medium text-[var(--text-secondary)]">
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Busca</span>
+        <span className="block text-[10px] font-medium text-[var(--text-muted)]">Busca</span>
         <input
           type="text"
           value={searchQuery}

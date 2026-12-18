@@ -7,6 +7,7 @@ import { NfseDirectQuery } from './NfseDirectQuery';
 import { NfseFilters } from './NfseFilters';
 import { NfseDetailsModal } from './NfseDetailsModal';
 import { DocumentTable } from '../DocumentTable/DocumentTable';
+import { ConfirmDialog } from '../feedback/ConfirmDialog';
 import { useUiStore } from '../../stores/ui.store';
 import { normalizePageSize, type PageSize } from '@/core/buscador/domain/page-size';
 import { simplifySyncErrorMessage } from '@/core/buscador/domain/sync-result';
@@ -43,6 +44,8 @@ export const NfseWorkspace: React.FC<NfseWorkspaceProps> = ({
   const [internalSelectedDocIds, setInternalSelectedDocIds] = useState<number[]>([]);
   const selectedDocIds = propSelectedDocIds ?? internalSelectedDocIds;
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
+  const [isResettingNsu, setIsResettingNsu] = useState(false);
 
   const api: NfseViewModelApi = useMemo(() => ({
     searchDocuments: (filters) => window.fiscalApi.documents.search(filters),
@@ -101,19 +104,24 @@ export const NfseWorkspace: React.FC<NfseWorkspaceProps> = ({
     registerSyncTrigger?.(handleSync);
   }, [registerSyncTrigger, handleSync]);
 
-  const handleResetNsu = async () => {
-    const confirmed = window.confirm(
-      'Tem certeza de que deseja resetar o cursor NSU da NFS-e para zero? Isso fará com que a próxima sincronização consulte os documentos desde o início.'
-    );
-    if (!confirmed) return;
+  const handleResetNsu = () => {
+    setIsResetConfirmOpen(true);
+  };
 
-    const ok = await vm.resetNsu();
-    if (ok) {
-      pushFeedback({
-        kind: 'info',
-        title: 'Cursor NSU reiniciado',
-        message: 'O cursor NSU da NFS-e foi redefinido para zero.',
-      });
+  const handleConfirmResetNsu = async () => {
+    setIsResettingNsu(true);
+    try {
+      const ok = await vm.resetNsu();
+      if (ok) {
+        pushFeedback({
+          kind: 'info',
+          title: 'Cursor NSU reiniciado',
+          message: 'O cursor NSU da NFS-e foi redefinido para zero.',
+        });
+      }
+    } finally {
+      setIsResettingNsu(false);
+      setIsResetConfirmOpen(false);
     }
   };
 
@@ -238,6 +246,17 @@ export const NfseWorkspace: React.FC<NfseWorkspaceProps> = ({
         onClose={() => setIsDetailsOpen(false)}
         onDownloadXml={onDownloadXml}
         onOpenFileFolder={onOpenFileFolder}
+      />
+
+      <ConfirmDialog
+        isOpen={isResetConfirmOpen}
+        title="Resetar cursor NSU da NFS-e?"
+        description="Tem certeza de que deseja resetar o cursor NSU da NFS-e para zero? Isso fará com que a próxima sincronização consulte os documentos desde o início."
+        confirmLabel="Resetar cursor"
+        variant="danger"
+        isBusy={isResettingNsu}
+        onConfirm={handleConfirmResetNsu}
+        onCancel={() => setIsResetConfirmOpen(false)}
       />
     </div>
   );

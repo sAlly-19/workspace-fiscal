@@ -6,13 +6,18 @@ import {
   DacteParties,
   DacteCargoAndFreight,
   DacteFiscalAndRoad,
+  formatCteServiceType,
 } from './dacte';
+import { buildRtcTaxAmounts } from './preview/shared/RtcTaxesSection';
+import { DOC_PAPER_CLASS, DOC_WRAPPER_CLASS } from './preview/shared/document-styles';
 
 export interface DanfeDACTEProps {
   doc: any;
+  theme?: string;
 }
 
-export function DanfeDACTE({ doc }: DanfeDACTEProps) {
+export function DanfeDACTE({ doc, theme }: DanfeDACTEProps) {
+  void theme;
   const vm = buildCteViewModel(doc);
 
   // Carga
@@ -36,6 +41,9 @@ export function DanfeDACTE({ doc }: DanfeDACTEProps) {
   const icmsValor = doc.cteIcmsValue ?? doc.totals?.taxes?.icms ?? 0;
   const icmsRed = doc.cteIcmsReduction ?? 0;
 
+  // Reforma Tributária (IBS / CBS / IS)
+  const rtc = buildRtcTaxAmounts(doc);
+
   // Modal Rodoviário
   const modal = doc.cteModal || {};
   const rntrc = modal.rntrc || '-';
@@ -49,14 +57,12 @@ export function DanfeDACTE({ doc }: DanfeDACTEProps) {
   const docsList = doc.cteDocs || [];
 
   const cfop = doc.items?.[0]?.cfop || '5353';
-  const natOp = doc.operationNature || 'PRESTACAO DE SERVICO DE TRANSPORTE';
+  const natOp = doc.operationNature || 'PRESTAÇÃO DE SERVIÇO DE TRANSPORTE';
+  const serviceType = formatCteServiceType(doc.cteServiceType ?? '0');
 
   return (
-    <div className="p-4 md:p-8 min-h-full flex justify-center bg-gray-100 print:bg-white print:p-0">
-      <div
-        className="bg-white text-black w-full max-w-[950px] min-w-[750px] border border-black shadow-lg select-text danfe-selectable cursor-text print:shadow-none print:border print:max-w-none print:w-full print:min-w-0"
-        style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: '8px', lineHeight: 1.15 }}
-      >
+    <div className={DOC_WRAPPER_CLASS}>
+      <div className={`${DOC_PAPER_CLASS} max-w-[950px] min-w-[750px]`}>
         <DacteHeader
           issuerName={vm.issuerName}
           issuerStreet={vm.issuerStreet}
@@ -70,6 +76,8 @@ export function DanfeDACTE({ doc }: DanfeDACTEProps) {
           series={vm.series}
           number={vm.number}
           formattedKey={vm.formattedKey}
+          issueDateStr={vm.issueDateStr}
+          issueTimeStr={vm.issueTimeStr}
         />
         <DacteRoute
           cfop={cfop}
@@ -79,6 +87,8 @@ export function DanfeDACTE({ doc }: DanfeDACTEProps) {
           startState={vm.startState}
           endCity={vm.endCity}
           endState={vm.endState}
+          tomadorRole={vm.tomadorRole}
+          serviceType={serviceType}
         />
         <DacteParties
           tomadorRole={vm.tomadorRole}
@@ -141,6 +151,8 @@ export function DanfeDACTE({ doc }: DanfeDACTEProps) {
           motoristaCpf={motoristaCpf}
           additionalInfo={doc.additionalInfo}
           fiscoInfo={doc.fiscoInfo}
+          rtcAmounts={rtc}
+          rtcItems={doc.items}
         />
       </div>
     </div>

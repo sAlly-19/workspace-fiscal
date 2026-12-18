@@ -10,7 +10,7 @@ export function Skeleton({ className = '' }: SkeletonProps) {
   return (
     <div
       className={`animate-pulse rounded ${
-        isLight ? 'bg-[#e2e8f0]' : 'bg-[#27272a]'
+        isLight ? 'bg-[#e4e4e7]' : 'bg-[#27272a]'
       } ${className}`}
     />
   );
@@ -18,7 +18,7 @@ export function Skeleton({ className = '' }: SkeletonProps) {
 
 export function DocumentCardSkeleton() {
   return (
-    <div className="p-2.5 rounded-lg border border-[#27272a] bg-[#141418] space-y-2">
+    <div className="p-2.5 rounded-lg border border-[#27272a] bg-[#18181b] space-y-2">
       <div className="flex items-center justify-between">
         <Skeleton className="h-3 w-12" />
         <Skeleton className="h-3 w-16" />

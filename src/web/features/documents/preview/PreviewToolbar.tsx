@@ -31,9 +31,9 @@ interface TabItem {
 }
 
 const TABS: TabItem[] = [
-  { id: 'visualizar', label: 'DANFE (PDF)', shortLabel: 'DANFE', icon: FileText },
-  { id: 'dados', label: 'Dados da Nota', shortLabel: 'Dados', icon: Table },
-  { id: 'xml', label: 'XML Original', shortLabel: 'XML', icon: Code2 },
+  { id: 'visualizar', label: 'DANFE', shortLabel: 'DANFE', icon: FileText },
+  { id: 'dados', label: 'Auditoria Tributária', shortLabel: 'Auditoria', icon: Table },
+  { id: 'xml', label: 'XML Bruto', shortLabel: 'XML', icon: Code2 },
 ];
 
 export interface MoreActionsDropdownProps {
@@ -61,6 +61,12 @@ export function MoreActionsDropdown({
   onDepreciate,
   isOpen,
 }: MoreActionsDropdownProps) {
+  const itemClass = `w-full flex items-center gap-2 px-2.5 py-2 text-xs rounded-lg transition-colors cursor-pointer text-left ${
+    currentTheme === 'light'
+      ? 'hover:bg-[#f4f4f5] text-[#3f3f46]'
+      : 'hover:bg-[#27272a] text-[#d4d4d8]'
+  }`;
+
   return (
     <details
       className="relative shrink-0 group"
@@ -74,9 +80,9 @@ export function MoreActionsDropdown({
       <summary
         title="Mais ações do documento"
         aria-label="Mais ações"
-        className={`list-none [&::-webkit-details-marker]:hidden p-1.5 rounded-lg border transition-all cursor-pointer flex items-center justify-center select-none ${
+        className={`list-none [&::-webkit-details-marker]:hidden p-1.5 rounded-lg border transition-colors cursor-pointer flex items-center justify-center select-none ${
           currentTheme === 'light'
-            ? 'bg-white hover:bg-[#f1f5f9] text-[#475569] hover:text-[#0f172a] border-[#cbd5e1] group-open:bg-[#e2e8f0] group-open:border-[#94a3b8] group-open:text-[#0f172a]'
+            ? 'bg-white hover:bg-[#f4f4f5] text-[#52525b] hover:text-[#09090b] border-[#d4d4d8] group-open:bg-[#e4e4e7] group-open:border-[#a1a1aa] group-open:text-[#09090b]'
             : 'bg-[#18181b] hover:bg-[#27272a] text-[#a1a1aa] hover:text-white border-[#27272a] group-open:bg-[#27272a] group-open:border-[#3f3f46] group-open:text-white'
         }`}
       >
@@ -87,22 +93,13 @@ export function MoreActionsDropdown({
         role="menu"
         className={`absolute right-0 top-full mt-1.5 w-56 rounded-xl border p-1 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-100 ${
           currentTheme === 'light'
-            ? 'bg-white border-[#e2e8f0] text-[#0f172a] shadow-slate-300/50'
-            : 'bg-[#18181b] border-[#27272a] text-[#fafafa] shadow-black/80'
+            ? 'bg-white border-[#e4e4e7] text-[#09090b] shadow-black/10'
+            : 'bg-[#18181b] border-[#27272a] text-[#fafafa] shadow-black/60'
         }`}
       >
         {accessKey && (
-          <button
-            type="button"
-            role="menuitem"
-            onClick={handleCopyKey}
-            className={`w-full flex items-center gap-2 px-2.5 py-2 text-xs rounded-lg transition-colors cursor-pointer text-left ${
-              currentTheme === 'light'
-                ? 'hover:bg-[#f1f5f9] text-[#334155]'
-                : 'hover:bg-[#27272a] text-[#d4d4d8]'
-            }`}
-          >
-            {copiedKey ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+          <button type="button" role="menuitem" onClick={handleCopyKey} className={itemClass}>
+            {copiedKey ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedKey ? 'Chave copiada!' : 'Copiar Chave de Acesso'}</span>
           </button>
         )}
@@ -114,39 +111,22 @@ export function MoreActionsDropdown({
             handleDownloadXml();
             e.currentTarget.closest('details')?.removeAttribute('open');
           }}
-          className={`w-full flex items-center gap-2 px-2.5 py-2 text-xs rounded-lg transition-colors cursor-pointer text-left ${
-            currentTheme === 'light'
-              ? 'hover:bg-[#f1f5f9] text-[#334155]'
-              : 'hover:bg-[#27272a] text-[#d4d4d8]'
-          }`}
+          className={itemClass}
         >
           <Download className="w-3.5 h-3.5" />
           <span>Baixar Arquivo XML</span>
         </button>
 
         {mode === 'xml' && (
-          <button
-            type="button"
-            role="menuitem"
-            onClick={handleCopyXml}
-            className={`w-full flex items-center gap-2 px-2.5 py-2 text-xs rounded-lg transition-colors cursor-pointer text-left ${
-              currentTheme === 'light'
-                ? 'hover:bg-[#f1f5f9] text-[#334155]'
-                : 'hover:bg-[#27272a] text-[#d4d4d8]'
-            }`}
-          >
-            {copiedXml ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+          <button type="button" role="menuitem" onClick={handleCopyXml} className={itemClass}>
+            {copiedXml ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedXml ? 'XML copiado!' : 'Copiar Conteúdo XML'}</span>
           </button>
         )}
 
         {onDepreciate && (
           <>
-            <div
-              className={`my-1 border-t ${
-                currentTheme === 'light' ? 'border-[#e2e8f0]' : 'border-[#27272a]'
-              }`}
-            />
+            <div className={`my-1 border-t ${currentTheme === 'light' ? 'border-[#e4e4e7]' : 'border-[#27272a]'}`} />
             <button
               type="button"
               role="menuitem"
@@ -154,10 +134,10 @@ export function MoreActionsDropdown({
                 onDepreciate();
                 e.currentTarget.closest('details')?.removeAttribute('open');
               }}
-              className={`w-full flex items-center gap-2 px-2.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer text-left ${
+              className={`w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer text-left ${
                 currentTheme === 'light'
                   ? 'hover:bg-emerald-50 text-emerald-700'
-                  : 'hover:bg-emerald-950/40 text-emerald-400'
+                  : 'hover:bg-emerald-500/10 text-emerald-400'
               }`}
             >
               <PackagePlus className="w-3.5 h-3.5" />
@@ -235,6 +215,7 @@ export function PreviewToolbar({
   onSearchClear,
   searchInputRef,
 }: PreviewToolbarProps) {
+  const isLight = currentTheme === 'light';
   const statusInfo = resolveFiscalStatus({
     protocolStatus,
     hasAuthorizationProtocol,
@@ -244,7 +225,7 @@ export function PreviewToolbar({
   return (
     <div
       className={`min-h-[48px] py-1.5 border-b flex items-center px-3 md:px-4 justify-between shrink-0 print:hidden gap-2 ${
-        currentTheme === 'light' ? 'bg-white border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+        isLight ? 'bg-white border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
       }`}
     >
       <div className="flex items-center gap-2 shrink-0">
@@ -252,10 +233,10 @@ export function PreviewToolbar({
         {onBackToList && (
           <button
             onClick={onBackToList}
-            className={`lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-              currentTheme === 'light'
-                ? 'bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f172a] border-[#cbd5e1]'
-                : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
+            className={`lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+              isLight
+                ? 'bg-[#f4f4f5] hover:bg-[#e4e4e7] text-[#09090b] border-[#d4d4d8]'
+                : 'bg-[#18181b] hover:bg-[#27272a] text-white border-[#3f3f46]'
             }`}
             title="Voltar à lista de documentos"
           >
@@ -264,10 +245,10 @@ export function PreviewToolbar({
           </button>
         )}
 
-        {/* Mode Switcher with Animated Tab Indicator - 100% UNTOUCHED */}
+        {/* Mode Switcher — Segmented Control */}
         <div
-          className={`flex items-center gap-1 p-0.5 rounded-xl border relative ${
-            currentTheme === 'light' ? 'bg-[#f1f5f9] border-[#e2e8f0]' : 'bg-[#09090b] border-[#27272a]'
+          className={`flex items-center gap-0.5 p-0.5 rounded-[10px] border relative ${
+            isLight ? 'bg-[#f4f4f5] border-[#e4e4e7]' : 'bg-[#09090b] border-[#27272a]'
           }`}
         >
           {TABS.map((tab) => {
@@ -278,19 +259,23 @@ export function PreviewToolbar({
               <button
                 key={tab.id}
                 onClick={() => setMode(tab.id)}
-                className={`relative flex items-center gap-1.5 px-2.5 md:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 cursor-pointer select-none z-10 ${
+                className={`relative flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer select-none z-10 ${
                   isActive
-                    ? 'text-white'
-                    : currentTheme === 'light'
-                    ? 'text-[#475569] hover:text-[#0f172a] hover:bg-white/60'
-                    : 'text-[#a1a1aa] hover:text-white hover:bg-white/5'
+                    ? isLight
+                      ? 'text-[#09090b]'
+                      : 'text-[#fafafa]'
+                    : isLight
+                    ? 'text-[#71717a] hover:text-[#09090b]'
+                    : 'text-[#a1a1aa] hover:text-[#fafafa]'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="previewActiveTabPill"
-                    className={`absolute inset-0 rounded-lg shadow-md ${
-                      currentTheme === 'light' ? 'bg-blue-600' : 'bg-blue-600 shadow-blue-500/20'
+                    className={`absolute inset-0 rounded-lg border ${
+                      isLight
+                        ? 'bg-white border-[#d4d4d8] shadow-xs'
+                        : 'bg-[#27272a] border-[#3f3f46]'
                     }`}
                     transition={{
                       type: 'spring',
@@ -300,7 +285,7 @@ export function PreviewToolbar({
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-1.5">
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-400' : 'opacity-70'}`} />
                   <span className="hidden sm:inline">{tab.label}</span>
                   <span className="sm:hidden">{tab.shortLabel || tab.label}</span>
                 </span>
@@ -312,9 +297,9 @@ export function PreviewToolbar({
         {/* Zoom Controls (Active in Visualizar mode) */}
         {mode === 'visualizar' && (
           <div
-            className={`flex items-center gap-0.5 px-1 py-0.5 rounded-xl border select-none ${
-              currentTheme === 'light'
-                ? 'bg-[#f1f5f9] border-[#e2e8f0] text-[#334155]'
+            className={`hidden md:flex items-center gap-0.5 px-1 py-0.5 rounded-[10px] border select-none ${
+              isLight
+                ? 'bg-[#f4f4f5] border-[#e4e4e7] text-[#3f3f46]'
                 : 'bg-[#09090b] border-[#27272a] text-[#fafafa]'
             }`}
           >
@@ -322,9 +307,9 @@ export function PreviewToolbar({
               onClick={handleZoomOut}
               disabled={zoomLevel <= 50}
               title="Diminuir Zoom (Ctrl -)"
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${
-                currentTheme === 'light'
-                  ? 'hover:bg-white text-[#475569]'
+              className={`p-1.5 rounded-md transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${
+                isLight
+                  ? 'hover:bg-white text-[#52525b]'
                   : 'hover:bg-[#18181b] text-[#a1a1aa] hover:text-white'
               }`}
             >
@@ -333,8 +318,8 @@ export function PreviewToolbar({
             <button
               onClick={handleZoomReset}
               title="Resetar Zoom para 100% (Ctrl 0)"
-              className={`px-1.5 py-1 text-xs font-mono font-bold rounded-lg transition-colors cursor-pointer min-w-[48px] text-center ${
-                currentTheme === 'light' ? 'hover:bg-white text-blue-600' : 'hover:bg-[#18181b] text-blue-400'
+              className={`px-1.5 py-1 text-[11px] font-mono font-medium rounded-md transition-colors cursor-pointer min-w-[48px] text-center tabular-nums ${
+                isLight ? 'hover:bg-white text-[#3f3f46]' : 'hover:bg-[#18181b] text-[#d4d4d8]'
               }`}
             >
               {zoomLevel}%
@@ -343,25 +328,21 @@ export function PreviewToolbar({
               onClick={handleZoomIn}
               disabled={zoomLevel >= 250}
               title="Aumentar Zoom (Ctrl +)"
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${
-                currentTheme === 'light'
-                  ? 'hover:bg-white text-[#475569]'
+              className={`p-1.5 rounded-md transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${
+                isLight
+                  ? 'hover:bg-white text-[#52525b]'
                   : 'hover:bg-[#18181b] text-[#a1a1aa] hover:text-white'
               }`}
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <div
-              className={`w-[1px] h-3.5 mx-0.5 ${
-                currentTheme === 'light' ? 'bg-[#cbd5e1]' : 'bg-[#27272a]'
-              }`}
-            />
+            <div className={`w-px h-3.5 mx-0.5 ${isLight ? 'bg-[#d4d4d8]' : 'bg-[#27272a]'}`} />
             <button
               onClick={handleFitWidth}
               title="Ajustar à largura da janela"
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                currentTheme === 'light'
-                  ? 'hover:bg-white text-[#475569]'
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
+                isLight
+                  ? 'hover:bg-white text-[#52525b]'
                   : 'hover:bg-[#18181b] text-[#a1a1aa] hover:text-white'
               }`}
             >
@@ -376,10 +357,10 @@ export function PreviewToolbar({
         {/* In-Document Search Input */}
         {setSearchTerm && (
           <div
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs transition-all ${
-              currentTheme === 'light'
-                ? 'bg-[#f1f5f9] border-[#cbd5e1] text-[#0f172a] focus-within:border-blue-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/20'
-                : 'bg-[#09090b] border-[#27272a] text-[#fafafa] focus-within:border-blue-500 focus-within:bg-[#18181b] focus-within:ring-2 focus-within:ring-blue-500/20'
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs transition-all ${
+              isLight
+                ? 'bg-[#f4f4f5] border-[#d4d4d8] text-[#09090b] focus-within:border-emerald-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500/15'
+                : 'bg-[#09090b] border-[#27272a] text-[#fafafa] focus-within:border-emerald-500/70 focus-within:bg-[#18181b] focus-within:ring-2 focus-within:ring-emerald-500/15'
             }`}
           >
             <Search className="w-3.5 h-3.5 opacity-50 shrink-0" />
@@ -405,19 +386,19 @@ export function PreviewToolbar({
                 }
               }}
               placeholder="Buscar na nota... (Ctrl+F)"
-              className="bg-transparent border-none outline-none text-xs w-24 sm:w-32 md:w-40 focus:w-44 transition-all duration-200 placeholder:opacity-50"
+              className="bg-transparent border-none outline-none text-xs w-24 sm:w-32 md:w-36 focus:w-40 transition-all duration-200 placeholder:opacity-50"
             />
             {searchTerm && (
               <div className="flex items-center gap-0.5 shrink-0 ml-1">
                 <span
-                  className={`text-[10px] font-mono px-1 py-0.5 rounded font-semibold ${
+                  className={`text-[10px] font-mono px-1 py-0.5 rounded font-semibold tabular-nums ${
                     searchTotalCount && searchTotalCount > 0
-                      ? currentTheme === 'light'
-                        ? 'bg-blue-100 text-blue-700'
-                        : 'bg-blue-950 text-blue-300'
-                      : currentTheme === 'light'
-                      ? 'bg-slate-200 text-slate-500'
-                      : 'bg-zinc-800 text-zinc-400'
+                      ? isLight
+                        ? 'bg-emerald-500/15 text-emerald-700'
+                        : 'bg-emerald-500/15 text-emerald-300'
+                      : isLight
+                      ? 'bg-[#e4e4e7] text-[#71717a]'
+                      : 'bg-[#27272a] text-[#a1a1aa]'
                   }`}
                 >
                   {searchTotalCount && searchTotalCount > 0
@@ -428,7 +409,7 @@ export function PreviewToolbar({
                   type="button"
                   onClick={onSearchPrev}
                   disabled={!searchTotalCount || searchTotalCount === 0}
-                  className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                  className="p-1 rounded hover:bg-black/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                   title="Ocorrência Anterior (Shift+Enter / ↑)"
                 >
                   <ChevronUp className="w-3 h-3" />
@@ -437,7 +418,7 @@ export function PreviewToolbar({
                   type="button"
                   onClick={onSearchNext}
                   disabled={!searchTotalCount || searchTotalCount === 0}
-                  className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                  className="p-1 rounded hover:bg-black/10 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                   title="Próxima Ocorrência (Enter / ↓)"
                 >
                   <ChevronDown className="w-3 h-3" />
@@ -445,7 +426,7 @@ export function PreviewToolbar({
                 <button
                   type="button"
                   onClick={onSearchClear}
-                  className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  className="p-1 rounded hover:bg-black/10 cursor-pointer text-[#71717a] hover:text-[#a1a1aa]"
                   title="Limpar busca (Esc)"
                 >
                   <X className="w-3 h-3" />
@@ -457,27 +438,23 @@ export function PreviewToolbar({
 
         {/* Status Fiscal Pill (IMP-019) */}
         <div
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${statusInfo.badgeClass}`}
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border ${statusInfo.badgeClass}`}
           title={statusInfo.description}
         >
-          {statusInfo.category === 'AUTHORIZED' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />}
-          {statusInfo.category === 'CANCELLED_DENIED' && <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />}
-          {statusInfo.category === 'UNAUTHORIZED_OR_DRAFT' && <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />}
+          {statusInfo.category === 'AUTHORIZED' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
+          {statusInfo.category === 'CANCELLED_DENIED' && <span className="w-1.5 h-1.5 rounded-full bg-red-400" />}
+          {statusInfo.category === 'UNAUTHORIZED_OR_DRAFT' && <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />}
           <span>{statusInfo.badgeText}</span>
         </div>
 
-        <div
-          className={`w-[1px] h-4 mx-0.5 ${
-            currentTheme === 'light' ? 'bg-[#cbd5e1]' : 'bg-[#27272a]'
-          }`}
-        />
+        <div className={`w-px h-4 mx-0.5 ${isLight ? 'bg-[#d4d4d8]' : 'bg-[#27272a]'}`} />
 
-        {/* Primary Action Button: Print / PDF (Icon only) */}
+        {/* Primary Action Button: Print / PDF */}
         <button
           onClick={handlePrint}
-          className="flex items-center justify-center p-2 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white rounded-lg shadow-sm transition-all cursor-pointer shrink-0"
-          title="Imprimir ou Salvar em PDF (A4)"
-          aria-label="Imprimir ou Salvar em PDF (A4)"
+          className="flex items-center justify-center p-2 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-[#022c22] rounded-lg transition-all cursor-pointer shrink-0"
+          title="Imprimir ou Salvar em PDF"
+          aria-label="Imprimir ou Salvar em PDF"
         >
           <Printer className="w-4 h-4" />
         </button>

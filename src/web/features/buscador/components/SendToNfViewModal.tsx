@@ -95,11 +95,11 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-header)] p-4 select-none">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600/15 text-blue-500 border border-blue-500/30">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
             <Send className="h-5 w-5" />
           </div>
           <div>
-            <h2 id="send-to-nfview-title" className="text-sm font-bold text-[var(--text-primary)]">
+            <h2 id="send-to-nfview-title" className="text-sm font-semibold text-[var(--text-primary)]">
               Enviar para o NF View
             </h2>
             <p className="text-[11px] text-[var(--text-muted)]">
@@ -152,7 +152,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
           <>
             <div className="flex items-center justify-between">
               <span className="font-semibold text-[var(--text-primary)]">
-                Selecione a Pasta de Destino:
+                Selecione a pasta de destino
               </span>
 
               {/* Botão para abrir criação inline de pasta */}
@@ -160,10 +160,10 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCreatingFolder(true)}
-                  className="inline-flex items-center gap-1.5 text-blue-500 hover:text-blue-400 font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer transition-colors"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  <span>Nova Pasta</span>
+                  <span>Nova pasta</span>
                 </button>
               )}
             </div>
@@ -172,11 +172,11 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
             {isCreatingFolder && (
               <form
                 onSubmit={handleCreateFolder}
-                className="p-2.5 rounded-xl border border-blue-500/40 bg-blue-500/5 space-y-2"
+                className="p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-2"
               >
-                <div className="flex items-center gap-1.5 text-blue-500 font-bold text-[11px]">
+                <div className="flex items-center gap-1.5 text-emerald-400 font-semibold text-[11px]">
                   <FolderPlus className="h-3.5 w-3.5" />
-                  <span>Criar Nova Pasta no NF View</span>
+                  <span>Criar nova pasta no NF View</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <input
@@ -186,12 +186,12 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
                     placeholder="Nome da pasta (ex: Notas de Outubro)"
                     disabled={isSubmittingFolder}
                     autoFocus
-                    className="flex-1 h-8 rounded-lg border border-[var(--border-default)] bg-[var(--surface-input)] px-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-blue-500"
+                    className="flex-1 h-8 rounded-lg border border-[var(--border-default)] bg-[var(--surface-input)] px-2.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-emerald-500"
                   />
                   <button
                     type="submit"
                     disabled={isSubmittingFolder || !newFolderName.trim()}
-                    className="h-8 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition disabled:opacity-50 cursor-pointer flex items-center gap-1"
+                    className="h-8 px-3 rounded-lg bg-[#047857] hover:bg-[#059669] text-white font-semibold transition disabled:opacity-50 cursor-pointer flex items-center gap-1"
                   >
                     {isSubmittingFolder ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -229,12 +229,12 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
                 }}
                 className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-colors cursor-pointer ${
                   selectedFolderId === null
-                    ? 'bg-blue-600 text-white font-bold shadow-xs'
+                    ? 'bg-[#047857] text-white font-semibold'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <FileText className={`h-4 w-4 ${selectedFolderId === null ? 'text-white' : 'text-blue-500'}`} />
+                  <FileText className={`h-4 w-4 ${selectedFolderId === null ? 'text-white' : 'text-emerald-400'}`} />
                   <span>Sem Pasta (Raiz / Geral)</span>
                 </div>
                 {selectedFolderId === null && <Check className="h-3.5 w-3.5 text-white" />}
@@ -256,7 +256,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
                     style={{ paddingLeft: `${f.depth * 14 + 12}px` }}
                     className={`w-full text-left py-1.5 pr-3 rounded-lg text-xs flex items-center justify-between truncate transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-blue-600 text-white font-bold shadow-xs'
+                        ? 'bg-[#047857] text-white font-semibold'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
                     }`}
                   >
@@ -279,7 +279,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
             {/* Resumo do Destino Selecionado */}
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-3 py-2 text-[11px] text-[var(--text-secondary)] flex items-center justify-between">
               <span>Destino selecionado:</span>
-              <span className="font-bold text-[var(--text-primary)]">
+              <span className="font-semibold text-[var(--text-primary)]">
                 {selectedFolderName}
               </span>
             </div>
@@ -302,7 +302,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
           type="button"
           onClick={handleConfirm}
           disabled={validDocs.length === 0 || isSending}
-          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#047857] hover:bg-[#059669] px-4 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
         >
           {isSending ? (
             <>
@@ -313,7 +313,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
             <>
               <Send className="h-3.5 w-3.5" />
               <span>
-                {validDocs.length === 1 ? 'Enviar 1 Nota' : `Enviar ${validDocs.length} Notas`}
+                {validDocs.length === 1 ? 'Enviar 1 nota' : `Enviar ${validDocs.length} notas`}
               </span>
             </>
           )}

@@ -92,22 +92,22 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
 
   return (
     <div className="space-y-6">
-      {/* 1. Regra de Início da Depreciação */}
+      {/* 1. Regra de início da depreciação */}
       <div>
-        <div className={`flex items-center gap-2 mb-3 font-bold text-xs uppercase tracking-wider ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
-          <TrendingDown className="w-4 h-4 text-blue-500" />
-          <span>Regra de Início da Depreciação</span>
+        <div className={`flex items-center gap-2 mb-3 font-semibold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
+          <TrendingDown className="w-4 h-4 text-emerald-400" />
+          <span>Regra de início da depreciação</span>
         </div>
 
         <div
           className={`space-y-4 rounded-xl p-4 border ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
           }`}
         >
           <div>
-            <label className={`text-[11px] font-semibold flex items-center gap-1.5 ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-              <Building2 className="w-3.5 h-3.5 text-blue-500" />
-              <span>Empresa Selecionada para Configuração:</span>
+            <label className={`text-[11px] font-semibold flex items-center gap-1.5 ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
+              <Building2 className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Empresa selecionada para configuração</span>
             </label>
             {companies.length > 0 ? (
               <select
@@ -115,7 +115,7 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                 onChange={(e) => selectCompany(e.target.value)}
                 className={`w-full mt-1.5 px-3 py-2 rounded-lg border text-xs cursor-pointer font-medium ${
                   isLight
-                    ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                    ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                     : 'bg-[#18181b] border-[#3f3f46] text-white'
                 }`}
               >
@@ -126,7 +126,7 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                 ))}
               </select>
             ) : (
-              <p className={`text-xs mt-1 italic ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+              <p className={`text-xs mt-1 italic ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                 Nenhuma empresa cadastrada no módulo de depreciação.
               </p>
             )}
@@ -134,7 +134,7 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
 
           {selectedCompany && (
             <div className="space-y-2 pt-2 border-t border-white/10">
-              <span className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+              <span className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                 Critério de cálculo do primeiro mês de depreciação:
               </span>
 
@@ -147,12 +147,12 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                   },
                   {
                     value: 'MONTH_OF_ACQUISITION',
-                    title: 'Mês Integral da Aquisição',
+                    title: 'Mês integral da aquisição',
                     desc: 'Deprecia o mês completo da compra independentemente do dia em que o bem foi adquirido.',
                   },
                   {
                     value: 'NEXT_MONTH',
-                    title: 'Mês Subsequente',
+                    title: 'Mês subsequente',
                     desc: 'Inicia o cálculo apenas a partir do mês seguinte à data de aquisição do ativo.',
                   },
                 ].map((opt) => (
@@ -161,9 +161,9 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                     onClick={() => setActiveCompanyRule(opt.value as any)}
                     className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
                       activeCompanyRule === opt.value
-                        ? 'border-blue-500 bg-blue-500/10'
+                        ? 'border-emerald-500 bg-emerald-500/10'
                         : isLight
-                          ? 'border-[#cbd5e1] bg-white hover:border-blue-300'
+                          ? 'border-[#d4d4d8] bg-white hover:border-emerald-500/40'
                           : 'border-[#27272a] bg-[#18181b] hover:border-[#3f3f46]'
                     }`}
                   >
@@ -172,13 +172,13 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                       name="depreciationRule"
                       checked={activeCompanyRule === opt.value}
                       onChange={() => setActiveCompanyRule(opt.value as any)}
-                      className="mt-0.5 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                      className="mt-0.5 text-emerald-400 focus:ring-blue-500 cursor-pointer"
                     />
                     <div className="flex-1">
-                      <div className={`text-xs font-bold ${activeCompanyRule === opt.value ? 'text-blue-500' : (isLight ? 'text-[#0f172a]' : 'text-white')}`}>
+                      <div className={`text-xs font-semibold ${activeCompanyRule === opt.value ? 'text-emerald-400' : (isLight ? 'text-[#09090b]' : 'text-white')}`}>
                         {opt.title}
                       </div>
-                      <div className={`text-[11px] mt-0.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                      <div className={`text-[11px] mt-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                         {opt.desc}
                       </div>
                     </div>
@@ -191,10 +191,10 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                   type="button"
                   onClick={handleSaveCompanyRule}
                   disabled={savingRule || selectedCompany.depreciationRule === activeCompanyRule}
-                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-lg shadow-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-1.5 bg-[#047857] hover:bg-[#059669] text-white font-semibold text-xs rounded-lg shadow-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
-                  {savingRule ? 'Salvando...' : 'Salvar Regra da Empresa'}
+                  {savingRule ? 'Salvando...' : 'Salvar regra da empresa'}
                 </button>
               </div>
             </div>
@@ -204,26 +204,26 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
 
       {/* 2. Padrões de Exportação CSV */}
       <div>
-        <div className={`flex items-center gap-2 mb-3 font-bold text-xs uppercase tracking-wider ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+        <div className={`flex items-center gap-2 mb-3 font-semibold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
           <FileSpreadsheet className="w-4 h-4 text-emerald-500" />
-          <span>Preferências da Planilha CSV (Exportação)</span>
+          <span>Preferências da planilha CSV (exportação)</span>
         </div>
 
         <div
           className={`space-y-4 rounded-xl p-4 border ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
           }`}
         >
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-                Delimitador / Separador
+              <label className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
+                Delimitador / separador
               </label>
               <select
                 value={csvSeparator}
                 onChange={(e) => handleSaveCsvOptions(e.target.value as any, csvNumericFormat, csvDateFormat)}
                 className={`w-full mt-1 px-2.5 py-1.5 text-xs rounded-md border cursor-pointer ${
-                  isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a]' : 'bg-[#18181b] border-[#3f3f46] text-white'
+                  isLight ? 'bg-white border-[#d4d4d8] text-[#09090b]' : 'bg-[#18181b] border-[#3f3f46] text-white'
                 }`}
               >
                 <option value=";">Ponto e vírgula (;)</option>
@@ -232,14 +232,14 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
             </div>
 
             <div>
-              <label className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-                Formato Numérico
+              <label className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
+                Formato numérico
               </label>
               <select
                 value={csvNumericFormat}
                 onChange={(e) => handleSaveCsvOptions(csvSeparator, e.target.value as any, csvDateFormat)}
                 className={`w-full mt-1 px-2.5 py-1.5 text-xs rounded-md border cursor-pointer ${
-                  isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a]' : 'bg-[#18181b] border-[#3f3f46] text-white'
+                  isLight ? 'bg-white border-[#d4d4d8] text-[#09090b]' : 'bg-[#18181b] border-[#3f3f46] text-white'
                 }`}
               >
                 <option value="RAW">Bruto / Internacional (1234.56)</option>
@@ -248,14 +248,14 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
             </div>
 
             <div>
-              <label className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
-                Formato de Data
+              <label className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
+                Formato de data
               </label>
               <select
                 value={csvDateFormat}
                 onChange={(e) => handleSaveCsvOptions(csvSeparator, csvNumericFormat, e.target.value as any)}
                 className={`w-full mt-1 px-2.5 py-1.5 text-xs rounded-md border cursor-pointer ${
-                  isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a]' : 'bg-[#18181b] border-[#3f3f46] text-white'
+                  isLight ? 'bg-white border-[#d4d4d8] text-[#09090b]' : 'bg-[#18181b] border-[#3f3f46] text-white'
                 }`}
               >
                 <option value="DD/MM/YYYY">DD/MM/AAAA (Brasil)</option>
@@ -265,7 +265,7 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
           </div>
 
           <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-            <span className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+            <span className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
               Personalize a ordem das colunas no Excel/ERP contábil:
             </span>
             <button
@@ -273,12 +273,12 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
               onClick={() => setShowLayoutModal(true)}
               className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 isLight
-                  ? 'bg-white hover:bg-[#f1f5f9] border-[#cbd5e1] text-[#334155]'
+                  ? 'bg-white hover:bg-[#f4f4f5] border-[#d4d4d8] text-[#3f3f46]'
                   : 'bg-[#18181b] hover:bg-[#27272a] border-[#3f3f46] text-[#e4e4e7]'
               }`}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-blue-500" />
-              <span>Configurar Colunas do CSV</span>
+              <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Configurar colunas do CSV</span>
             </button>
           </div>
         </div>

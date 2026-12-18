@@ -41,6 +41,28 @@ export interface DocumentListPaneProps {
 export const INITIAL_BATCH_SIZE = 50;
 export const BATCH_INCREMENT = 30;
 
+function normalizeDocType(type?: string): { label: string; badgeClass: string } {
+  const t = (type || 'NFE').toUpperCase().replace(/[^A-Z]/g, '');
+  if (t.includes('CTE')) return { label: 'CT-e', badgeClass: 'pd-badge pd-badge-cte' };
+  if (t.includes('NFSE')) return { label: 'NFS-e', badgeClass: 'pd-badge pd-badge-nfse' };
+  if (t.includes('NFCE')) return { label: 'NFC-e', badgeClass: 'pd-badge pd-badge-nfe' };
+  return { label: 'NF-e', badgeClass: 'pd-badge pd-badge-nfe' };
+}
+
+function formatAmount(value?: number): string {
+  return (Number(value) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function formatDateTimeParts(value?: string): { date: string; time: string } {
+  if (!value) return { date: '—', time: '' };
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return { date: '—', time: '' };
+  return {
+    date: d.toLocaleDateString('pt-BR'),
+    time: d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+  };
+}
+
 interface DocumentCardItemProps {
   doc: any;
   isSelected: boolean;
@@ -66,6 +88,16 @@ const DocumentCardItem = React.memo(function DocumentCardItem({
   onDepreciateDoc,
   isImmobilized,
 }: DocumentCardItemProps) {
+  const isLight = currentTheme === 'light';
+  const typeInfo = normalizeDocType(doc.type);
+  const { date, time } = formatDateTimeParts(doc.issueDate);
+
+  const actionBtnClass = `p-1 rounded-md transition-colors cursor-pointer ${
+    isLight
+      ? 'text-[#71717a] hover:bg-emerald-500/10 hover:text-emerald-700'
+      : 'text-[#a1a1aa] hover:bg-emerald-500/15 hover:text-emerald-300'
+  }`;
+
   return (
     <div
       data-doc-id={doc.id}
@@ -74,165 +106,153 @@ const DocumentCardItem = React.memo(function DocumentCardItem({
         e.dataTransfer.setData('application/fiscal-document-id', doc.id);
       }}
       onClick={() => onSelectDocument(doc.id, `${doc.type} ${doc.number || ''}`)}
-      className={`p-2.5 rounded-lg border transition-all cursor-pointer relative group ${
+      className={`group relative pl-7 pr-3 py-2.5 border-b transition-colors cursor-pointer ${
+        isLight ? 'border-[#e4e4e7]' : 'border-[#27272a]'
+      } ${
         isSelected
-          ? currentTheme === 'light'
-            ? 'bg-blue-50 border-blue-500 shadow-xs ring-1 ring-blue-500/30'
-            : 'bg-[#1e1e24] border-blue-500 shadow-xs'
+          ? isLight
+            ? 'bg-emerald-500/8 ring-1 ring-inset ring-emerald-500/40'
+            : 'bg-[#142626] ring-1 ring-inset ring-emerald-500/40'
           : isChecked
-          ? currentTheme === 'light'
-            ? 'bg-blue-50/70 border-blue-300'
-            : 'bg-blue-950/20 border-blue-500/50'
-          : currentTheme === 'light'
-          ? 'bg-white border-[#e2e8f0] hover:bg-[#f1f5f9] hover:border-[#cbd5e1]'
-          : 'bg-[#141418] border-[#27272a] hover:bg-[#18181f] hover:border-[#3f3f46]'
+          ? isLight
+            ? 'bg-emerald-500/5'
+            : 'bg-emerald-500/[0.04]'
+          : isLight
+          ? 'bg-white hover:bg-[#fafafa]'
+          : 'bg-[#111114] hover:bg-[#18181b]'
       }`}
       title="Clique para visualizar o DANFE ou arraste para uma pasta do workspace"
     >
-      {/* Top Row: Multi-select Checkbox + Type & Date */}
-      <div className="flex items-center justify-between mb-1">
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleDocSelection(doc.id);
-            }}
-            className={`transition-colors cursor-pointer ${
-              currentTheme === 'light'
-                ? 'text-[#94a3b8] hover:text-[#0f172a]'
-                : 'text-[#71717a] hover:text-white'
-            }`}
-          >
-            {isChecked ? (
-              <CheckSquare className="w-3.5 h-3.5 text-blue-500" />
-            ) : (
-              <Square className="w-3.5 h-3.5" />
-            )}
-          </button>
-          <span
-            className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-              isSelected
-                ? 'bg-blue-600 text-white'
-                : currentTheme === 'light'
-                ? 'bg-[#f1f5f9] text-[#475569] border border-[#e2e8f0]'
-                : 'bg-[#27272a] text-[#a1a1aa]'
-            }`}
-          >
-            {doc.type || 'NF-e'}
-          </span>
-        </div>
-        <span
-          className={`text-[11px] ${
-            currentTheme === 'light' ? 'text-[#64748b]' : 'text-[#71717a]'
-          }`}
-        >
-          {doc.issueDate ? new Date(doc.issueDate).toLocaleDateString('pt-BR') : '-'}
-        </span>
-      </div>
-
-      {/* Number & Series */}
-      <div
-        className={`text-xs font-bold mb-0.5 flex items-center justify-between pl-5 ${
-          currentTheme === 'light' ? 'text-[#0f172a]' : 'text-white'
-        }`}
+      {/* Multi-select checkbox */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggleDocSelection(doc.id);
+        }}
+        aria-label={isChecked ? 'Desmarcar documento' : 'Selecionar documento'}
+        aria-pressed={isChecked}
+        className={`absolute left-1.5 top-2.5 p-0.5 rounded transition-opacity cursor-pointer ${
+          isChecked || isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
+        } ${isLight ? 'text-[#a1a1aa] hover:text-[#09090b]' : 'text-[#71717a] hover:text-white'}`}
       >
-        <span>Nº {doc.number || 'S/N'}</span>
-        {doc.series && (
-          <span
-            className={`text-[10px] font-normal ${
-              currentTheme === 'light' ? 'text-[#64748b]' : 'text-[#71717a]'
-            }`}
-          >
-            Série {doc.series}
-          </span>
+        {isChecked ? (
+          <CheckSquare className="w-3.5 h-3.5 text-emerald-400" />
+        ) : (
+          <Square className="w-3.5 h-3.5" />
         )}
+      </button>
+
+      {/* Line 1: number + series + type badge */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-baseline gap-1.5 min-w-0">
+          <span className={`mono-num text-[11.5px] font-semibold truncate ${isLight ? 'text-[#09090b]' : 'text-[#fafafa]'}`}>
+            {typeInfo.label} {doc.number || 'S/N'}
+          </span>
+          {doc.series && (
+            <span className="mono-num text-[10px] text-[#71717a] shrink-0">{doc.series}</span>
+          )}
+        </div>
+        <span className={`${typeInfo.badgeClass} shrink-0`}>
+          {typeInfo.label}
+          {doc.series ? ` ${doc.series}` : ''}
+        </span>
       </div>
 
-      {/* Issuer Name */}
+      {/* Line 2: issuer */}
       <div
-        className={`text-[11px] truncate mb-2 font-medium pl-5 ${
-          currentTheme === 'light' ? 'text-[#475569]' : 'text-[#a1a1aa]'
-        }`}
-        title={doc.issuerName || 'Não Informado'}
+        className={`mt-1 text-[12px] font-medium truncate ${isLight ? 'text-[#18181b]' : 'text-[#e4e4e7]'}`}
+        title={doc.issuerName || 'Não informado'}
       >
-        {doc.issuerName || 'Não Informado'}
+        {doc.issuerName || 'Não informado'}
       </div>
 
-      {/* Bottom Row: Total & Actions */}
-      <div
-        className={`flex items-center justify-between pt-1.5 pl-5 border-t ${
-          currentTheme === 'light' ? 'border-[#e2e8f0]' : 'border-[#27272a]/70'
-        }`}
-      >
+      {/* Line 3: date + total */}
+      <div className="mt-1.5 flex items-center justify-between gap-2">
+        <span className="mono-num text-[10.5px] text-[#71717a] truncate">
+          {date}
+          {time ? ` · ${time}` : ''}
+        </span>
         <span
-          className={`text-xs font-bold ${
-            currentTheme === 'light' ? 'text-green-600' : 'text-green-400'
+          className={`mono-num text-[12px] font-semibold whitespace-nowrap ${
+            isLight ? 'text-emerald-700' : 'text-emerald-400'
           }`}
         >
-          {doc.totalAmount ? `R$ ${doc.totalAmount.toFixed(2)}` : 'R$ 0,00'}
+          {formatAmount(doc.totalAmount)}
         </span>
+      </div>
 
-        <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onDepreciateDoc?.(doc.id);
-            }}
-            className={`p-1 rounded transition-all cursor-pointer ${
-              isImmobilized
-                ? 'bg-emerald-500/15 text-emerald-500 hover:bg-emerald-600 hover:text-white ring-1 ring-emerald-500/30'
-                : currentTheme === 'light'
-                ? 'hover:bg-blue-600 hover:text-white text-[#64748b]'
-                : 'hover:bg-blue-600 hover:text-white text-[#71717a]'
-            }`}
-            title={
-              isImmobilized
-                ? 'Nota já possui item imobilizado (clique para adicionar outro)'
-                : 'Depreciar Nota (Imobilizado)'
-            }
-          >
-            <PackagePlus className="w-3.5 h-3.5" />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onSetMovingDocId(doc.id);
-            }}
-            className={`p-1 rounded transition-all cursor-pointer ${
-              currentTheme === 'light'
-                ? 'hover:bg-blue-600 hover:text-white text-[#64748b]'
-                : 'hover:bg-blue-600 hover:text-white text-[#71717a]'
-            }`}
-            title="Mover para outra pasta"
-          >
-            <MoveRight className="w-3.5 h-3.5" />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelectDocument(doc.id);
-              setTimeout(() => window.print(), 150);
-            }}
-            className={`p-1 rounded transition-all cursor-pointer ${
-              currentTheme === 'light'
-                ? 'hover:bg-blue-600 hover:text-white text-[#64748b]'
-                : 'hover:bg-blue-600 hover:text-white text-[#71717a]'
-            }`}
-            title="Imprimir DANFE"
-          >
-            <Printer className="w-3.5 h-3.5" />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onTriggerSingleDelete(doc.id, `Nº ${doc.number || 'S/N'}`);
-            }}
-            className="p-1 rounded hover:bg-red-500/20 hover:text-red-500 text-[#71717a] transition-all cursor-pointer"
-            title="Remover documento"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </button>
-        </div>
+      {/* Hover actions */}
+      <div
+        className={`absolute top-2 right-2 hidden group-hover:flex group-focus-within:flex items-center gap-0.5 rounded-lg border px-0.5 py-0.5 ${
+          isSelected
+            ? isLight
+              ? 'bg-white border-emerald-500/25'
+              : 'bg-[#0f1f1c] border-emerald-500/25'
+            : isLight
+            ? 'bg-white border-[#d4d4d8]'
+            : 'bg-[#18181b] border-[#3f3f46]'
+        }`}
+      >
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onDepreciateDoc?.(doc.id);
+          }}
+          className={`p-1 rounded-md transition-colors cursor-pointer ${
+            isImmobilized
+              ? 'bg-emerald-500/15 text-emerald-400'
+              : isLight
+              ? 'text-[#71717a] hover:bg-emerald-500/10 hover:text-emerald-700'
+              : 'text-[#a1a1aa] hover:bg-emerald-500/15 hover:text-emerald-300'
+          }`}
+          title={
+            isImmobilized
+              ? 'Nota já possui item imobilizado (clique para adicionar outro)'
+              : 'Depreciar nota (Imobilizado)'
+          }
+          aria-label="Depreciar nota"
+        >
+          <PackagePlus className="w-3.5 h-3.5" />
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onSetMovingDocId(doc.id);
+          }}
+          className={actionBtnClass}
+          title="Mover para outra pasta"
+          aria-label="Mover para outra pasta"
+        >
+          <MoveRight className="w-3.5 h-3.5" />
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectDocument(doc.id);
+            setTimeout(() => window.print(), 150);
+          }}
+          className={actionBtnClass}
+          title="Imprimir DANFE"
+          aria-label="Imprimir DANFE"
+        >
+          <Printer className="w-3.5 h-3.5" />
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onTriggerSingleDelete(doc.id, `Nº ${doc.number || 'S/N'}`);
+          }}
+          className={`p-1 rounded-md transition-colors cursor-pointer ${
+            isLight
+              ? 'text-[#71717a] hover:bg-red-500/10 hover:text-red-600'
+              : 'text-[#a1a1aa] hover:bg-red-500/15 hover:text-red-400'
+          }`}
+          title="Remover documento"
+          aria-label="Remover documento"
+        >
+          <Trash2 className="w-3.5 h-3.5" />
+        </button>
       </div>
     </div>
   );
@@ -262,14 +282,13 @@ export function DocumentListPane({
   onDepreciateDoc,
   immobilizedDocNumbers,
 }: DocumentListPaneProps) {
+  const isLight = currentTheme === 'light';
   const [renderedCount, setRenderedCount] = React.useState(INITIAL_BATCH_SIZE);
 
-  // Reset limit whenever folder or search filter changes
   React.useEffect(() => {
     setRenderedCount(INITIAL_BATCH_SIZE);
   }, [selectedFolderName, searchQuery, filteredDocuments]);
 
-  // If selected document is beyond initial batch, expand to ensure it is visible
   const selectedIndex = selectedDocumentId
     ? filteredDocuments.findIndex((d) => d.id === selectedDocumentId)
     : -1;
@@ -298,151 +317,125 @@ export function DocumentListPane({
     <div
       style={{ width: `${listWidth}px` }}
       className={`h-full flex flex-col shrink-0 print:hidden overflow-hidden relative border-r ${
-        currentTheme === 'light'
-          ? 'bg-[#f8fafc] border-[#e2e8f0]'
-          : 'bg-[#111114] border-[#27272a]'
+        isLight ? 'bg-white border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
       }`}
     >
-      {/* List Header with Multi-Select Controls */}
+      {/* List Header */}
       <div
-        className={`h-11 px-3 border-b flex items-center justify-between shrink-0 ${
-          currentTheme === 'light'
-            ? 'bg-white border-[#e2e8f0]'
-            : 'bg-[#141418] border-[#27272a]'
+        className={`h-11 px-3 border-b flex items-center justify-between shrink-0 gap-2 ${
+          isLight ? 'bg-white border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
         }`}
       >
         <div className="flex items-center gap-2 min-w-0 pr-1">
           {filteredDocuments.length > 0 && (
             <button
               onClick={() => onSelectAllDocs(!allFilteredSelected)}
-              className={`transition-colors cursor-pointer ${
-                currentTheme === 'light'
-                  ? 'text-[#64748b] hover:text-[#0f172a]'
-                  : 'text-[#71717a] hover:text-white'
+              className={`transition-colors cursor-pointer shrink-0 ${
+                isLight ? 'text-[#a1a1aa] hover:text-[#09090b]' : 'text-[#71717a] hover:text-white'
               }`}
               title={allFilteredSelected ? 'Desmarcar todos' : 'Selecionar todos os documentos'}
+              aria-label={allFilteredSelected ? 'Desmarcar todos' : 'Selecionar todos os documentos'}
             >
               {allFilteredSelected ? (
-                <CheckSquare className="w-4 h-4 text-blue-500" />
+                <CheckSquare className="w-3.5 h-3.5 text-emerald-400" />
               ) : (
-                <Square className="w-4 h-4" />
+                <Square className="w-3.5 h-3.5" />
               )}
             </button>
           )}
-          <FolderOpen className="w-3.5 h-3.5 text-blue-500 shrink-0" />
           <span
-            className={`text-xs font-bold truncate ${
-              currentTheme === 'light' ? 'text-[#0f172a]' : 'text-white'
-            }`}
+            className={`text-[12.5px] font-semibold truncate ${isLight ? 'text-[#09090b]' : 'text-[#fafafa]'}`}
             title={selectedFolderName}
           >
-            {selectedFolderName}
+            Documentos
           </span>
           <span
-            className={`px-1.5 py-0.2 rounded-full text-[10px] font-semibold shrink-0 ${
-              currentTheme === 'light'
-                ? 'bg-[#e2e8f0] text-[#475569]'
-                : 'bg-[#27272a] text-[#a1a1aa]'
+            className={`mono-num text-[10.5px] px-1.5 py-0.5 rounded shrink-0 ${
+              isLight ? 'bg-[#f4f4f5] text-[#71717a]' : 'bg-[#18181b] text-[#a1a1aa] border border-[#27272a]'
             }`}
+            title={`${filteredDocuments.length} documentos em ${selectedFolderName}`}
           >
             {filteredDocuments.length}
           </span>
           {Boolean(hiddenCount && hiddenCount > 0) && (
             <span
               title={`${hiddenCount} notas sem número/identificação estão ocultas pelas configurações`}
-              className="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20 shrink-0"
+              className="mono-num px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20 shrink-0"
             >
               {hiddenCount} ocultas
             </span>
           )}
         </div>
 
-        {/* Quick batch export button & selection counter */}
         <div className="flex items-center gap-1.5 shrink-0">
           {filteredDocuments.length > 0 && (
             <button
               onClick={() => onBatchPrint()}
-              className={`p-1.5 rounded text-[11px] font-medium flex items-center gap-1 transition-all cursor-pointer ${
-                currentTheme === 'light'
-                  ? 'text-[#475569] hover:text-blue-600 hover:bg-blue-50'
-                  : 'text-[#a1a1aa] hover:text-white hover:bg-white/10'
+              className={`p-1.5 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${
+                isLight
+                  ? 'text-[#52525b] hover:text-emerald-700 hover:bg-emerald-500/8'
+                  : 'text-[#a1a1aa] hover:text-emerald-300 hover:bg-emerald-500/10'
               }`}
-              title="Exportar todas as notas em PDF / Imprimir em Lote"
+              title="Exportar todas as notas em PDF / Imprimir em lote"
+              aria-label="Exportar lote em PDF"
             >
-              <Printer className="w-3.5 h-3.5 text-blue-500" />
-              <span className="hidden xl:inline">Exportar Lote</span>
+              <Printer className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">Exportar lote</span>
             </button>
           )}
           {selectedDocIds.length > 0 && (
-            <span className="text-[11px] font-semibold text-blue-500 shrink-0">
+            <span className="mono-num text-[10.5px] font-medium text-emerald-400 shrink-0">
               {selectedDocIds.length} sel.
             </span>
           )}
         </div>
       </div>
 
-      {/* Floating Bulk Actions Toolbar when documents are selected */}
+      {/* Bulk Actions Toolbar */}
       {selectedDocIds.length > 0 && (
         <div
           className={`px-2.5 py-1.5 border-b flex items-center justify-between gap-1.5 text-xs animate-in fade-in slide-in-from-top-1 ${
-            currentTheme === 'light'
-              ? 'bg-[#f1f5f9] border-[#e2e8f0]'
-              : 'bg-[#18181b] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#0d0d10] border-[#27272a]'
           }`}
         >
-          {/* Badge contador */}
-          <div className="flex items-center gap-1 shrink-0 select-none">
-            <span
-              className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
-                currentTheme === 'light'
-                  ? 'bg-blue-100 text-blue-700 border border-blue-200'
-                  : 'bg-blue-500/15 text-blue-400 border border-blue-500/25'
-              }`}
-            >
+          <div className="flex items-center gap-1.5 shrink-0 select-none">
+            <span className="mono-num px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
               {selectedDocIds.length}
             </span>
-            <span
-              className={`text-[11px] font-medium whitespace-nowrap ${
-                currentTheme === 'light' ? 'text-slate-600' : 'text-zinc-400'
-              }`}
-            >
+            <span className={`text-[10.5px] font-medium whitespace-nowrap ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
               {selectedDocIds.length === 1 ? 'selecionado' : 'selecionados'}
             </span>
           </div>
 
-          {/* Botões de Ação */}
           <div className="flex items-center gap-1 shrink-0">
-            {/* Imprimir / PDF */}
             <button
               onClick={() => onBatchPrint(selectedDocIds)}
-              className="h-7 px-2 bg-blue-600 hover:bg-blue-500 text-white rounded-md text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+              className="h-7 px-2 bg-emerald-500 hover:bg-emerald-400 text-[#022c22] rounded-md text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Exportar e imprimir notas fiscais selecionadas em PDF"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>PDF</span>
             </button>
 
-            {/* Mover */}
             <button
               onClick={onOpenBulkMove}
-              className={`h-7 px-2 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                currentTheme === 'light'
-                  ? 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300/80 shadow-2xs'
-                  : 'bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10'
+              className={`h-7 px-2 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                isLight
+                  ? 'bg-white hover:bg-[#f4f4f5] text-[#3f3f46] border-[#d4d4d8]'
+                  : 'bg-[#18181b] hover:bg-[#27272a] text-[#d4d4d8] border-[#3f3f46]'
               }`}
               title="Mover selecionados para outra pasta"
             >
-              <MoveRight className="w-3 h-3 text-slate-400" />
+              <MoveRight className="w-3 h-3" />
               <span>Mover</span>
             </button>
 
-            {/* Excluir (Soft Ghost Destructive) */}
             <button
               onClick={onTriggerBulkDelete}
-              className={`h-7 px-2 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                currentTheme === 'light'
-                  ? 'bg-red-50 hover:bg-red-100/80 text-red-600 border border-red-200'
-                  : 'bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20'
+              className={`h-7 px-2 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                isLight
+                  ? 'bg-red-50 hover:bg-red-100/80 text-red-600 border-red-200'
+                  : 'bg-red-500/10 hover:bg-red-500/20 text-red-400 border-red-500/20'
               }`}
               title="Excluir documentos selecionados"
             >
@@ -450,15 +443,15 @@ export function DocumentListPane({
               <span>Excluir</span>
             </button>
 
-            {/* Limpar Seleção (Deselect / Cancel) */}
             <button
               onClick={onClearDocSelection}
               className={`h-7 w-7 flex items-center justify-center rounded-md transition-colors cursor-pointer shrink-0 ${
-                currentTheme === 'light'
-                  ? 'text-slate-400 hover:text-slate-700 hover:bg-slate-200/60'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/10'
+                isLight
+                  ? 'text-[#a1a1aa] hover:text-[#09090b] hover:bg-[#e4e4e7]'
+                  : 'text-[#a1a1aa] hover:text-white hover:bg-[#27272a]'
               }`}
               title="Limpar seleção"
+              aria-label="Limpar seleção"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -466,17 +459,14 @@ export function DocumentListPane({
         </div>
       )}
 
-      {/* Document Cards List */}
-      <div
-        onScroll={handleScroll}
-        className="flex-1 overflow-y-auto p-2 space-y-1.5"
-      >
+      {/* Dense Document List */}
+      <div onScroll={handleScroll} className="flex-1 overflow-y-auto">
         {isDocsLoading && filteredDocuments.length === 0 ? (
-          <>
+          <div className="p-2 space-y-1">
             {Array.from({ length: 6 }).map((_, i) => (
               <DocumentCardSkeleton key={i} />
             ))}
-          </>
+          </div>
         ) : (
           visibleDocuments.map((doc) => (
             <DocumentCardItem
@@ -495,23 +485,23 @@ export function DocumentListPane({
           ))
         )}
 
-        {/* Empty state for documents list */}
         {filteredDocuments.length === 0 && !isDocsLoading && (
-          <EmptyState
-            icon="file"
-            title="Nenhum XML nesta pasta"
-            description={
-              searchQuery
-                ? 'Tente outra busca ou remova os filtros.'
-                : 'Arraste arquivos aqui ou clique em Importar XML no topo.'
-            }
-            ctaLabel="Importar XML"
-            ctaIcon={<UploadCloud className="w-3.5 h-3.5" />}
-            onCta={onTriggerUploadXml}
-          />
+          <div className="p-3">
+            <EmptyState
+              icon="file"
+              title="Nenhum XML nesta pasta"
+              description={
+                searchQuery
+                  ? 'Tente outra busca ou remova os filtros.'
+                  : 'Solte arquivos XML ou pastas ZIP aqui para importar.'
+              }
+              ctaLabel="Importar XML"
+              ctaIcon={<UploadCloud className="w-3.5 h-3.5" />}
+              onCta={onTriggerUploadXml}
+            />
+          </div>
         )}
       </div>
     </div>
   );
 }
-

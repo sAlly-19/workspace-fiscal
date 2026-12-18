@@ -33,7 +33,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
 }) => (
   <div className="flex-1 overflow-y-auto p-3">
     <div className="mb-3 flex items-center justify-between">
-      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+      <span className="text-[11px] font-medium text-[var(--text-muted)]">
         Empresas
       </span>
       <button
@@ -125,7 +125,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
                   title="Filtrar NF-e"
                   className={`rounded border py-1 font-medium transition cursor-pointer ${
                     activeFilter === 'NFE'
-                      ? 'border-[var(--primary)] bg-[var(--primary)] text-white font-semibold'
+                      ? 'border-[var(--primary)] bg-[#047857] text-white font-semibold'
                       : 'border-[var(--border-subtle)] bg-[var(--surface-panel)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -137,7 +137,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
                   title="Filtrar CT-e"
                   className={`rounded border py-1 font-medium transition cursor-pointer ${
                     activeFilter === 'CTE'
-                      ? 'border-[var(--primary)] bg-[var(--primary)] text-white font-semibold'
+                      ? 'border-[var(--primary)] bg-[#047857] text-white font-semibold'
                       : 'border-[var(--border-subtle)] bg-[var(--surface-panel)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -149,7 +149,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
                   title="Filtrar NFS-e"
                   className={`rounded border py-1 font-medium transition cursor-pointer ${
                     activeFilter === 'NFSE'
-                      ? 'border-[var(--primary)] bg-[var(--primary)] text-white font-semibold'
+                      ? 'border-[var(--primary)] bg-[#047857] text-white font-semibold'
                       : 'border-[var(--border-subtle)] bg-[var(--surface-panel)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -162,7 +162,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
                   title="Todos os tipos"
                   className={`flex items-center justify-center rounded border py-1 font-medium transition cursor-pointer ${
                     activeFilter === 'ALL'
-                      ? 'border-[var(--primary)] bg-[var(--primary)] text-white font-semibold'
+                      ? 'border-[var(--primary)] bg-[#047857] text-white font-semibold'
                       : 'border-[var(--border-subtle)] bg-[var(--surface-panel)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
                   }`}
                 >

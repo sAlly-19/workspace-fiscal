@@ -1,4 +1,11 @@
 import { formatUnit } from './dacte.helpers';
+import {
+  CARD_CLASS,
+  CARD_HEADER_CLASS,
+  FIELD_LABEL_CLASS,
+  NUMERIC_CLASS,
+} from '../preview/shared/document-styles';
+import { formatBrl, formatNumberBr } from '../preview/shared/document-formatters';
 
 export interface DacteCargoAndFreightProps {
   proPred: string;
@@ -19,66 +26,103 @@ export function DacteCargoAndFreight({
   totalPrestacao,
   valorReceber,
 }: DacteCargoAndFreightProps) {
+  const quantityList = Array.isArray(quantities) ? quantities : [];
+  const componentList = Array.isArray(components) ? components : [];
+
   return (
     <>
       {/* INFORMAÇÕES DA CARGA */}
-      <div className="border-b border-black">
-        <div className="bg-gray-100 px-2 py-0.5 font-bold text-[7px] border-b border-black uppercase">
-          INFORMAÇÕES DA CARGA
-        </div>
-        <div className="p-1.5 grid grid-cols-4 gap-2 text-[7.5px] border-b border-gray-200">
-          <div className="col-span-2">
-            <b>Produto Predominante:</b> <span className="font-bold uppercase">{proPred}</span>
+      <section className="mb-3 last:mb-0">
+        <div className={CARD_CLASS}>
+          <div className={CARD_HEADER_CLASS}>
+            <span>Informações da carga</span>
           </div>
-          <div>
-            <b>Outras Características:</b> {outCat}
-          </div>
-          <div>
-            <b>Valor Total da Carga:</b> <span className="font-bold">R$ {vCarga.toFixed(2)}</span>
-          </div>
-        </div>
-        {/* Quantidades e Medidas */}
-        <div className="p-1.5 flex flex-wrap gap-4 text-[7.5px] bg-gray-50/50">
-          {quantities.length > 0 ? (
-            quantities.map((q: any, idx: number) => (
-              <div key={idx} className="flex gap-1 items-baseline">
-                <span className="text-gray-600 font-bold uppercase">{q.measureType}:</span>
-                <span className="font-mono font-bold">
-                  {q.quantity.toFixed(q.measureType.includes('VOLUME') ? 0 : 3)} {formatUnit(q.unit)}
-                </span>
+          <div className="grid gap-x-4 gap-y-2 px-3 py-2.5 sm:grid-cols-4">
+            <div className="sm:col-span-2">
+              <div className={FIELD_LABEL_CLASS}>Produto predominante</div>
+              <div className="mt-0.5 text-[9px] font-semibold uppercase leading-snug text-zinc-900">
+                {proPred || '-'}
               </div>
-            ))
-          ) : (
-            <div className="text-gray-500 italic">Pesos e volumes não discriminados no XML</div>
-          )}
-        </div>
-      </div>
-
-      {/* COMPONENTES DO VALOR DA PRESTAÇÃO E VALOR DO SERVIÇO */}
-      <div className="border-b border-black">
-        <div className="bg-gray-100 px-2 py-0.5 font-bold text-[7px] border-b border-black uppercase">
-          COMPONENTES DO VALOR DA PRESTAÇÃO DO SERVIÇO
-        </div>
-        <div className="p-1.5 flex flex-wrap gap-x-6 gap-y-1 text-[7.5px] border-b border-gray-200">
-          {components.map((comp: any, idx: number) => (
-            <div key={idx} className="flex gap-2 items-baseline">
-              <span className="text-gray-600 font-bold uppercase">{comp.name}:</span>
-              <span className="font-mono font-bold">R$ {comp.amount.toFixed(2)}</span>
             </div>
-          ))}
-        </div>
-        <div className="p-1.5 bg-gray-50 flex justify-between items-center text-[8px]">
-          <div>
-            <span className="text-gray-600 font-bold uppercase mr-2">VALOR TOTAL DO SERVIÇO:</span>
-            <span className="font-mono font-bold text-[10px]">R$ {totalPrestacao.toFixed(2)}</span>
+            <div>
+              <div className={FIELD_LABEL_CLASS}>Outras características</div>
+              <div className="mt-0.5 break-words text-[8.5px] font-semibold leading-snug text-zinc-900">
+                {outCat || '-'}
+              </div>
+            </div>
+            <div>
+              <div className={FIELD_LABEL_CLASS}>Valor total da carga</div>
+              <div className={`mt-0.5 text-[9px] font-bold leading-snug text-zinc-900 ${NUMERIC_CLASS}`}>
+                {formatBrl(vCarga)}
+              </div>
+            </div>
           </div>
-          <div>
-            <span className="text-gray-700 font-bold uppercase mr-2">VALOR A RECEBER:</span>
-            <span className="font-mono font-black text-[12px]">R$ {valorReceber.toFixed(2)}</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-zinc-200 bg-zinc-50/60 px-3 py-2 text-[7.5px]">
+            <span className={FIELD_LABEL_CLASS}>Quantidades e medidas</span>
+            {quantityList.length > 0 ? (
+              quantityList.map((q: any, idx: number) => {
+                const digits = String(q?.measureType || '').toUpperCase().includes('VOLUME') ? 0 : 3;
+                return (
+                  <div key={idx} className="flex items-baseline gap-1.5">
+                    <span className="text-[6.5px] font-semibold uppercase tracking-[0.06em] text-zinc-600">
+                      {q?.measureType || 'Quantidade'}:
+                    </span>
+                    <span className={`font-mono text-[8px] font-semibold text-zinc-900 ${NUMERIC_CLASS}`}>
+                      {formatNumberBr(q?.quantity ?? 0, digits, digits)} {formatUnit(q?.unit || '')}
+                    </span>
+                  </div>
+                );
+              })
+            ) : (
+              <span className="text-[7.5px] italic text-zinc-500">
+                Pesos e volumes não discriminados no XML
+              </span>
+            )}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* COMPONENTES DO VALOR DA PRESTAÇÃO / VALOR A RECEBER */}
+      <section className="mb-3 last:mb-0">
+        <div className={CARD_CLASS}>
+          <div className={CARD_HEADER_CLASS}>
+            <span>Componentes do valor da prestação do serviço</span>
+          </div>
+          {componentList.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
+              {componentList.map((comp: any, idx: number) => (
+                <div
+                  key={idx}
+                  className="border-b border-r border-zinc-200 px-3 py-2 last:border-r-0"
+                >
+                  <div className={FIELD_LABEL_CLASS}>{comp?.name || 'Componente'}</div>
+                  <div className={`mt-0.5 text-[9px] font-semibold leading-snug text-zinc-900 ${NUMERIC_CLASS}`}>
+                    {formatBrl(comp?.amount ?? 0)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="px-3 py-2.5 text-[8px] italic text-zinc-500">
+              Componentes do valor não discriminados no XML.
+            </div>
+          )}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 bg-zinc-50 px-3 py-2.5">
+            <div>
+              <div className={FIELD_LABEL_CLASS}>Valor total do serviço</div>
+              <div className={`mt-0.5 text-[10px] font-bold leading-snug text-zinc-900 ${NUMERIC_CLASS}`}>
+                {formatBrl(totalPrestacao)}
+              </div>
+            </div>
+            <div className="text-right">
+              <div className={FIELD_LABEL_CLASS}>Valor a receber</div>
+              <div className={`mt-0.5 text-[12px] font-bold leading-none text-zinc-900 ${NUMERIC_CLASS}`}>
+                {formatBrl(valorReceber)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
-

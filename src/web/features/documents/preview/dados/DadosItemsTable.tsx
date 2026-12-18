@@ -35,15 +35,15 @@ function DadosItemsTableContent({
   return (
     <div
       className={`rounded-xl overflow-hidden border ${
-        isLight ? 'border-[#e2e8f0] bg-white' : 'border-[#27272a] bg-[#09090b]'
+        isLight ? 'border-[#e4e4e7] bg-white' : 'border-[#27272a] bg-[#09090b]'
       }`}
     >
       <div
         className={`px-4 py-2.5 border-b flex items-center justify-between ${
-          isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+          isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
         }`}
       >
-        <span className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+        <span className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
           Itens da Nota ({items.length})
         </span>
       </div>
@@ -52,7 +52,7 @@ function DadosItemsTableContent({
           <thead
             className={`border-b ${
               isLight
-                ? 'bg-[#f1f5f9] text-[#64748b] border-[#e2e8f0]'
+                ? 'bg-[#f4f4f5] text-[#71717a] border-[#e4e4e7]'
                 : 'bg-[#18181b] text-[#a1a1aa] border-[#27272a]'
             }`}
           >
@@ -69,27 +69,27 @@ function DadosItemsTableContent({
           </thead>
           <tbody
             className={`divide-y ${
-              isLight ? 'divide-[#e2e8f0] text-[#0f172a]' : 'divide-[#18181b] text-[#fafafa]'
+              isLight ? 'divide-[#e4e4e7] text-[#09090b]' : 'divide-[#18181b] text-[#fafafa]'
             }`}
           >
             {displayedItems.map((item: any, idx: number) => (
-              <tr key={item.id || idx} className={isLight ? 'hover:bg-[#f8fafc]' : 'hover:bg-white/5'}>
-                <td className={`px-3 py-2 font-mono ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <tr key={item.id || idx} className={isLight ? 'hover:bg-[#fafafa]' : 'hover:bg-white/5'}>
+                <td className={`px-3 py-2 font-mono ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   {item.code || '-'}
                 </td>
                 <td className="px-3 py-2 font-medium">{item.description}</td>
-                <td className={`px-3 py-2 font-mono ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                <td className={`px-3 py-2 font-mono ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   {item.ncm || '-'}
                 </td>
                 <td className="px-3 py-2 font-mono font-semibold text-blue-500">{item.cfop || '-'}</td>
-                <td className="px-3 py-2 text-center uppercase font-mono text-[11px]">{item.unit || 'UN'}</td>
+                <td className="px-3 py-2 text-center font-mono text-[11px]">{item.unit || 'UN'}</td>
                 <td className="px-3 py-2 text-right font-medium">{item.quantity}</td>
-                <td className={`px-3 py-2 text-right ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                <td className={`px-3 py-2 text-right ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   R$ {item.unitPrice?.toFixed(2) || '0.00'}
                 </td>
                 <td
                   className={`px-3 py-2 text-right font-semibold ${
-                    isLight ? 'text-[#0f172a]' : 'text-emerald-400'
+                    isLight ? 'text-[#09090b]' : 'text-emerald-400'
                   }`}
                 >
                   R$ {item.totalPrice?.toFixed(2) || '0.00'}
@@ -102,10 +102,10 @@ function DadosItemsTableContent({
       {hasMore && (
         <div
           className={`px-4 py-2.5 border-t flex items-center justify-between text-xs ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
           }`}
         >
-          <span className={isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}>
+          <span className={isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}>
             Exibindo {INITIAL_ITEMS_LIMIT} de {items.length} itens
           </span>
           <button

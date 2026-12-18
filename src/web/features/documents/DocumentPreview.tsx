@@ -283,8 +283,8 @@ export function DocumentPreview({
 
   return (
     <div
-      className={`flex flex-col h-full overflow-hidden print:bg-white print:overflow-visible ${
-        currentTheme === 'light' ? 'bg-[#f8fafc] text-[#0f172a]' : 'bg-[#18181b] text-[#fafafa]'
+      className={`flex flex-col h-full overflow-hidden print:bg-white print:overflow-visible bg-[var(--preview-canvas-bg)] ${
+        currentTheme === 'light' ? 'text-[#09090b]' : 'text-[#fafafa]'
       }`}
     >
       {/* Action Header */}

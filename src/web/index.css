@@ -1,3 +1,5 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
 /* =========================================================================
@@ -14,6 +16,209 @@
 
 body:not(.electron-app) #custom-titlebar {
   display: none !important;
+}
+
+/* =========================================================================
+   0.2 ESCALA DE AÇÃO ACESSÍVEL
+   Tons 500/600/700 das famílias de ação garantem contraste AA (>= 4.5:1)
+   com texto branco em botões preenchidos (esmeralda #047857) e texto
+   esmeralda claro (#34D399) em superfícies escuras.
+   ========================================================================= */
+@theme {
+  --color-blue-400: #34d399;
+  --color-blue-500: #047857;
+  --color-blue-600: #047857;
+  --color-blue-700: #065f46;
+  --color-blue-800: #065f46;
+  --color-indigo-400: #34d399;
+  --color-indigo-500: #047857;
+  --color-indigo-600: #047857;
+  --color-purple-400: #34d399;
+  --color-purple-500: #047857;
+  --color-purple-600: #047857;
+  --color-violet-400: #34d399;
+  --color-violet-500: #047857;
+  --color-violet-600: #047857;
+  --color-fuchsia-400: #34d399;
+  --color-fuchsia-500: #047857;
+  --color-fuchsia-600: #047857;
+  --color-cyan-400: #34d399;
+  --color-cyan-500: #047857;
+  --color-cyan-600: #047857;
+  --color-sky-400: #34d399;
+  --color-sky-500: #047857;
+  --color-sky-600: #047857;
+  --color-teal-400: #34d399;
+  --color-teal-500: #047857;
+  --color-teal-600: #047857;
+  --color-green-400: #34d399;
+  --color-green-500: #047857;
+  --color-green-600: #047857;
+  --color-amber-600: #b45309;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* =========================================================================
+   0.1 PRECISION DARK — DESIGN TOKENS (Tailwind v4 theme map)
+   Remapeia a paleta legada (blue/purple/cyan/slate) para a identidade sóbria:
+   neutros frios + esmeralda de ação + badges semânticos dessaturados.
+   ========================================================================= */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Primária: esmeralda Precision Dark */
+  --color-blue-50: #ecfdf5;
+  --color-blue-100: #d1fae5;
+  --color-blue-200: #a7f3d0;
+  --color-blue-300: #6ee7b7;
+  --color-blue-400: #34d399;
+  --color-blue-500: #059669;
+  --color-blue-600: #047857;
+  --color-blue-700: #065f46;
+  --color-blue-800: #064e3b;
+  --color-blue-900: #064e3b;
+  --color-blue-950: #022c22;
+
+  --color-indigo-50: #ecfdf5;
+  --color-indigo-100: #d1fae5;
+  --color-indigo-200: #a7f3d0;
+  --color-indigo-300: #6ee7b7;
+  --color-indigo-400: #34d399;
+  --color-indigo-500: #059669;
+  --color-indigo-600: #047857;
+  --color-indigo-700: #065f46;
+  --color-indigo-800: #064e3b;
+  --color-indigo-900: #064e3b;
+  --color-indigo-950: #022c22;
+
+  --color-purple-50: #ecfdf5;
+  --color-purple-100: #d1fae5;
+  --color-purple-200: #a7f3d0;
+  --color-purple-300: #6ee7b7;
+  --color-purple-400: #34d399;
+  --color-purple-500: #059669;
+  --color-purple-600: #047857;
+  --color-purple-700: #065f46;
+  --color-purple-800: #064e3b;
+  --color-purple-900: #064e3b;
+  --color-purple-950: #022c22;
+
+  --color-violet-50: #ecfdf5;
+  --color-violet-100: #d1fae5;
+  --color-violet-200: #a7f3d0;
+  --color-violet-300: #6ee7b7;
+  --color-violet-400: #34d399;
+  --color-violet-500: #059669;
+  --color-violet-600: #047857;
+  --color-violet-700: #065f46;
+  --color-violet-800: #064e3b;
+  --color-violet-900: #064e3b;
+  --color-violet-950: #022c22;
+
+  --color-fuchsia-50: #ecfdf5;
+  --color-fuchsia-100: #d1fae5;
+  --color-fuchsia-200: #a7f3d0;
+  --color-fuchsia-300: #6ee7b7;
+  --color-fuchsia-400: #34d399;
+  --color-fuchsia-500: #059669;
+  --color-fuchsia-600: #047857;
+  --color-fuchsia-700: #065f46;
+  --color-fuchsia-800: #064e3b;
+  --color-fuchsia-900: #064e3b;
+  --color-fuchsia-950: #022c22;
+
+  --color-cyan-50: #ecfdf5;
+  --color-cyan-100: #d1fae5;
+  --color-cyan-200: #a7f3d0;
+  --color-cyan-300: #6ee7b7;
+  --color-cyan-400: #34d399;
+  --color-cyan-500: #059669;
+  --color-cyan-600: #047857;
+  --color-cyan-700: #065f46;
+  --color-cyan-800: #064e3b;
+  --color-cyan-900: #064e3b;
+  --color-cyan-950: #022c22;
+
+  --color-sky-50: #ecfdf5;
+  --color-sky-100: #d1fae5;
+  --color-sky-200: #a7f3d0;
+  --color-sky-300: #6ee7b7;
+  --color-sky-400: #34d399;
+  --color-sky-500: #059669;
+  --color-sky-600: #047857;
+  --color-sky-700: #065f46;
+  --color-sky-800: #064e3b;
+  --color-sky-900: #064e3b;
+  --color-sky-950: #022c22;
+
+  --color-teal-50: #ecfdf5;
+  --color-teal-100: #d1fae5;
+  --color-teal-200: #a7f3d0;
+  --color-teal-300: #6ee7b7;
+  --color-teal-400: #34d399;
+  --color-teal-500: #059669;
+  --color-teal-600: #047857;
+  --color-teal-700: #065f46;
+  --color-teal-800: #064e3b;
+  --color-teal-900: #064e3b;
+  --color-teal-950: #022c22;
+
+  --color-green-50: #ecfdf5;
+  --color-green-100: #d1fae5;
+  --color-green-200: #a7f3d0;
+  --color-green-300: #6ee7b7;
+  --color-green-400: #34d399;
+  --color-green-500: #059669;
+  --color-green-600: #047857;
+  --color-green-700: #065f46;
+  --color-green-800: #064e3b;
+  --color-green-900: #064e3b;
+  --color-green-950: #022c22;
+
+  /* Emeralds nativos alinhados ao token */
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #047857;
+
+  /* Coral para alertas / cancelamentos */
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+
+  /* Neutros frios (zinc) */
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #09090b;
+
+  --color-zinc-50: #fafafa;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
 }
 
 /* =========================================================================
@@ -34,17 +239,17 @@ body:not(.electron-app) #custom-titlebar {
   background: #52525b;
 }
 .theme-light *::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d4d4d8;
 }
 .theme-light *::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a1a1aa;
 }
 * {
   scrollbar-width: thin;
   scrollbar-color: #3f3f46 transparent;
 }
 .theme-light * {
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: #d4d4d8 transparent;
 }
 
 html, body {
@@ -52,96 +257,110 @@ html, body {
   color: #fafafa;
   margin: 0;
   padding: 0;
+  font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 /* =========================================================================
-   2. SISTEMA DE TEMAS: DARK E LIGHT
+   2. SISTEMA DE TEMAS: DARK E LIGHT (Precision Dark)
    ========================================================================= */
 
-/* --- TEMA: DARK (Escuro Profissional) --- */
+/* --- TEMA: DARK --- */
 .theme-dark {
   color-scheme: dark;
   --bg-app: #09090b;
   --bg-header: #111114;
-  --bg-panel-left: #0d0d10;
-  --bg-panel-center: #101014;
-  --bg-panel-right: #09090b;
-  --bg-card: #141418;
-  --bg-card-hover: #1c1c22;
-  --bg-card-selected: #1e293b;
+  --bg-panel-left: #111114;
+  --bg-panel-center: #111114;
+  --bg-panel-right: #141417;
+  --bg-card: #111114;
+  --bg-card-hover: #18181b;
+  --bg-card-selected: #12201c;
   --bg-subtle: #18181b;
   --bg-input: #18181b;
   --border-app: #27272a;
-  --border-subtle: #1f1f23;
-  --border-default: #303036;
+  --border-subtle: #27272a;
+  --border-default: #27272a;
   --border-strong: #3f3f46;
   --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  --preview-canvas-bg: #09090b;
+  --preview-canvas-bg: #141417;
   --split-resizer: #27272a;
-  --split-resizer-hover: #3b82f6;
+  --split-resizer-hover: #10b981;
 
   /* Tokens específicos do módulo Buscador NF */
   --surface-app: #09090b;
   --surface-header: #111114;
-  --surface-sidebar: #0f0f12;
-  --surface-workspace: #0c0c0f;
-  --surface-panel: #151518;
-  --surface-card: #18181b;
-  --surface-inset: #101014;
-  --surface-input: #111114;
-  --surface-hover: #202024;
-  --surface-selected: #3b0764;
+  --surface-sidebar: #111114;
+  --surface-workspace: #09090b;
+  --surface-panel: #111114;
+  --surface-card: #111114;
+  --surface-inset: #18181b;
+  --surface-input: #18181b;
+  --surface-hover: #18181b;
+  --surface-selected: #12201c;
   --surface-overlay: rgb(0 0 0 / 0.72);
-  --primary: #9333ea;
-  --primary-hover: #a855f7;
+  --primary: #10b981;
+  --primary-hover: #34d399;
   --success: #34d399;
   --warning: #fbbf24;
-  --danger: #fb7185;
+  --danger: #f87171;
+
+  /* Semântica fiscal */
+  --accent-nfe: #60a5fa;
+  --accent-cte: #a78bfa;
+  --accent-nfse: #34d399;
+  --accent-alert: #f87171;
 }
 
-/* --- TEMA: LIGHT (Claro Elegante & Limpo) --- */
+/* --- TEMA: LIGHT --- */
 .theme-light {
   color-scheme: light;
-  --bg-app: #f8fafc;
+  --bg-app: #fafafa;
   --bg-header: #ffffff;
-  --bg-panel-left: #f1f5f9;
-  --bg-panel-center: #f8fafc;
-  --bg-panel-right: #e2e8f0;
+  --bg-panel-left: #fafafa;
+  --bg-panel-center: #ffffff;
+  --bg-panel-right: #f4f4f5;
   --bg-card: #ffffff;
-  --bg-card-hover: #f1f5f9;
-  --bg-card-selected: #dbeafe;
-  --bg-subtle: #e2e8f0;
+  --bg-card-hover: #f4f4f5;
+  --bg-card-selected: #ecfdf5;
+  --bg-subtle: #f4f4f5;
   --bg-input: #ffffff;
-  --border-app: #e2e8f0;
-  --border-subtle: #cbd5e1;
-  --border-default: #cbd5e1;
-  --border-strong: #94a3b8;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --preview-canvas-bg: #e2e8f0;
-  --split-resizer: #cbd5e1;
-  --split-resizer-hover: #2563eb;
+  --border-app: #e4e4e7;
+  --border-subtle: #e4e4e7;
+  --border-default: #d4d4d8;
+  --border-strong: #a1a1aa;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --preview-canvas-bg: #f4f4f5;
+  --split-resizer: #e4e4e7;
+  --split-resizer-hover: #059669;
 
   /* Tokens específicos do módulo Buscador NF */
-  --surface-app: #e9edf3;
+  --surface-app: #fafafa;
   --surface-header: #ffffff;
-  --surface-sidebar: #f8fafc;
-  --surface-workspace: #eef2f7;
+  --surface-sidebar: #fafafa;
+  --surface-workspace: #fafafa;
   --surface-panel: #ffffff;
   --surface-card: #ffffff;
-  --surface-inset: #f1f5f9;
+  --surface-inset: #f4f4f5;
   --surface-input: #ffffff;
-  --surface-hover: #e8edf4;
-  --surface-selected: #f3e8ff;
-  --surface-overlay: rgb(15 23 42 / 0.55);
-  --primary: #7e22ce;
-  --primary-hover: #9333ea;
+  --surface-hover: #f4f4f5;
+  --surface-selected: #ecfdf5;
+  --surface-overlay: rgb(9 9 11 / 0.45);
+  --primary: #059669;
+  --primary-hover: #10b981;
   --success: #059669;
   --warning: #d97706;
-  --danger: #e11d48;
+  --danger: #dc2626;
+
+  /* Semântica fiscal */
+  --accent-nfe: #2563eb;
+  --accent-cte: #7c3aed;
+  --accent-nfse: #059669;
+  --accent-alert: #dc2626;
 }
 
 .theme-dark input,
@@ -160,6 +379,139 @@ html, body {
 .theme-light input::placeholder,
 .theme-light textarea::placeholder {
   color: var(--text-muted);
+}
+
+/* =========================================================================
+   2.1 BASE TIPOGRÁFICA E FOCO
+   ========================================================================= */
+h1, h2, h3, h4, h5 {
+  letter-spacing: -0.01em;
+}
+
+.font-mono,
+code,
+kbd,
+samp {
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums,
+.mono-num {
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(button, a, input, select, textarea, [role='button'], [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(16 185 129 / 0.28);
+}
+
+/* =========================================================================
+   2.2 COMPONENTES UTILITÁRIOS PRECISION DARK
+   ========================================================================= */
+.pd-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-app);
+  border-radius: 12px;
+}
+
+.pd-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-inset);
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pd-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid var(--border-app);
+  background: var(--surface-inset);
+}
+
+/* Badges semânticos fiscais (fundo translúcido 12% + texto de alto contraste) */
+.pd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pd-badge-nfe {
+  color: var(--accent-nfe);
+  background: color-mix(in srgb, var(--accent-nfe) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-nfe) 22%, transparent);
+}
+.pd-badge-cte {
+  color: var(--accent-cte);
+  background: color-mix(in srgb, var(--accent-cte) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-cte) 22%, transparent);
+}
+.pd-badge-nfse {
+  color: var(--accent-nfse);
+  background: color-mix(in srgb, var(--accent-nfse) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-nfse) 22%, transparent);
+}
+.pd-badge-alert {
+  color: var(--accent-alert);
+  background: color-mix(in srgb, var(--accent-alert) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-alert) 22%, transparent);
+}
+.pd-badge-neutral {
+  color: var(--text-secondary);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-app);
+  font-family: 'Inter Variable', 'Inter', sans-serif;
+}
+
+/* Barra de progresso fina */
+.pd-progress {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--surface-inset);
+  overflow: hidden;
+}
+.pd-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 240ms ease;
+}
+
+@keyframes pd-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pd-fade-up {
+  animation: pd-fade-up 280ms ease-out both;
 }
 
 /* =========================================================================
