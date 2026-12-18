@@ -57,6 +57,11 @@ function formatBRL(cents: number): string {
   return (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
+/** Documentos fiscais armazenam totalAmount em reais (ex.: 185000.00). */
+function formatDocumentAmount(value: number): string {
+  return (Number(value) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
 function formatDateShort(value?: string): string {
   if (!value) return '—';
   const d = new Date(value);
@@ -264,7 +269,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
       id: `doc-${doc.id}`,
       title: `${doc.type || 'NF-e'} ${doc.number || 'S/N'}`,
       subtitle: doc.issuerName || doc.recipientName || doc.accessKey || 'Documento fiscal',
-      meta: doc.totalAmount ? formatBRL(doc.totalAmount) : formatDateShort(doc.issueDate),
+      meta: doc.totalAmount ? formatDocumentAmount(doc.totalAmount) : formatDateShort(doc.issueDate),
       run: () => openDocument(doc),
     }));
 
@@ -681,7 +686,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
                           {formatDateShort(doc.issueDate)}
                         </span>
                         <span className="mono-num text-[11.5px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap text-right min-w-[92px]">
-                          {doc.totalAmount ? formatBRL(doc.totalAmount) : '—'}
+                          {doc.totalAmount ? formatDocumentAmount(doc.totalAmount) : '—'}
                         </span>
                         <span className={typeBadgeClass(doc.type)}>{doc.type || 'NF-e'}</span>
                       </button>

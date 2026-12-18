@@ -46,6 +46,8 @@ O **Workspace Fiscal** é uma aplicação desktop corporativa de alta performanc
 ### Hub Principal do Sistema
 Acesso centralizado aos módulos do sistema, contadores em tempo real de documentos e ativos patrimoniais, e atalhos rápidos.
 
+Capturas do Workspace Fiscal 4.0.0 com notas fiscais e movimentações demonstrativas.
+
 ![Hub Principal](docs/screenshots/01-hub-principal.png)
 
 ---
