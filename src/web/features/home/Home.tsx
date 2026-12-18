@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
-  Boxes,
   FileSearch,
   FileText,
   Folder,
@@ -17,6 +16,7 @@ import {
 import { useWorkspaceStore } from '../../stores/workspace.store';
 import { useDepreciationStore } from '../../stores/depreciation.store';
 import { TitleBar } from '../../components/TitleBar';
+import { BrandLogo } from '../../components/BrandLogo';
 import { CURRENT_APP_VERSION } from '../../components/whats-new/whatsNewData';
 
 interface HomeProps {
@@ -301,13 +301,11 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
       {/* Top bar */}
       <header className="h-16 shrink-0 border-b border-[var(--border-app)] bg-[var(--bg-header)] flex items-center justify-between px-5 gap-4">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/12 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
-            <Boxes className="w-4.5 h-4.5" />
-          </div>
-          <div className="leading-tight min-w-0">
-            <div className="text-[13px] font-semibold tracking-tight truncate">Workspace Fiscal</div>
-            <div className="text-[10.5px] text-[var(--text-muted)] truncate">Hub fiscal desktop</div>
-          </div>
+          <BrandLogo size="sm" showText withBadge className="shrink-0" />
+          <span className="hidden md:block h-5 w-px shrink-0 bg-[var(--border-app)]" />
+          <span className="hidden md:inline text-[10.5px] text-[var(--text-muted)] truncate">
+            Hub fiscal desktop
+          </span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -355,8 +353,8 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
       <main className="flex-1 overflow-y-auto">
         <div className="w-full max-w-6xl mx-auto px-5 md:px-7 py-7 md:py-8">
           <div className="pd-fade-up">
-            <h1 className="text-[22px] md:text-[24px] font-semibold tracking-tight leading-tight">
-              Workspace Fiscal
+            <h1 className="flex items-center">
+              <BrandLogo size="lg" showText withBadge />
             </h1>
             <p className="mt-1.5 text-[12.5px] text-[var(--text-secondary)]">
               Command Center · Selecione um módulo ou pressione{' '}

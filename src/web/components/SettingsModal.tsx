@@ -10,6 +10,7 @@ import {
   ClipboardListIcon,
 } from 'lucide-react';
 import { useWorkspaceStore } from '../stores/workspace.store';
+import { BrandLogo } from './BrandLogo';
 import { ConfirmModal } from './ConfirmModal';
 import { toast } from './Toast';
 import { apiFetch } from '../lib/api';
@@ -299,8 +300,9 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
               isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
             }`}
           >
-            <div className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
-              Workspace Fiscal v{CURRENT_APP_VERSION}
+            <div className={`theme-${isLight ? 'light' : 'dark'} flex items-center gap-2 text-[11px] text-[#71717a]`}>
+              <BrandLogo size="sm" />
+              <span>Workspace Fiscal v{CURRENT_APP_VERSION}</span>
             </div>
             <button
               onClick={close}

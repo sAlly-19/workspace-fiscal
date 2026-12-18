@@ -1,60 +1,33 @@
-import { Calendar, SlidersHorizontal, Download, Check } from 'lucide-react';
-import { CompetencePicker } from '../../../../components/CompetencePicker';
-import { formatCentsBRL, competenceLabel, MONTHS_PT_FULL } from '../../utils/formatters';
+import { Check } from 'lucide-react';
+import { formatCentsBRL, competenceLabel } from '../../utils/formatters';
 
 export interface DashboardTabProps {
   isLight: boolean;
   competence: string;
-  setCompetence: (comp: string) => void;
+  setCompetence?: (comp: string) => void;
   dashboard: any;
   monthly: any;
   totalAssetsCount: number;
-  isGenerating: boolean;
-  onOpenCsvLayout: () => void;
-  onExportDirectly: () => void;
+  isGenerating?: boolean;
+  onOpenCsvLayout?: () => void;
+  onExportDirectly?: () => void;
 }
 
 export function DashboardTab({
   isLight,
   competence,
-  setCompetence,
   dashboard,
   monthly,
   totalAssetsCount,
-  isGenerating,
-  onOpenCsvLayout,
-  onExportDirectly,
 }: DashboardTabProps) {
   const totalAssets = dashboard?.totalAssets ?? totalAssetsCount;
   const fullyDepreciated = dashboard?.fullyDepreciated ?? 0;
   const totalAcquisition = dashboard?.totalAcquisition ?? 0;
   const totalCurrent = dashboard?.totalCurrent ?? 0;
   const accumulated = Math.max(0, totalAcquisition - totalCurrent);
-  const monthLabel = MONTHS_PT_FULL[parseInt(competence.split('-')[1], 10) - 1];
 
   return (
     <div className="p-5 md:p-6 max-w-6xl mx-auto space-y-4">
-      {/* Competência */}
-      <div className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border ${isLight ? 'bg-white border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'}`}>
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
-            <Calendar className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <div className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Competência</div>
-            <div className={`text-sm font-semibold tracking-tight truncate ${isLight ? 'text-[#09090b]' : 'text-[#fafafa]'}`}>
-              {competenceLabel(competence)}
-            </div>
-          </div>
-        </div>
-        <CompetencePicker
-          value={competence}
-          onChange={setCompetence}
-          isLight={isLight}
-          label={`${monthLabel} / ${competence.split('-')[0]}`}
-        />
-      </div>
-
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div className={`p-4 rounded-xl border ${isLight ? 'bg-white border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'}`}>
@@ -102,28 +75,6 @@ export function DashboardTab({
           <span className={`text-xs font-semibold ${isLight ? 'text-[#09090b]' : 'text-[#fafafa]'}`}>
             Depreciação · {competenceLabel(competence)}
           </span>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={onOpenCsvLayout}
-              disabled={!monthly || monthly.count === 0}
-              title="Personalizar colunas e posições do CSV exportado"
-              className={`px-3 py-1.5 rounded-lg text-[11.5px] font-medium border flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
-                isLight
-                  ? 'bg-white hover:bg-[#f4f4f5] border-[#d4d4d8] text-[#3f3f46]'
-                  : 'bg-[#18181b] hover:bg-[#27272a] border-[#3f3f46] text-[#e4e4e7]'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Colunas do CSV</span>
-            </button>
-            <button
-              onClick={onExportDirectly}
-              disabled={isGenerating || !monthly || monthly.count === 0}
-              className="px-4 py-1.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-[#022c22] rounded-lg text-[11.5px] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" /> {isGenerating ? 'Gerando...' : 'Exportar CSV'}
-            </button>
-          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">

@@ -20,6 +20,7 @@ export interface NfseWorkspaceProps {
   onOpenFileFolder: (filePath: string) => void;
   onSyncStateChange?: (syncing: boolean) => void;
   registerSyncTrigger?: (trigger: () => Promise<void>) => void;
+  onLastNsuChange?: (lastNsu: string) => void;
   selectedDocIds?: number[];
   onToggleSelectDoc?: (id: number) => void;
   onToggleSelectAll?: (allDocIds?: number[]) => void;
@@ -34,6 +35,7 @@ export const NfseWorkspace: React.FC<NfseWorkspaceProps> = ({
   onOpenFileFolder,
   onSyncStateChange,
   registerSyncTrigger,
+  onLastNsuChange,
   selectedDocIds: propSelectedDocIds,
   onToggleSelectDoc: propOnToggleSelectDoc,
   onToggleSelectAll: propOnToggleSelectAll,
@@ -99,6 +101,10 @@ export const NfseWorkspace: React.FC<NfseWorkspaceProps> = ({
   useEffect(() => {
     onSyncStateChange?.(state.syncing || state.status.isRunning);
   }, [state.syncing, state.status.isRunning, onSyncStateChange]);
+
+  useEffect(() => {
+    onLastNsuChange?.(state.status.lastNsu || '0');
+  }, [state.status.lastNsu, onLastNsuChange]);
 
   useEffect(() => {
     registerSyncTrigger?.(handleSync);

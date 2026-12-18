@@ -17,6 +17,9 @@ import { FooterDownloadBar } from './components/FooterDownloadBar';
 import { BuscadorModals } from './components/BuscadorModals';
 import { useSefazSync } from './hooks/useSefazSync';
 import { useWorkspaceStore } from '@/web/stores/workspace.store';
+import { useDepreciationStore } from '@/web/stores/depreciation.store';
+import { syncDepreciationSelectionFromBuscador } from '@/web/lib/global-company';
+import type { SettingsTabType } from '@/web/components/SettingsModal';
 import { normalizePageSize, PageSize } from '@/core/buscador/domain/page-size';
 import { changePageSize } from './features/documents/page-size-controller';
 import { useUiStore } from './stores/ui.store';
@@ -42,6 +45,10 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
   const { settings: wfSettings, updateSettings: updateWfSettings } = useWorkspaceStore();
   const theme = (wfSettings.theme || 'dark') as 'dark' | 'light';
   const toggleTheme = () => updateWfSettings({ theme: theme === 'dark' ? 'light' : 'dark' });
+  const depCompanies = useDepreciationStore((state) => state.companies);
+  const depSelectedCompanyId = useDepreciationStore((state) => state.selectedCompanyId);
+  const fetchDepCompanies = useDepreciationStore((state) => state.fetchCompanies);
+  const selectDepCompany = useDepreciationStore((state) => state.selectCompany);
   const pushFeedback = useUiStore((state) => state.pushFeedback);
   const companyContextRequest = useRef(0);
   const documentSearchRequest = useRef(0);
@@ -94,6 +101,7 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
   const [isDeletingCompany, setIsDeletingCompany] = useState(false);
   const [isCertModalOpen, setIsCertModalOpen] = useState(false);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
+  const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTabType>('buscador');
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
   const [selectedDetailsDoc, setSelectedDetailsDoc] = useState<FiscalDocument | null>(null);
   const [showSplash, setShowSplash] = useState(true);
@@ -101,6 +109,7 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
   // Sincronização NFS-e
   const nfseSyncTriggerRef = useRef<(() => Promise<void>) | null>(null);
   const [isNfseSyncing, setIsNfseSyncing] = useState(false);
+  const [nfseLastNsu, setNfseLastNsu] = useState('0');
 
   // Estados para Envio ao NF View
   const [isSendToNfViewModalOpen, setIsSendToNfViewModalOpen] = useState(false);
@@ -127,12 +136,25 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
     loadInitialData();
     const handleCompaniesUpdated = () => {
       loadInitialData();
+      void Promise.resolve(fetchDepCompanies()).catch(() => {});
     };
     window.addEventListener('wsf:companies-updated', handleCompaniesUpdated);
     return () => {
       window.removeEventListener('wsf:companies-updated', handleCompaniesUpdated);
     };
-  }, []);
+  }, [fetchDepCompanies]);
+
+  useEffect(() => {
+    if (depCompanies.length === 0) {
+      void Promise.resolve(fetchDepCompanies()).catch(() => {});
+    }
+  }, [depCompanies.length, fetchDepCompanies]);
+
+  useEffect(() => {
+    if (activeCompany) {
+      syncDepreciationSelectionFromBuscador(activeCompany);
+    }
+  }, [activeCompany]);
 
   const loadInitialData = async () => {
     try {
@@ -182,10 +204,56 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
         setActiveCompany(selected);
         setSelectedDocIds([]);
         setSelectedNfseDocIds([]);
+        setNfseLastNsu('0');
+        syncDepreciationSelectionFromBuscador(selected);
         loadCompanyContext(selected);
       }
     } catch (err: any) {
       pushFeedback(feedbackFromError('Falha ao selecionar empresa', err, 'Não foi possível selecionar a empresa.'));
+    }
+  };
+
+  const headerCompanies = depCompanies.length > 0
+    ? depCompanies.map((company) => ({
+        id: company.id,
+        name: company.name,
+        document: company.cnpj || company.document || null,
+      }))
+    : companies.map((company) => ({
+        id: String(company.id),
+        name: company.name,
+        document: company.cnpj || null,
+      }));
+
+  const headerSelectedCompanyId = depCompanies.length > 0
+    ? depSelectedCompanyId
+    : activeCompany
+      ? String(activeCompany.id)
+      : null;
+
+  const handleSelectGlobalCompany = (id: string | null) => {
+    if (!id) return;
+    const depCompany = depCompanies.find((company) => company.id === id);
+    if (depCompany) {
+      selectDepCompany(depCompany.id);
+      if (typeof depCompany.numericId === 'number') {
+        void handleSelectCompany(depCompany.numericId);
+        return;
+      }
+      const depCnpj = (depCompany.cnpj || depCompany.document || '').replace(/\D/g, '');
+      const match = companies.find(
+        (company) =>
+          (depCnpj && (company.cnpj || '').replace(/\D/g, '') === depCnpj) ||
+          company.name.trim().toLowerCase() === depCompany.name.trim().toLowerCase()
+      );
+      if (match) {
+        void handleSelectCompany(match.id);
+      }
+      return;
+    }
+    const numericId = Number(id);
+    if (Number.isFinite(numericId)) {
+      void handleSelectCompany(numericId);
     }
   };
 
@@ -243,6 +311,9 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
     setSelectedDocIds([]);
     setSelectedNfseDocIds([]);
     setCurrentPage(1);
+    if (newMode === 'NFSE') {
+      setNfseLastNsu('0');
+    }
     if (activeCompany && newMode !== 'NFSE') {
       searchLocalDocuments(activeCompany.id, 1, undefined, undefined, newMode);
     }
@@ -553,6 +624,17 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
       ? 'CTE'
       : 'ALL';
 
+  const lastNsu = workspaceMode === 'NFSE'
+    ? nfseLastNsu
+    : !selectedDocTypes.nfe && selectedDocTypes.cte
+      ? nsuStatus.cteLastNSU
+      : nsuStatus.nfeLastNSU;
+
+  const openSettings = (tab: SettingsTabType) => {
+    setSettingsInitialTab(tab);
+    setIsSettingsModalOpen(true);
+  };
+
   return (
     <AppShell
       header={(
@@ -568,7 +650,13 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
           onNavigateDepreciation={onNavigateDepreciation}
           onToggleTheme={toggleTheme}
           onThemeChange={(nextTheme) => updateWfSettings({ theme: nextTheme })}
-          onOpenSettings={() => setIsSettingsModalOpen(true)}
+          onOpenSettings={() => openSettings('buscador')}
+          companies={headerCompanies}
+          selectedCompanyId={headerSelectedCompanyId}
+          onSelectCompany={handleSelectGlobalCompany}
+          onOpenCertModal={() => setIsCertModalOpen(true)}
+          onOpenHistory={() => openSettings('logs')}
+          lastNsu={lastNsu}
           onSynchronize={() => {
             if (workspaceMode === 'NFSE') {
               nfseSyncTriggerRef.current?.();
@@ -632,11 +720,12 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
         <NfseWorkspace
           company={activeCompany}
           environment={(settings?.nfse_environment || 'production')}
-          onOpenSettings={() => setIsSettingsModalOpen(true)}
+          onOpenSettings={() => openSettings('buscador')}
           onDownloadXml={handleDownloadXml}
           onOpenFileFolder={handleOpenFolder}
           onSyncStateChange={setIsNfseSyncing}
           registerSyncTrigger={(fn) => { nfseSyncTriggerRef.current = fn; }}
+          onLastNsuChange={setNfseLastNsu}
           selectedDocIds={selectedNfseDocIds}
           onToggleSelectDoc={(id) => {
             setSelectedNfseDocIds((prev) =>
@@ -736,6 +825,7 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
             setIsSettingsModalOpen(false);
             loadInitialData();
           }}
+          settingsInitialTab={settingsInitialTab}
           isDownloadModalOpen={isDownloadModalOpen}
           onCloseDownloadModal={() => setIsDownloadModalOpen(false)}
           workspaceMode={workspaceMode}

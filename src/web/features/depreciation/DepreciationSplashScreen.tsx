@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Building2, TrendingDown, Sparkles } from 'lucide-react';
+import { Building2 } from 'lucide-react';
+import { BrandLogo } from '../../components/BrandLogo';
 
 interface DepreciationSplashScreenProps {
   onFinish?: () => void;
@@ -27,19 +28,14 @@ export function DepreciationSplashScreen({ onFinish, minDuration = 800 }: Deprec
 
   return (
     <div 
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] text-white transition-opacity duration-350 ease-out select-none ${
+      className={`theme-dark fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] text-white transition-opacity duration-350 ease-out select-none ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <div className="relative flex flex-col items-center max-w-xs text-center">
         {/* Brand Icon Box */}
         <div className="relative mb-5">
-          <div className="w-20 h-20 rounded-2xl bg-[#111114] border border-[#27272a] flex items-center justify-center">
-            <TrendingDown className="w-10 h-10 text-emerald-400" />
-          </div>
-          <div className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-          </div>
+          <BrandLogo size="lg" withBadge />
         </div>
 
         {/* Title & Tagline */}

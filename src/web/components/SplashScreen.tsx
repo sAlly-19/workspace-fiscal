@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FileCheck, Sparkles } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface SplashScreenProps {
   onFinish?: () => void;
@@ -27,22 +27,14 @@ export function SplashScreen({ onFinish, minDuration = 900 }: SplashScreenProps)
 
   return (
     <div 
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] text-white transition-opacity duration-400 ease-out select-none ${
+      className={`theme-dark fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] text-white transition-opacity duration-400 ease-out select-none ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <div className="relative flex flex-col items-center max-w-xs text-center">
         {/* Brand Icon Box */}
-        <div className="relative mb-5">
-          <img
-            src="/icon.png"
-            alt="Workspace Fiscal"
-            className="w-20 h-20 rounded-2xl border border-emerald-500/25 shadow-lg shadow-emerald-500/10 object-cover"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-          </div>
+        <div className="mb-5">
+          <BrandLogo size="lg" withBadge />
         </div>
 
         {/* Title & Tagline */}

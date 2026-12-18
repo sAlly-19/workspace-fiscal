@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <style>
+    .brand-ink { fill: #18181B; }
+    @media (prefers-color-scheme: dark) {
+      .brand-ink { fill: #FAFAFA; }
+    }
+  </style>
+  <polygon class="brand-ink" points="242,64 184,64 64,184 64,242 152,242 242,152" />
+  <polygon points="270,64 328,64 448,184 448,242 360,242 270,152" fill="#10B981" />
+  <polygon points="64,270 152,270 242,360 242,448 184,448 64,328" fill="#10B981" />
+  <polygon class="brand-ink" points="448,270 360,270 270,360 270,448 328,448 448,328" />
+</svg>

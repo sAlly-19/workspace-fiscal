@@ -1,10 +1,10 @@
 import React from 'react';
-import { ArrowLeft, Building2, Moon, Settings, Sun } from 'lucide-react';
+import { History, Loader2, ShieldCheck, Zap } from 'lucide-react';
 import type { CertificateHealthResult, Company, SefazEnvironment } from '@/core/buscador/domain/types';
 import type { NfseEnvironment } from '@/core/buscador/nfse/domain/types';
 import { NfseWorkspaceSelector } from '../NfseWorkspaceSelector';
 import type { BuscadorWorkspaceMode } from '../../features/workspace/workspace-controller';
-import { ModuleNav } from '@/web/components/ModuleNav';
+import { GlobalHeader, type GlobalCompanyOption } from '@/web/components/GlobalHeader';
 
 export interface AppHeaderProps {
   activeCompany: Pick<Company, 'name'> | null;
@@ -21,12 +21,31 @@ export interface AppHeaderProps {
   onOpenSettings: () => void;
   onSynchronize?: () => void;
   isSynchronizing?: boolean;
+  companies?: GlobalCompanyOption[];
+  selectedCompanyId?: string | null;
+  onSelectCompany?: (id: string | null) => void;
+  onOpenCertModal?: () => void;
+  onOpenHistory?: () => void;
+  lastNsu?: string;
+}
+
+const SECONDARY_BUTTON_CLASS =
+  'inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer shrink-0';
+
+const PRIMARY_BUTTON_CLASS =
+  'inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-500 px-3 text-[11.5px] font-semibold text-[#052e22] transition-all hover:bg-emerald-400 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer shrink-0';
+
+function certHealthDotClass(certHealth?: CertificateHealthResult | null): string {
+  if (!certHealth) return 'bg-[var(--text-muted)]';
+  if (certHealth.status === 'READY') return 'bg-emerald-400';
+  if (certHealth.status === 'NOT_FOUND_IN_STORE') return 'bg-amber-400';
+  if (certHealth.status === 'EXPIRED') return 'bg-red-400';
+  return 'bg-[var(--text-muted)]';
 }
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
   activeCompany,
   certHealth,
-  environment,
   workspaceMode = 'SEFAZ',
   onWorkspaceModeChange,
   theme,
@@ -36,144 +55,115 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onToggleTheme,
   onThemeChange,
   onOpenSettings,
+  onSynchronize,
   isSynchronizing = false,
-}) => (
-  <header className="flex h-14 shrink-0 items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] px-4 select-none">
-    {onBackToHome && (
-      <button
-        type="button"
-        onClick={onBackToHome}
-        title="Voltar ao Hub Fiscal"
-        aria-label="Voltar ao Hub Fiscal"
-        className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] active:scale-95 transition cursor-pointer shrink-0"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-      </button>
-    )}
+  companies,
+  selectedCompanyId,
+  onSelectCompany,
+  onOpenCertModal,
+  onOpenHistory,
+  lastNsu,
+}) => {
+  const hasUnifiedCompanies = Boolean(companies && companies.length > 0);
+  const fallbackCompanyId = activeCompany ? (selectedCompanyId ?? String(activeCompany.name)) : null;
+  const effectiveCompanies: GlobalCompanyOption[] = hasUnifiedCompanies
+    ? companies || []
+    : activeCompany
+    ? [{ id: fallbackCompanyId as string, name: activeCompany.name }]
+    : [];
+  const effectiveSelectedCompanyId = hasUnifiedCompanies
+    ? selectedCompanyId ?? null
+    : fallbackCompanyId;
 
-    <div className="flex min-w-0 items-center gap-2.5 shrink-0 select-none">
-      <div className="w-7 h-7 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
-        <Building2 className="h-4 w-4" />
-      </div>
-      <div className="leading-tight hidden sm:block">
-        <div className="text-[13px] font-semibold tracking-tight text-[var(--text-primary)]">Buscador NF</div>
-        <div className="text-[10px] text-[var(--text-muted)]">
-          {workspaceMode === 'NFSE' ? 'NFS-e · ADN / SEFIN' : 'NF-e e CT-e · SEFAZ'}
-        </div>
-      </div>
-    </div>
+  const handleUpdateTheme = (nextTheme: 'light' | 'dark') => {
+    if (onThemeChange) {
+      onThemeChange(nextTheme);
+    } else if (theme !== nextTheme) {
+      onToggleTheme?.();
+    }
+  };
 
-    {onWorkspaceModeChange && (
-      <NfseWorkspaceSelector
-        mode={workspaceMode}
-        onChange={onWorkspaceModeChange}
-        disabled={isSynchronizing}
+  return (
+    <>
+      <GlobalHeader
+        activeModule="buscador"
+        onBackToHome={onBackToHome}
+        onNavigateNfView={onNavigateNfView ? () => onNavigateNfView(null, '') : undefined}
+        onNavigateDepreciation={onNavigateDepreciation}
+        companies={effectiveCompanies}
+        selectedCompanyId={effectiveSelectedCompanyId}
+        onSelectCompany={onSelectCompany}
+        currentTheme={theme}
+        onUpdateTheme={handleUpdateTheme}
+        onOpenSettings={onOpenSettings}
       />
-    )}
 
-    <div className="min-w-0 flex-1 border-l border-[var(--border-subtle)] pl-4">
-      <div className="flex items-center gap-2">
-        <span className="text-[10px] text-[var(--text-muted)]">Empresa ativa</span>
-        {activeCompany && certHealth && (
-          <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${
-              certHealth.status === 'READY'
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                : certHealth.status === 'NOT_FOUND_IN_STORE'
-                ? 'border-amber-500/35 bg-amber-500/10 text-amber-500'
-                : certHealth.status === 'EXPIRED'
-                ? 'border-red-500/35 bg-red-500/10 text-red-400'
-                : 'border-[var(--border-default)] bg-[var(--surface-inset)] text-[var(--text-muted)]'
-            }`}
-            title={certHealth.message}
-          >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                certHealth.status === 'READY'
-                  ? 'bg-emerald-400'
-                  : certHealth.status === 'NOT_FOUND_IN_STORE'
-                  ? 'bg-amber-400'
-                  : certHealth.status === 'EXPIRED'
-                  ? 'bg-red-400'
-                  : 'bg-[var(--text-muted)]'
-              }`}
+      {/* Sub-toolbar contextual do Buscador NF */}
+      <div
+        data-testid="buscador-subtoolbar"
+        className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] px-4 select-none"
+      >
+        <div className="flex min-w-0 items-center gap-2.5">
+          {onWorkspaceModeChange && (
+            <NfseWorkspaceSelector
+              mode={workspaceMode}
+              onChange={onWorkspaceModeChange}
+              disabled={isSynchronizing}
             />
-            <span>
-              {certHealth.status === 'READY'
-                ? 'Certificado conectado'
-                : certHealth.status === 'NOT_FOUND_IN_STORE'
-                ? 'Certificado não detectado'
-                : certHealth.status === 'EXPIRED'
-                ? 'Certificado expirado'
-                : 'Sem certificado'}
+          )}
+
+          <span
+            data-testid="last-nsu-badge"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-[11px] text-[var(--text-secondary)]"
+            title={workspaceMode === 'NFSE' ? 'Último NSU sincronizado (NFS-e)' : 'Último NSU sincronizado (SEFAZ)'}
+          >
+            <span className="text-[10.5px] font-medium text-[var(--text-muted)]">Último NSU</span>
+            <span className="mono-num font-semibold text-[var(--text-primary)]">
+              {lastNsu || '0'}
             </span>
           </span>
-        )}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCertModal}
+            disabled={!onOpenCertModal || !activeCompany}
+            className={SECONDARY_BUTTON_CLASS}
+            title={certHealth?.message || 'Configurar certificado digital da empresa ativa'}
+          >
+            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${certHealthDotClass(certHealth)}`} />
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Configurar Certificado</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenHistory}
+            disabled={!onOpenHistory}
+            className={SECONDARY_BUTTON_CLASS}
+            title="Abrir histórico de atividades"
+          >
+            <History className="h-3.5 w-3.5" />
+            <span>Histórico</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onSynchronize}
+            disabled={isSynchronizing || !onSynchronize}
+            className={PRIMARY_BUTTON_CLASS}
+            title="Sincronizar documentos fiscais agora"
+          >
+            {isSynchronizing ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Zap className="h-3.5 w-3.5" />
+            )}
+            <span>{isSynchronizing ? 'Sincronizando...' : 'Sincronizar Agora'}</span>
+          </button>
+        </div>
       </div>
-      <div className="truncate text-[13px] font-medium text-[var(--text-primary)]" title={activeCompany?.name || undefined}>
-        {activeCompany?.name || 'Nenhuma empresa ativa'}
-      </div>
-    </div>
-
-    <ModuleNav
-      active="buscador"
-      onNavigateNfView={onNavigateNfView ? () => onNavigateNfView(null, '') : undefined}
-      onNavigateDepreciation={onNavigateDepreciation}
-      className="hidden xl:flex"
-    />
-
-    <span
-      className={`rounded-full border px-2.5 py-1 text-[10px] font-medium shrink-0 ${
-        environment === 'production'
-          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-          : 'border-amber-500/35 bg-amber-500/10 text-amber-500'
-      }`}
-    >
-      {environment === 'production'
-        ? 'Produção'
-        : workspaceMode === 'NFSE'
-        ? 'Produção restrita'
-        : 'Homologação'}
-    </span>
-
-    {/* Quick Theme Switcher Pill */}
-    <div className="flex items-center p-0.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-inset)] shrink-0">
-      <button
-        type="button"
-        onClick={() => (onThemeChange ? onThemeChange('light') : theme !== 'light' && onToggleTheme?.())}
-        className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-          theme === 'light'
-            ? 'bg-white text-amber-600 shadow-xs'
-            : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-        }`}
-        title="Tema claro"
-        aria-label="Ativar tema claro"
-      >
-        <Sun className="h-3.5 w-3.5" />
-      </button>
-      <button
-        type="button"
-        onClick={() => (onThemeChange ? onThemeChange('dark') : theme !== 'dark' && onToggleTheme?.())}
-        className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-          theme === 'dark'
-            ? 'bg-[#27272a] text-emerald-400 shadow-xs'
-            : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-        }`}
-        title="Tema escuro"
-        aria-label="Ativar tema escuro"
-      >
-        <Moon className="h-3.5 w-3.5" />
-      </button>
-    </div>
-
-    <button
-      type="button"
-      onClick={onOpenSettings}
-      title="Configurações do sistema"
-      aria-label="Configurações do sistema"
-      className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] active:scale-95 transition cursor-pointer shrink-0"
-    >
-      <Settings className="h-3.5 w-3.5" />
-    </button>
-  </header>
-);
+    </>
+  );
+};

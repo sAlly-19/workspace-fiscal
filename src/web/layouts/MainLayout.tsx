@@ -15,6 +15,8 @@ import { DocumentPreviewEmptyState } from '../features/documents/workspace/Docum
 import { DepreciateDocumentModal } from '../features/documents/modals/DepreciateDocumentModal';
 import { isUnidentifiedDocument } from '../features/documents/workspace/unidentified-documents.utils';
 import type { SettingsTabType } from '../components/SettingsModal';
+import { useDepreciationStore } from '../stores/depreciation.store';
+import { syncBuscadorActiveFromGlobalCompany } from '../lib/global-company';
 
 interface MainLayoutProps {
   onBackToHome?: () => void;
@@ -58,6 +60,33 @@ export function MainLayout({
   } = useWorkspaceStore();
 
   const currentTheme = settings.theme || 'dark';
+
+  // Seletor global de Empresa Ativa (compartilhado com Depreciação/Buscador)
+  const depCompanies = useDepreciationStore((s) => s.companies);
+  const depSelectedCompanyId = useDepreciationStore((s) => s.selectedCompanyId);
+  const fetchDepCompanies = useDepreciationStore((s) => s.fetchCompanies);
+  const selectDepCompany = useDepreciationStore((s) => s.selectCompany);
+
+  useEffect(() => {
+    void Promise.resolve(fetchDepCompanies()).catch(() => {});
+    const handleCompaniesUpdated = () => {
+      void Promise.resolve(fetchDepCompanies()).catch(() => {});
+    };
+    window.addEventListener('wsf:companies-updated', handleCompaniesUpdated);
+    return () => {
+      window.removeEventListener('wsf:companies-updated', handleCompaniesUpdated);
+    };
+  }, [fetchDepCompanies]);
+
+  const handleSelectGlobalCompany = useCallback(
+    (companyId: string | null) => {
+      selectDepCompany(companyId);
+      if (!companyId) return;
+      const company = useDepreciationStore.getState().companies.find((c) => c.id === companyId);
+      syncBuscadorActiveFromGlobalCompany(company);
+    },
+    [selectDepCompany]
+  );
 
   const [showSplash, setShowSplash] = useState(true);
   const [docDetails, setDocDetails] = useState<any>(null);
@@ -1000,6 +1029,13 @@ export function MainLayout({
         onOpenSettings={() => setIsSettingsOpen(true)}
         uploadError={uploadError}
         onDismissUploadError={() => setUploadError(null)}
+        companies={depCompanies.map((c) => ({
+          id: c.id,
+          name: c.name,
+          document: c.cnpj || c.document || null,
+        }))}
+        selectedCompanyId={depSelectedCompanyId}
+        onSelectCompany={handleSelectGlobalCompany}
       />
 
       {/* Main 3-Column Body (Workspace Tree | Documents List | DANFE Preview) */}

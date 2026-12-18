@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { Minus, Square, Copy, X, Maximize2 } from 'lucide-react';
 import { isElectron } from '../lib/api';
 import { useWorkspaceStore } from '../stores/workspace.store';
+import { BrandLogo } from './BrandLogo';
 
 type WinState = {
   isMaximized: boolean;
@@ -96,14 +97,12 @@ export function TitleBar() {
         className="flex items-center h-full pl-3 pr-2 titlebar-no-drag"
         style={{ marginLeft: isMac ? 72 : 0 }}
       >
-        <img
-          src="/icon.png"
-          alt="Workspace Fiscal"
-          className="w-5 h-5 rounded object-cover"
-          referrerPolicy="no-referrer"
-          draggable={false}
-          style={{ boxShadow: t.iconShadow }}
-        />
+        <span
+          className="inline-flex shrink-0"
+          style={{ filter: `drop-shadow(${t.iconShadow})` }}
+        >
+          <BrandLogo size="sm" />
+        </span>
         <span
           className="ml-2 text-[12px] font-semibold tracking-tight"
           style={{ color: t.textPrimary }}

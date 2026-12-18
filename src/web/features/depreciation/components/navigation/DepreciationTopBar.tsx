@@ -1,14 +1,7 @@
 import React from 'react';
-import {
-  ArrowLeft,
-  TrendingDown,
-  Building2,
-  Sun,
-  Moon,
-  Settings,
-} from 'lucide-react';
-import { cnpjMask } from '../../utils/formatters';
-import { ModuleNav } from '../../../../components/ModuleNav';
+import { Download, Loader2, Plus, SlidersHorizontal } from 'lucide-react';
+import { CompetencePicker } from '../../../../components/CompetencePicker';
+import { GlobalHeader } from '../../../../components/GlobalHeader';
 
 export interface DepreciationTopBarProps {
   onBackToHome?: () => void;
@@ -21,7 +14,22 @@ export interface DepreciationTopBarProps {
   isLight: boolean;
   onUpdateTheme: (theme: 'light' | 'dark') => void;
   onOpenSettings: () => void;
+  // Sub-toolbar contextual da competência
+  competence?: string;
+  onCompetenceChange?: (competence: string) => void;
+  totalAssetsCount?: number;
+  isGenerating?: boolean;
+  canExport?: boolean;
+  onExportCsv?: () => void;
+  onOpenCsvLayout?: () => void;
+  onOpenNewAsset?: () => void;
 }
+
+const SECONDARY_BUTTON_CLASS =
+  'inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-2.5 text-[11.5px] font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] disabled:pointer-events-none disabled:opacity-40 cursor-pointer shrink-0';
+
+const PRIMARY_BUTTON_CLASS =
+  'inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-500 px-3 text-[11.5px] font-semibold text-[#052e22] transition-all hover:bg-emerald-400 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer shrink-0';
 
 export function DepreciationTopBar({
   onBackToHome,
@@ -34,113 +42,110 @@ export function DepreciationTopBar({
   isLight,
   onUpdateTheme,
   onOpenSettings,
+  competence,
+  onCompetenceChange,
+  totalAssetsCount = 0,
+  isGenerating = false,
+  canExport = false,
+  onExportCsv,
+  onOpenCsvLayout,
+  onOpenNewAsset,
 }: DepreciationTopBarProps) {
+  const currentTheme = isLight ? 'light' : 'dark';
+  const formattedCompetence =
+    competence && competence.includes('-')
+      ? `${competence.split('-')[1]}/${competence.split('-')[0]}`
+      : '--/----';
+
+  const companyOptions = (companies || []).map((company) => ({
+    id: company.id,
+    name: company.name,
+    document: company.cnpj || company.document || null,
+  }));
+  const effectiveSelectedCompanyId = selectedCompanyId ?? selectedCompany?.id ?? null;
+
   return (
-    <header className="h-14 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] flex items-center px-4 justify-between shrink-0 select-none gap-3">
-      <div className="flex items-center gap-3 shrink-0 select-none min-w-0">
-        {onBackToHome && (
-          <button
-            type="button"
-            onClick={onBackToHome}
-            className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
-            title="Voltar ao Hub"
-            aria-label="Voltar ao Hub Fiscal"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-          </button>
-        )}
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 shrink-0">
-            <TrendingDown className="w-4 h-4" />
-          </div>
-          <div className="leading-tight">
-            <div className="text-[13px] font-semibold tracking-tight text-[var(--text-primary)]">Workspace Fiscal</div>
-            <div className="text-[10px] text-[var(--text-muted)]">Depreciação fiscal</div>
-          </div>
-        </div>
-
-        <span className="h-5 w-px bg-[var(--border-default)] mx-1 hidden md:block" />
-
-        <div className="min-w-0 hidden md:flex items-center gap-2">
-          <Building2 className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
-          {selectedCompany ? (
-            <>
-              <span className="text-xs font-medium text-[var(--text-primary)] truncate max-w-[180px]">
-                {selectedCompany.name}
-              </span>
-              <span className="mono-num text-[10.5px] text-[var(--text-muted)] shrink-0">
-                {selectedCompany.cnpj ? cnpjMask(selectedCompany.cnpj) : selectedCompany.document || '—'}
-              </span>
-            </>
-          ) : (
-            <span className="text-xs text-[var(--text-muted)]">Nenhuma empresa selecionada</span>
-          )}
-        </div>
-      </div>
-
-      <ModuleNav
-        active="depreciation"
+    <>
+      <GlobalHeader
+        activeModule="depreciation"
+        onBackToHome={onBackToHome}
         onNavigateNfView={onNavigateNfView}
         onNavigateBuscador={onNavigateBuscador}
-        className="hidden lg:flex"
+        companies={companyOptions}
+        selectedCompanyId={effectiveSelectedCompanyId}
+        onSelectCompany={onSelectCompany}
+        currentTheme={currentTheme}
+        onUpdateTheme={onUpdateTheme}
+        onOpenSettings={onOpenSettings}
       />
 
-      <div className="flex items-center gap-2 shrink-0">
-        {selectedCompany && companies.length > 0 && (
-          <select
-            value={selectedCompanyId || ''}
-            onChange={(e) => onSelectCompany(e.target.value || null)}
-            aria-label="Selecionar empresa"
-            className="hidden xl:block text-[11px] rounded-lg px-2 py-1.5 border border-[var(--border-default)] bg-[var(--surface-input)] text-[var(--text-primary)] cursor-pointer max-w-[150px]"
-          >
-            {companies.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        )}
+      {/* Sub-toolbar contextual da Depreciação */}
+      <div
+        data-testid="depreciation-subtoolbar"
+        className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] px-4 select-none"
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          {competence && onCompetenceChange ? (
+            <CompetencePicker
+              value={competence}
+              onChange={onCompetenceChange}
+              isLight={isLight}
+              label={`Competência: ${formattedCompetence}`}
+            />
+          ) : (
+            <span className="flex h-8 items-center rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] px-3 text-xs font-semibold text-[var(--text-primary)]">
+              Competência: {formattedCompetence}
+            </span>
+          )}
 
-        {/* Quick Theme Switcher Pill */}
-        <div className="flex items-center p-0.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-inset)] shrink-0">
-          <button
-            type="button"
-            onClick={() => onUpdateTheme('light')}
-            className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-              isLight
-                ? 'bg-[#18181b] text-amber-400'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
-            title="Tema claro"
-            aria-label="Ativar tema claro"
-          >
-            <Sun className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onUpdateTheme('dark')}
-            className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-              !isLight
-                ? 'bg-[#27272a] text-emerald-400'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
-            title="Tema escuro"
-            aria-label="Ativar tema escuro"
-          >
-            <Moon className="w-3.5 h-3.5" />
-          </button>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11.5px] text-[var(--text-secondary)]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--primary)]" />
+            <span className="mono-num font-semibold text-[var(--text-primary)]">
+              {totalAssetsCount}
+            </span>
+            <span>Ativos calculados</span>
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenSettings}
-          className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
-          title="Configurações do sistema"
-          aria-label="Configurações do Sistema"
-        >
-          <Settings className="w-3.5 h-3.5" />
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onExportCsv}
+            disabled={!canExport || isGenerating || !onExportCsv}
+            className={SECONDARY_BUTTON_CLASS}
+            title="Exportar depreciação da competência em CSV"
+          >
+            {isGenerating ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Download className="h-3.5 w-3.5" />
+            )}
+            <span>{isGenerating ? 'Gerando...' : 'Exportar CSV'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenCsvLayout}
+            disabled={!canExport || !onOpenCsvLayout}
+            className={SECONDARY_BUTTON_CLASS}
+            title="Personalizar colunas e posições do CSV exportado"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>Layout CSV</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenNewAsset}
+            disabled={!selectedCompany || !onOpenNewAsset}
+            className={PRIMARY_BUTTON_CLASS}
+            title="Cadastrar novo ativo imobilizado"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Novo Ativo</span>
+          </button>
+        </div>
       </div>
-    </header>
+    </>
   );
 }

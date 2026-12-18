@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Calendar, Plus, Search, X, RotateCcw,
+  Calendar, Search, X, RotateCcw,
   ArchiveRestore, Archive, Edit2, Trash2, Eye,
 } from 'lucide-react';
 import { formatCentsBRL, formatDateBR } from '../../utils/formatters';
@@ -29,7 +29,7 @@ export interface AssetsTabProps {
   onResetFilters: () => void;
   onToggleSort: (field: AssetSortField) => void;
   renderSortIndicator: (field: AssetSortField) => React.ReactNode;
-  onOpenNewAsset: () => void;
+  onOpenNewAsset?: () => void;
   onOpenRetroBatch: () => void;
   onOpenAssetHistory: (asset: any) => void;
   onOpenEditAsset: (asset: any) => void;
@@ -76,7 +76,6 @@ export function AssetsTab({
   onResetFilters,
   onToggleSort,
   renderSortIndicator,
-  onOpenNewAsset,
   onOpenRetroBatch,
   onOpenAssetHistory,
   onOpenEditAsset,
@@ -116,12 +115,6 @@ export function AssetsTab({
               <Calendar className="w-3.5 h-3.5" /> Depreciar retroativa ({selectedAssetIds.size})
             </button>
           )}
-          <button
-            onClick={onOpenNewAsset}
-            className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-[#022c22] rounded-lg text-[11.5px] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" /> Novo bem
-          </button>
         </div>
       </div>
 

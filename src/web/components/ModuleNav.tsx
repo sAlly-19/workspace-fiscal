@@ -36,7 +36,7 @@ export function ModuleNav({
   return (
     <nav
       aria-label="Módulos do Workspace Fiscal"
-      className={`hidden lg:flex items-center gap-0.5 p-0.5 rounded-lg border border-[var(--border-app)] bg-[var(--surface-inset)] shrink-0 ${className}`}
+      className={`grid grid-cols-3 items-center gap-0.5 rounded-lg border border-[var(--border-app)] bg-[var(--surface-inset)] p-0.5 shrink-0 ${className}`}
     >
       {ITEMS.map((item) => {
         const Icon = item.icon;
@@ -49,14 +49,18 @@ export function ModuleNav({
             onClick={handler}
             disabled={!handler && !isActive}
             aria-current={isActive ? 'page' : undefined}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11.5px] font-semibold transition-colors select-none ${
+            className={`flex h-7 w-[108px] items-center justify-center gap-1.5 rounded-md border px-2 text-[11.5px] font-semibold transition-colors select-none ${
               isActive
-                ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-xs'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card)]/60 border border-transparent cursor-pointer disabled:opacity-40 disabled:cursor-default'
+                ? 'border-[var(--border-strong)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs'
+                : 'border-transparent text-[var(--text-secondary)] hover:border-transparent hover:bg-[var(--bg-card)]/60 hover:text-[var(--text-primary)] cursor-pointer disabled:opacity-40 disabled:cursor-default'
             }`}
           >
-            <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-400' : 'opacity-70'}`} />
-            <span>{item.label}</span>
+            <Icon
+              className={`w-3.5 h-3.5 shrink-0 ${
+                isActive ? 'text-[var(--primary)]' : 'opacity-70'
+              }`}
+            />
+            <span className="whitespace-nowrap">{item.label}</span>
           </button>
         );
       })}

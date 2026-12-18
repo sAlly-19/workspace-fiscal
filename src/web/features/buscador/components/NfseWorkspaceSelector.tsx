@@ -12,11 +12,14 @@ export const NfseWorkspaceSelector: React.FC<NfseWorkspaceSelectorProps> = ({
   onChange,
   disabled = false,
 }) => {
+  const tabBaseClass =
+    'inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer select-none disabled:cursor-not-allowed disabled:opacity-50';
+
   return (
     <div
       role="tablist"
       aria-label="Seletor de Workspace Fiscal"
-      className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-0.5 text-xs font-semibold shadow-inner"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-inset)] p-0.5"
     >
       <button
         type="button"
@@ -24,11 +27,11 @@ export const NfseWorkspaceSelector: React.FC<NfseWorkspaceSelectorProps> = ({
         aria-selected={mode === 'SEFAZ'}
         disabled={disabled}
         onClick={() => onChange('SEFAZ')}
-        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 transition-all cursor-pointer ${
+        className={`${tabBaseClass} ${
           mode === 'SEFAZ'
-            ? 'bg-purple-600 text-white shadow-sm'
-            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
-        } disabled:cursor-not-allowed disabled:opacity-50`}
+            ? 'border-emerald-500/40 bg-emerald-500 text-[#052e22] shadow-xs'
+            : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
+        }`}
       >
         <span>SEFAZ · NF-e / CT-e</span>
       </button>
@@ -39,15 +42,14 @@ export const NfseWorkspaceSelector: React.FC<NfseWorkspaceSelectorProps> = ({
         aria-selected={mode === 'NFSE'}
         disabled={disabled}
         onClick={() => onChange('NFSE')}
-        className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 transition-all cursor-pointer ${
+        className={`${tabBaseClass} ${
           mode === 'NFSE'
-            ? 'bg-purple-600 text-white shadow-sm'
-            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
-        } disabled:cursor-not-allowed disabled:opacity-50`}
+            ? 'border-emerald-500/40 bg-emerald-500 text-[#052e22] shadow-xs'
+            : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
+        }`}
       >
         <span>NFS-e Nacional</span>
       </button>
     </div>
   );
 };
-

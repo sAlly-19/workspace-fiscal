@@ -3,12 +3,14 @@ import { apiFetch } from '../lib/api';
 
 export interface Company {
   id: string;
+  numericId?: number | null;
   name: string;
   tradeName?: string | null;
   document?: string | null;
   cnpj?: string | null;
   state?: string | null;
   city?: string | null;
+  isActive?: boolean;
   depreciationRule?: string;
   createdAt: string;
 }

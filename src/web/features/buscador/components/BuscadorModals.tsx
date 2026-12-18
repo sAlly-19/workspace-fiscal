@@ -3,7 +3,7 @@ import type { BuscadorWorkspaceMode } from '../features/workspace/workspace-cont
 import { BuscadorSplashScreen } from '../BuscadorSplashScreen';
 import { CompanyModal } from './CompanyModal';
 import { CertificateModal } from './CertificateModal';
-import { SettingsModal } from '@/web/components/SettingsModal';
+import { SettingsModal, type SettingsTabType } from '@/web/components/SettingsModal';
 import { DownloadModal } from './DownloadModal';
 import { SefazProgressModal } from './SefazProgressModal';
 import { DocumentDetailsModal } from './DocumentDetailsModal';
@@ -29,6 +29,7 @@ export interface BuscadorModalsProps {
   // Settings Modal
   isSettingsModalOpen: boolean;
   onCloseSettingsModal: () => void;
+  settingsInitialTab?: SettingsTabType;
   // Download Modal
   isDownloadModalOpen: boolean;
   onCloseDownloadModal: () => void;
@@ -89,6 +90,7 @@ export function BuscadorModals({
   onCertAssociated,
   isSettingsModalOpen,
   onCloseSettingsModal,
+  settingsInitialTab = 'buscador',
   isDownloadModalOpen,
   onCloseDownloadModal,
   workspaceMode,
@@ -150,7 +152,7 @@ export function BuscadorModals({
       <SettingsModal
         open={isSettingsModalOpen}
         onClose={onCloseSettingsModal}
-        initialTab="buscador"
+        initialTab={settingsInitialTab}
       />
 
       {activeCompany && (

@@ -265,6 +265,13 @@ html, body {
    2. SISTEMA DE TEMAS: DARK E LIGHT (Precision Dark)
    ========================================================================= */
 
+/* Fallback para superfícies sem wrapper de tema (splash sempre escuro) */
+:root {
+  --brand-ink: #fafafa;
+  --brand-badge-bg: #09090b;
+  --brand-badge-border: #27272a;
+}
+
 /* --- TEMA: DARK --- */
 .theme-dark {
   color-scheme: dark;
@@ -312,6 +319,11 @@ html, body {
   --accent-cte: #a78bfa;
   --accent-nfse: #34d399;
   --accent-alert: #f87171;
+
+  /* Marca: tinta neutra e selo do logotipo */
+  --brand-ink: #fafafa;
+  --brand-badge-bg: #09090b;
+  --brand-badge-border: #27272a;
 }
 
 /* --- TEMA: LIGHT --- */
@@ -361,6 +373,11 @@ html, body {
   --accent-cte: #7c3aed;
   --accent-nfse: #059669;
   --accent-alert: #dc2626;
+
+  /* Marca: tinta neutra e selo do logotipo */
+  --brand-ink: #18181b;
+  --brand-badge-bg: #f4f4f5;
+  --brand-badge-border: #e4e4e7;
 }
 
 .theme-dark input,

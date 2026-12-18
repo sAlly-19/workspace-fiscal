@@ -24,6 +24,7 @@ import {
   DepreciationModals,
 } from './components';
 import { useAssetFiltersAndSort } from './hooks/useAssetFiltersAndSort';
+import { syncBuscadorActiveFromGlobalCompany } from '../../lib/global-company';
 
 export function DepreciationApp({
   onBackToHome,
@@ -124,6 +125,19 @@ export function DepreciationApp({
     () => companies.find((c) => c.id === selectedCompanyId) || null,
     [companies, selectedCompanyId]
   );
+
+  const handleSelectGlobalCompany = (id: string | null) => {
+    selectCompany(id);
+    if (!id) return;
+    const company = companies.find((c) => c.id === id);
+    syncBuscadorActiveFromGlobalCompany(company);
+  };
+
+  const handleOpenNewAsset = () => {
+    if (!selectedCompany) return;
+    setEditingAsset(null);
+    setShowAssetModal(true);
+  };
 
   // Initial loads & cross-module companies sync (IMP-012)
   useEffect(() => {
@@ -290,10 +304,18 @@ export function DepreciationApp({
         selectedCompany={selectedCompany}
         companies={companies}
         selectedCompanyId={selectedCompanyId}
-        onSelectCompany={(id) => selectCompany(id)}
+        onSelectCompany={handleSelectGlobalCompany}
         isLight={isLight}
         onUpdateTheme={(theme) => updateSettings({ theme })}
         onOpenSettings={() => setIsSettingsOpen(true)}
+        competence={competence}
+        onCompetenceChange={setCompetence}
+        totalAssetsCount={dashboard?.totalAssets ?? assets.length}
+        isGenerating={isGenerating}
+        canExport={Boolean(monthly && monthly.count > 0)}
+        onExportCsv={handleExportDirectly}
+        onOpenCsvLayout={() => setShowCsvLayoutModal(true)}
+        onOpenNewAsset={handleOpenNewAsset}
       />
 
       <div className="flex-1 flex overflow-hidden">
@@ -324,13 +346,9 @@ export function DepreciationApp({
                 <DashboardTab
                   isLight={isLight}
                   competence={competence}
-                  setCompetence={setCompetence}
                   dashboard={dashboard}
                   monthly={monthly}
                   totalAssetsCount={assets.length}
-                  isGenerating={isGenerating}
-                  onOpenCsvLayout={() => setShowCsvLayoutModal(true)}
-                  onExportDirectly={handleExportDirectly}
                 />
               )}
 
@@ -356,10 +374,6 @@ export function DepreciationApp({
                   onResetFilters={handleResetFilters}
                   onToggleSort={handleToggleSort}
                   renderSortIndicator={renderSortIndicator}
-                  onOpenNewAsset={() => {
-                    setEditingAsset(null);
-                    setShowAssetModal(true);
-                  }}
                   onOpenRetroBatch={() => setShowRetroBatchModal(true)}
                   onOpenAssetHistory={openAssetHistory}
                   onOpenEditAsset={(a) => {
