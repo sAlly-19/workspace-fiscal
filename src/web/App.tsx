@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { MainLayout } from './layouts/MainLayout';
 import { Home } from './features/home/Home';
@@ -12,7 +12,7 @@ import { BuscadorApp } from './features/buscador/BuscadorApp';
 import { ServerUnreachableOverlay, useServerUnreachable } from './components/ServerUnreachableOverlay';
 import { WhatsNewModal } from './components/WhatsNewModal';
 import { UpdatePromptModal } from './components/UpdatePromptModal';
-import { SettingsModal } from './components/SettingsModal';
+import { SettingsModal, type SettingsTabType } from './components/SettingsModal';
 import { ToastHost } from './components/Toast';
 import { useAutoUpdate } from './hooks/useAutoUpdate';
 import { useWorkspaceStore } from './stores/workspace.store';
@@ -25,8 +25,19 @@ type View = 'home' | 'nfview' | 'depreciation' | 'buscador';
 export default function App() {
   const [view, setView] = useState<View>('home');
   const [isWhatsNewOpen, setIsWhatsNewOpen] = useState(false);
+  const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTabType>('general');
   const serverUnreachable = useServerUnreachable();
   const setIsSettingsOpen = useWorkspaceStore((s) => s.setIsSettingsOpen);
+  const isSettingsOpen = useWorkspaceStore((s) => s.isSettingsOpen);
+
+  useEffect(() => {
+    if (!isSettingsOpen) setSettingsInitialTab('general');
+  }, [isSettingsOpen]);
+
+  const openSettingsTab = (tab: SettingsTabType) => {
+    setSettingsInitialTab(tab);
+    setIsSettingsOpen(true);
+  };
   const { prompts, confirmImport, dismissImport, viewFolder } = useFolderWatcherEvents({
     onNavigateNfView: () => setView('nfview'),
   });
@@ -77,7 +88,13 @@ export default function App() {
             transition={{ duration: 0.25, ease: 'easeOut' }}
             className="min-h-screen"
           >
-            <MainLayout onBackToHome={() => setView('home')} />
+            <MainLayout
+              onBackToHome={() => setView('home')}
+              onNavigateDepreciation={() => setView('depreciation')}
+              onNavigateBuscador={() => setView('buscador')}
+              onOpenSettingsTab={openSettingsTab}
+              settingsInitialTab={settingsInitialTab}
+            />
           </motion.div>
         ) : view === 'depreciation' ? (
           <motion.div
@@ -88,7 +105,11 @@ export default function App() {
             transition={{ duration: 0.25, ease: 'easeOut' }}
             className="min-h-screen"
           >
-            <DepreciationApp onBackToHome={() => setView('home')} />
+            <DepreciationApp
+              onBackToHome={() => setView('home')}
+              onNavigateNfView={() => setView('nfview')}
+              onNavigateBuscador={() => setView('buscador')}
+            />
           </motion.div>
         ) : (
           <motion.div
@@ -102,9 +123,12 @@ export default function App() {
             <BuscadorApp
               onBackToHome={() => setView('home')}
               onNavigateNfView={(folderId, folderName) => {
-                useWorkspaceStore.getState().selectFolder(folderId, folderName);
+                if (folderId !== null || folderName) {
+                  useWorkspaceStore.getState().selectFolder(folderId, folderName);
+                }
                 setView('nfview');
               }}
+              onNavigateDepreciation={() => setView('depreciation')}
             />
           </motion.div>
         )}
@@ -113,7 +137,7 @@ export default function App() {
         visible={serverUnreachable}
         onRetry={() => window.location.reload()}
       />
-      {view === 'home' && <SettingsModal />}
+      {view === 'home' && <SettingsModal initialTab={settingsInitialTab} />}
       <WhatsNewModal
         open={isWhatsNewOpen || undefined}
         onClose={() => setIsWhatsNewOpen(false)}

@@ -20,25 +20,25 @@ export function CsvFieldMappingList({
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
-        <span className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+        <span className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
           Mapeamento dos Dados da Depreciação
         </span>
-        <span className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+        <span className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
           {activeCount} campo(s) ativos para exportação
         </span>
       </div>
 
       <div
         className={`rounded-xl border overflow-hidden ${
-          isLight ? 'bg-white border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+          isLight ? 'bg-white border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
         }`}
       >
         <table className="w-full text-xs text-left border-collapse">
           <thead
-            className={`border-b text-[10px] uppercase font-bold ${
+            className={`border-b text-[10px] font-bold ${
               isLight
-                ? 'bg-[#f1f5f9] text-[#64748b] border-[#e2e8f0]'
-                : 'bg-[#0d0d10] text-[#a1a1aa] border-[#27272a]'
+                ? 'bg-[#f4f4f5] text-[#71717a] border-[#e4e4e7]'
+                : 'bg-[#111114] text-[#a1a1aa] border-[#27272a]'
             }`}
           >
             <tr>
@@ -50,7 +50,7 @@ export function CsvFieldMappingList({
           </thead>
           <tbody
             className={`divide-y ${
-              isLight ? 'divide-[#e2e8f0] text-[#0f172a]' : 'divide-[#27272a] text-[#fafafa]'
+              isLight ? 'divide-[#e4e4e7] text-[#09090b]' : 'divide-[#27272a] text-[#fafafa]'
             }`}
           >
             {ALL_FIELDS.map((field) => {
@@ -67,7 +67,7 @@ export function CsvFieldMappingList({
                   className={`transition-colors ${
                     isActive
                       ? isLight
-                        ? 'bg-white hover:bg-[#f8fafc]'
+                        ? 'bg-white hover:bg-[#fafafa]'
                         : 'bg-transparent hover:bg-white/[0.02]'
                       : isLight
                       ? 'bg-gray-50/70 opacity-60'
@@ -95,7 +95,7 @@ export function CsvFieldMappingList({
                         isActive
                           ? 'bg-blue-600 text-white border-blue-500'
                           : isLight
-                          ? 'bg-[#f1f5f9] text-[#64748b] border-[#cbd5e1]'
+                          ? 'bg-[#f4f4f5] text-[#71717a] border-[#d4d4d8]'
                           : 'bg-[#27272a] text-[#a1a1aa] border-[#3f3f46]'
                       }`}
                     >
@@ -120,14 +120,14 @@ export function CsvFieldMappingList({
                         !isActive
                           ? 'opacity-40 cursor-not-allowed bg-transparent border-transparent'
                           : isLight
-                          ? 'bg-white border-[#cbd5e1] focus:border-blue-500 text-[#0f172a]'
+                          ? 'bg-white border-[#d4d4d8] focus:border-blue-500 text-[#09090b]'
                           : 'bg-[#18181b] border-[#27272a] focus:border-blue-500 text-white'
                       }`}
                     />
                   </td>
 
                   {/* Amostra do Dado */}
-                  <td className="px-3 py-2 text-right font-mono text-[11px] text-[#64748b] hidden sm:table-cell">
+                  <td className="px-3 py-2 text-right font-mono text-[11px] text-[#71717a] hidden sm:table-cell">
                     {field.sampleVal}
                   </td>
                 </tr>

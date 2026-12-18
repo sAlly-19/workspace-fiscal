@@ -157,7 +157,7 @@ export function FolderWatchModal({
         {/* Header */}
         <div
           className={`p-4 border-b flex items-center justify-between ${
-            isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#141418] border-zinc-800'
+            isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#18181b] border-zinc-800'
           }`}
         >
           <div className="flex items-center gap-2.5">
@@ -336,7 +336,7 @@ export function FolderWatchModal({
         {/* Footer */}
         <div
           className={`p-4 border-t flex items-center justify-end gap-2 ${
-            isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#141418] border-zinc-800'
+            isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#18181b] border-zinc-800'
           }`}
         >
           <button

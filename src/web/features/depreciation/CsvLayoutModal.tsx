@@ -108,13 +108,13 @@ export function CsvLayoutModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs select-none">
       <div
         className={`w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl shadow-2xl overflow-hidden border ${
-          isLight ? 'bg-white border-[#cbd5e1]' : 'bg-[#111114] border-[#27272a]'
+          isLight ? 'bg-white border-[#d4d4d8]' : 'bg-[#111114] border-[#27272a]'
         }`}
       >
         {/* Modal Header */}
         <div
           className={`px-5 py-3.5 border-b flex items-center justify-between shrink-0 ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
           }`}
         >
           <div className="flex items-center gap-2.5">
@@ -122,10 +122,10 @@ export function CsvLayoutModal({
               <SlidersHorizontal className="w-4 h-4" />
             </div>
             <div>
-              <h2 className={`text-sm font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+              <h2 className={`text-sm font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                 Personalizar Layout de Colunas do CSV
               </h2>
-              <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Defina qual coluna (A, B, C...) cada dado ocupará no arquivo exportado
               </p>
             </div>
@@ -134,7 +134,7 @@ export function CsvLayoutModal({
             onClick={onClose}
             className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
               isLight
-                ? 'bg-white border-[#e2e8f0] text-[#64748b] hover:bg-[#f1f5f9]'
+                ? 'bg-white border-[#e4e4e7] text-[#71717a] hover:bg-[#f4f4f5]'
                 : 'bg-[#18181b] border-[#27272a] text-[#a1a1aa] hover:text-white hover:bg-[#27272a]'
             }`}
           >
@@ -186,14 +186,14 @@ export function CsvLayoutModal({
         {/* Modal Footer */}
         <div
           className={`p-4 border-t flex flex-wrap items-center justify-between gap-2.5 shrink-0 ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
           }`}
         >
           <button
             onClick={handleResetDefaults}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition-colors cursor-pointer ${
               isLight
-                ? 'bg-white border-[#cbd5e1] text-[#475569] hover:bg-slate-100'
+                ? 'bg-white border-[#d4d4d8] text-[#52525b] hover:bg-slate-100'
                 : 'bg-[#27272a] border-[#3f3f46] text-[#a1a1aa] hover:text-white'
             }`}
             title="Redefinir para o layout padrão (A: Data, B: Descrição, D: Categoria, F: Nº Doc, G: Valor)"
@@ -207,7 +207,7 @@ export function CsvLayoutModal({
               onClick={onClose}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 isLight
-                  ? 'bg-white border-[#cbd5e1] text-[#475569] hover:bg-slate-100'
+                  ? 'bg-white border-[#d4d4d8] text-[#52525b] hover:bg-slate-100'
                   : 'bg-[#27272a] border-[#3f3f46] text-white hover:bg-[#3f3f46]'
               }`}
             >

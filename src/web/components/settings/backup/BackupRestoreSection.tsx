@@ -35,22 +35,22 @@ export function BackupRestoreSection({
 }: BackupRestoreSectionProps) {
   return (
     <div>
-      <div className={`flex items-center gap-2 mb-3 font-bold text-xs uppercase tracking-wider ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+      <div className={`flex items-center gap-2 mb-3 font-bold text-xs  ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
         <Upload className="w-4 h-4 text-emerald-400" />
-        <span>Restaurar Backup</span>
+        <span>Restaurar backup</span>
       </div>
 
       <div
         className={`space-y-4 rounded-xl p-4 border ${
-          isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+          isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
         }`}
       >
         <div className="flex items-center justify-between">
           <div>
-            <div className={`font-semibold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+            <div className={`font-semibold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
               Restaurar a partir de arquivo (.wfb ou .db legado)
             </div>
-            <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+            <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
               Selecione o arquivo de backup para inspecionar seu conteúdo antes de confirmar a restauração.
             </p>
           </div>
@@ -61,7 +61,7 @@ export function BackupRestoreSection({
             disabled={inspecting || restoring}
             className={`px-3.5 py-2 rounded-lg border text-xs font-semibold flex items-center gap-2 cursor-pointer transition-all ${
               isLight
-                ? 'bg-white hover:bg-[#f1f5f9] border-[#cbd5e1] text-[#334155]'
+                ? 'bg-white hover:bg-[#f4f4f5] border-[#d4d4d8] text-[#3f3f46]'
                 : 'bg-[#18181b] hover:bg-[#27272a] border-[#3f3f46] text-[#e4e4e7]'
             }`}
           >
@@ -70,7 +70,7 @@ export function BackupRestoreSection({
             ) : (
               <FolderOpen className="w-3.5 h-3.5 text-blue-500" />
             )}
-            <span>{inspecting ? 'Inspecionando...' : 'Selecionar Arquivo'}</span>
+            <span>{inspecting ? 'Inspecionando...' : 'Selecionar arquivo'}</span>
           </button>
         </div>
 
@@ -80,7 +80,7 @@ export function BackupRestoreSection({
             <div className="flex items-center justify-between border-b border-blue-500/20 pb-2">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span className={`font-bold text-xs ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+                <span className={`font-bold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                   {inspection.isLegacy ? 'Backup Legado SQLite Reconhecido' : 'Backup Workspace Fiscal (.wfb) Válido'}
                 </span>
               </div>
@@ -91,11 +91,11 @@ export function BackupRestoreSection({
 
             <div className="grid grid-cols-2 gap-2 text-[11px]">
               <div>
-                <span className={isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}>Criado em:</span>{' '}
+                <span className={isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}>Criado em:</span>{' '}
                 <strong className="font-mono">{inspection.createdAt ? new Date(inspection.createdAt).toLocaleString('pt-BR') : '—'}</strong>
               </div>
               <div>
-                <span className={isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}>Arquivo:</span>{' '}
+                <span className={isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}>Arquivo:</span>{' '}
                 <span className="font-mono truncate" title={selectedRestorePath || ''}>{selectedRestorePath ? selectedRestorePath.split(/[\\/]/).pop() : '—'}</span>
               </div>
             </div>
@@ -103,7 +103,7 @@ export function BackupRestoreSection({
             {/* Módulos para restaurar */}
             {!inspection.isLegacy ? (
               <div className="pt-2 border-t border-blue-500/20">
-                <span className={`text-[11px] font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                <span className={`text-[11px] font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                   Escolha os módulos a restaurar deste backup:
                 </span>
                 <div
@@ -152,7 +152,7 @@ export function BackupRestoreSection({
                   ))}
                 </div>
                 {!inspection.modules?.includes('BUSCADOR' as any) && (
-                  <p className={`text-[10px] mt-1.5 italic ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+                  <p className={`text-[10px] mt-1.5 italic ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                     Nota: Este arquivo de backup foi gerado antes da inclusão do módulo Buscador NF.
                   </p>
                 )}
@@ -180,7 +180,7 @@ export function BackupRestoreSection({
                 className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs rounded-lg shadow-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Upload className="w-3.5 h-3.5" />
-                <span>Restaurar Dados Selecionados</span>
+                <span>Restaurar dados selecionados</span>
               </button>
             </div>
           </div>

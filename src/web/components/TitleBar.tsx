@@ -26,9 +26,9 @@ const TITLEBAR_STYLES: Record<Theme, {
     iconShadow: '0 1px 2px rgba(0,0,0,0.4)',
   },
   light: {
-    background: 'linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%)',
-    borderBottom: '1px solid #94a3b8',
-    textPrimary: '#0f172a',
+    background: 'linear-gradient(180deg, #e4e4e7 0%, #d4d4d8 100%)',
+    borderBottom: '1px solid #a1a1aa',
+    textPrimary: '#09090b',
     textSecondary: 'rgba(15, 23, 42, 0.6)',
     iconShadow: '0 1px 2px rgba(0,0,0,0.08)',
   },
@@ -71,11 +71,11 @@ export function TitleBar() {
     'h-full w-12 flex items-center justify-center transition-colors cursor-pointer';
   const btnIdle =
     theme === 'light'
-      ? 'text-[#334155] hover:bg-[#475569]/15 active:bg-[#475569]/25 hover:text-[#0f172a]'
+      ? 'text-[#3f3f46] hover:bg-[#52525b]/15 active:bg-[#52525b]/25 hover:text-[#09090b]'
       : 'text-[#a1a1aa] hover:bg-white/12 hover:text-white active:bg-white/20';
   const btnClose =
     theme === 'light'
-      ? 'text-[#334155] hover:bg-red-500 hover:text-white active:bg-red-600'
+      ? 'text-[#3f3f46] hover:bg-red-500 hover:text-white active:bg-red-600'
       : 'text-[#a1a1aa] hover:bg-red-600 hover:text-white active:bg-red-700';
 
   return (

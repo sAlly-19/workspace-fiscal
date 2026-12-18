@@ -224,7 +224,7 @@ export function BackupSettingsTab({ isLight }: BackupSettingsTabProps) {
 
       const result = await res.json();
       toast.success(
-        'Restauração concluída!',
+        'Restauração concluída',
         `Dados restaurados. Backup de segurança salvo em: ${result.safetyBackupFile}`
       );
 
@@ -279,9 +279,9 @@ export function BackupSettingsTab({ isLight }: BackupSettingsTabProps) {
       {/* Modal de Confirmação de Restauração */}
       <ConfirmModal
         isOpen={showRestoreConfirm}
-        title="Confirmar Restauração Segura?"
+        title="Confirmar restauração segura?"
         description="Os dados dos módulos selecionados serão substituídos pelo conteúdo deste backup. Um backup de segurança do estado atual será criado automaticamente antes de iniciar."
-        confirmLabel="Sim, Restaurar Dados"
+        confirmLabel="Restaurar dados"
         confirmVariant="danger"
         isLoading={restoring}
         onConfirm={handleExecuteRestore}

@@ -3,13 +3,14 @@ import { UploadCloud, FolderOpen, X, FileText } from 'lucide-react';
 import type { FolderNode } from '../../stores/workspace.store';
 import { ConfirmModal } from '../../components/ConfirmModal';
 import { ImportProgressModal } from '../../components/ImportProgressModal';
-import { SettingsModal } from '../../components/SettingsModal';
+import { SettingsModal, type SettingsTabType } from '../../components/SettingsModal';
 import { SplashScreen } from '../../components/SplashScreen';
 import { FolderWatchModal } from '../../components/FolderWatchModal';
 import { DeleteProgressModal } from '../../components/DeleteProgressModal';
 
 export interface WorkspaceModalsProps {
   showSplash: boolean;
+  settingsInitialTab?: SettingsTabType;
   onFinishSplash: () => void;
   confirmConfig: {
     isOpen: boolean;
@@ -59,6 +60,7 @@ export interface WorkspaceModalsProps {
 
 export function WorkspaceModals({
   showSplash,
+  settingsInitialTab = 'general',
   onFinishSplash,
   confirmConfig,
   isConfirmLoading,
@@ -105,7 +107,7 @@ export function WorkspaceModals({
       {showSplash && <SplashScreen onFinish={onFinishSplash} />}
 
       {/* Settings Modal */}
-      <SettingsModal />
+      <SettingsModal initialTab={settingsInitialTab} />
 
       {/* Watch Folder Modal */}
       {watchFolderConfig && (
@@ -145,7 +147,7 @@ export function WorkspaceModals({
       {/* Full-screen Drag & Drop Overlay */}
       {isDraggingOver && (
         <div className="absolute inset-0 bg-blue-600/30 backdrop-blur-xs z-50 flex flex-col items-center justify-center border-4 border-dashed border-blue-400 m-4 rounded-2xl pointer-events-none animate-in fade-in zoom-in-95">
-          <UploadCloud className="w-16 h-16 text-white mb-2 animate-bounce" />
+          <UploadCloud className="w-16 h-16 text-white mb-2 animate-pulse" />
           <h2 className="text-xl font-bold text-white shadow-xs">
             Solte seus arquivos XML, ZIP ou pastas para importar
           </h2>
@@ -173,15 +175,15 @@ export function WorkspaceModals({
           <div
             className={`w-full max-w-md rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 ${
               currentTheme === 'light'
-                ? 'bg-white border border-[#cbd5e1] text-[#0f172a] shadow-2xl'
+                ? 'bg-white border border-[#d4d4d8] text-[#09090b] shadow-2xl'
                 : 'bg-[#18181b] border border-[#3f3f46] text-white shadow-2xl'
             }`}
           >
             <div
               className={`p-4 border-b flex items-center justify-between ${
                 currentTheme === 'light'
-                  ? 'bg-[#f8fafc] border-[#e2e8f0]'
-                  : 'bg-[#141418] border-[#27272a]'
+                  ? 'bg-[#fafafa] border-[#e4e4e7]'
+                  : 'bg-[#18181b] border-[#27272a]'
               }`}
             >
               <div className="flex items-center gap-2">
@@ -196,7 +198,7 @@ export function WorkspaceModals({
                 onClick={onCloseFolderPicker}
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   currentTheme === 'light'
-                    ? 'hover:bg-[#e2e8f0] text-[#64748b]'
+                    ? 'hover:bg-[#e4e4e7] text-[#71717a]'
                     : 'text-slate-300 hover:text-white hover:bg-white/10'
                 }`}
               >
@@ -208,7 +210,7 @@ export function WorkspaceModals({
                 onClick={() => onMoveToFolder(null)}
                 className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center gap-2 transition-colors cursor-pointer ${
                   currentTheme === 'light'
-                    ? 'hover:bg-blue-600 hover:text-white text-[#334155]'
+                    ? 'hover:bg-blue-600 hover:text-white text-[#3f3f46]'
                     : 'hover:bg-blue-600 hover:text-white text-[#d4d4d8]'
                 }`}
               >
@@ -218,7 +220,7 @@ export function WorkspaceModals({
 
               <div
                 className={`border-t my-1 ${
-                  currentTheme === 'light' ? 'border-[#e2e8f0]' : 'border-[#27272a]'
+                  currentTheme === 'light' ? 'border-[#e4e4e7]' : 'border-[#27272a]'
                 }`}
               />
 
@@ -229,7 +231,7 @@ export function WorkspaceModals({
                   style={{ paddingLeft: `${f.depth * 14 + 12}px` }}
                   className={`w-full text-left py-1.5 pr-2 rounded-xl text-xs flex items-center gap-2 truncate transition-colors cursor-pointer ${
                     currentTheme === 'light'
-                      ? 'hover:bg-blue-600 hover:text-white text-[#334155]'
+                      ? 'hover:bg-blue-600 hover:text-white text-[#3f3f46]'
                       : 'hover:bg-blue-600 hover:text-white text-[#d4d4d8]'
                   }`}
                 >
@@ -247,7 +249,7 @@ export function WorkspaceModals({
             <div
               className={`p-3 border-t flex justify-end ${
                 currentTheme === 'light'
-                  ? 'bg-[#f8fafc] border-[#e2e8f0]'
+                  ? 'bg-[#fafafa] border-[#e4e4e7]'
                   : 'bg-[#111114] border-[#27272a]'
               }`}
             >
@@ -255,7 +257,7 @@ export function WorkspaceModals({
                 onClick={onCloseFolderPicker}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                   currentTheme === 'light'
-                    ? 'bg-[#e2e8f0] text-[#0f172a] hover:bg-[#cbd5e1]'
+                    ? 'bg-[#e4e4e7] text-[#09090b] hover:bg-[#d4d4d8]'
                     : 'bg-[#27272a] hover:bg-[#3f3f46] text-white'
                 }`}
               >

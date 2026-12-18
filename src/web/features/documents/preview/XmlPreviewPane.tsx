@@ -17,7 +17,7 @@ export function XmlPreviewPane({ xml, loadingXml, currentTheme }: XmlPreviewPane
       ) : (
         <div
           className={`h-full rounded-xl border overflow-hidden ${
-            currentTheme === 'light' ? 'bg-[#1e1e1e] border-[#cbd5e1]' : 'bg-[#1e1e1e] border-[#27272a]'
+            currentTheme === 'light' ? 'bg-[#141417] border-[#d4d4d8]' : 'bg-[#141417] border-[#27272a]'
           }`}
         >
           <SyntaxHighlighter

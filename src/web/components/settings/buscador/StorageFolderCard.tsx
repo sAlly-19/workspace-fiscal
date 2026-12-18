@@ -15,8 +15,8 @@ export function StorageFolderCard({
   return (
     <div>
       <div
-        className={`flex items-center gap-2 mb-2 font-bold text-xs uppercase tracking-wider ${
-          isLight ? 'text-[#0f172a]' : 'text-white'
+        className={`flex items-center gap-2 mb-2 font-bold text-xs ${
+          isLight ? 'text-[#09090b]' : 'text-white'
         }`}
       >
         <Folder className="w-4 h-4 text-purple-500" />
@@ -30,7 +30,7 @@ export function StorageFolderCard({
           value={defaultFolder || 'Pasta padrão do sistema (userData/documents)'}
           className={`flex-1 px-3 py-2 rounded-xl border text-xs font-mono outline-none ${
             isLight
-              ? 'bg-[#f1f5f9] border-[#cbd5e1] text-[#0f172a]'
+              ? 'bg-[#f4f4f5] border-[#d4d4d8] text-[#09090b]'
               : 'bg-[#111114] border-[#27272a] text-slate-300'
           }`}
         />
@@ -43,7 +43,7 @@ export function StorageFolderCard({
           <span>Alterar</span>
         </button>
       </div>
-      <p className={`text-[11px] mt-1.5 ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+      <p className={`text-[11px] mt-1.5 ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
         Local onde os arquivos XML e PDFs baixados pela SEFAZ serão arquivados, organizados
         por CNPJ e ano/mês.
       </p>

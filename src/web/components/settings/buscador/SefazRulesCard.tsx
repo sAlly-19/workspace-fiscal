@@ -10,8 +10,8 @@ export function SefazRulesCard({ isLight }: SefazRulesCardProps) {
     <div
       className={`p-3.5 rounded-xl border text-[11px] space-y-1.5 ${
         isLight
-          ? 'bg-[#f8fafc] border-[#e2e8f0] text-[#475569]'
-          : 'bg-[#141418] border-[#27272a] text-[#a1a1aa]'
+          ? 'bg-[#fafafa] border-[#e4e4e7] text-[#52525b]'
+          : 'bg-[#18181b] border-[#27272a] text-[#a1a1aa]'
       }`}
     >
       <div className="font-bold flex items-center gap-1.5 text-purple-500">

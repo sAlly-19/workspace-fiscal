@@ -152,9 +152,7 @@ export function ActivityLogsList({
                   onClick={() => onSelectLog(isSelected ? null : log)}
                   className={`p-3 flex items-start justify-between gap-3 transition-colors cursor-pointer text-xs ${
                     isSelected
-                      ? isLight
-                        ? 'bg-blue-50/70 border-l-4 border-l-blue-600'
-                        : 'bg-blue-950/30 border-l-4 border-l-blue-500'
+                      ? 'bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/25'
                       : isLight
                       ? 'hover:bg-slate-50'
                       : 'hover:bg-zinc-800/40'

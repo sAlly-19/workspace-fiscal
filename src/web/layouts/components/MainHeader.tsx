@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   ArrowLeft,
-  FileText,
+  Boxes,
   Search,
   X,
   Sun,
@@ -20,9 +20,12 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SearchType } from '../../stores/workspace/workspace.types';
+import { ModuleNav } from '../../components/ModuleNav';
 
 export interface MainHeaderProps {
   onBackToHome?: () => void;
+  onNavigateDepreciation?: () => void;
+  onNavigateBuscador?: () => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   searchType?: SearchType;
@@ -66,6 +69,8 @@ const DOC_TYPES = [
 
 export function MainHeader({
   onBackToHome,
+  onNavigateDepreciation,
+  onNavigateBuscador,
   searchQuery,
   setSearchQuery,
   searchType = 'all',
@@ -157,38 +162,42 @@ export function MainHeader({
 
   return (
     <>
-      <header className="h-14 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] flex items-center px-4 justify-between z-20 shrink-0 print:hidden gap-4 select-none shadow-xs">
+      <header className="h-14 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] flex items-center px-4 justify-between z-20 shrink-0 print:hidden gap-3 select-none">
         {/* Brand + Back to Home */}
         <div className="flex items-center gap-2.5 shrink-0 select-none">
           {onBackToHome && (
             <button
               type="button"
               onClick={onBackToHome}
-              className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] active:scale-95 transition cursor-pointer shrink-0"
-              title="Voltar ao Hub Fiscal"
+              className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
+              title="Voltar ao Hub (Esc)"
               aria-label="Voltar ao Hub Fiscal"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-3.5 h-3.5" />
             </button>
           )}
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center shadow-xs shrink-0 bg-red-600 text-white"
-            title="Visualizador DANFE / PDF"
-          >
-            <FileText className="w-4 h-4" strokeWidth={2.2} />
-          </div>
-          <div className="leading-tight">
-            <div className="text-sm font-bold tracking-tight text-[var(--text-primary)]">NFView</div>
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              NF-e • NFC-e • CT-e
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 shrink-0">
+              <Boxes className="w-4 h-4" strokeWidth={2} />
+            </div>
+            <div className="leading-tight">
+              <div className="text-[13px] font-semibold tracking-tight text-[var(--text-primary)]">Workspace Fiscal</div>
+              <div className="text-[10px] text-[var(--text-muted)]">NF View</div>
             </div>
           </div>
         </div>
 
+        {/* Module Tabs */}
+        <ModuleNav
+          active="nfview"
+          onNavigateDepreciation={onNavigateDepreciation}
+          onNavigateBuscador={onNavigateBuscador}
+          className="hidden xl:flex"
+        />
+
         {/* Search Bar with Integrated Type Filter */}
-        <div className="flex-1 max-w-lg relative" ref={dropdownContainerRef}>
-          <div className="relative flex items-center h-9 w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-input)] focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500/30 transition-all">
-            {/* Search Type Selector Trigger */}
+        <div className="flex-1 max-w-md lg:max-w-lg relative" ref={dropdownContainerRef}>
+          <div className="relative flex items-center h-9 w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-input)] focus-within:border-emerald-500/70 focus-within:ring-2 focus-within:ring-emerald-500/15 transition-all">
             <button
               type="button"
               onClick={() => setIsDropdownOpen((prev) => !prev)}
@@ -198,8 +207,8 @@ export function MainHeader({
               aria-haspopup="true"
               aria-expanded={isDropdownOpen}
             >
-              <ActiveIcon className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-              <span className="hidden sm:inline font-semibold text-[11px] text-[var(--text-primary)]">
+              <ActiveIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <span className="hidden sm:inline font-medium text-[11px] text-[var(--text-primary)]">
                 {activeOption.shortLabel}
               </span>
               <motion.div
@@ -211,29 +220,24 @@ export function MainHeader({
               </motion.div>
             </button>
 
-            {/* Dynamic Content: Document Type Pills vs Input Field */}
             {searchType === 'type' ? (
               <div className="flex-1 flex items-center gap-1.5 px-2.5 overflow-x-auto no-scrollbar">
-                <span className="text-[11px] text-[var(--text-muted)] shrink-0 hidden md:inline">
-                  Tipo:
-                </span>
+                <span className="text-[11px] text-[var(--text-muted)] shrink-0 hidden md:inline">Tipo:</span>
                 {DOC_TYPES.map((t) => {
                   const isSelected = searchQuery.toUpperCase() === t.id;
                   return (
-                    <motion.button
+                    <button
                       key={t.id}
                       type="button"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
                       onClick={() => setSearchQuery(isSelected ? '' : t.id)}
-                      className={`px-2.5 py-0.5 text-[11px] font-bold rounded-md transition-all cursor-pointer ${
+                      className={`px-2.5 py-0.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-blue-600 text-white shadow-xs'
+                          ? 'bg-emerald-500 text-[#052e22]'
                           : 'border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
                       }`}
                     >
                       {t.label}
-                    </motion.button>
+                    </button>
                   );
                 })}
               </div>
@@ -264,7 +268,7 @@ export function MainHeader({
                 <button
                   type="button"
                   onClick={handleOpenDatePicker}
-                  className="p-1 rounded text-[var(--text-muted)] hover:text-blue-500 hover:bg-[var(--surface-hover)] transition-colors cursor-pointer mr-1"
+                  className="p-1 rounded text-[var(--text-muted)] hover:text-emerald-400 hover:bg-[var(--surface-hover)] transition-colors cursor-pointer mr-1"
                   title="Abrir calendário"
                   aria-label="Abrir calendário"
                 >
@@ -273,15 +277,13 @@ export function MainHeader({
               </div>
             ) : searchType === 'value' ? (
               <div className="relative flex-1 flex items-center h-full">
-                <span className="pl-2.5 text-xs font-bold text-[var(--text-muted)] select-none">
-                  R$
-                </span>
+                <span className="pl-2.5 text-xs font-semibold text-[var(--text-muted)] select-none">R$</span>
                 <input
                   ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => handleValueChange(e.target.value)}
-                  className="w-full h-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-muted)] pl-1.5 pr-8 text-xs focus:outline-none font-medium"
+                  className="w-full h-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-muted)] pl-1.5 pr-8 text-xs focus:outline-none font-mono"
                   placeholder={activeOption.placeholder}
                 />
               </div>
@@ -298,42 +300,36 @@ export function MainHeader({
               </div>
             )}
 
-            {/* Clear Button or Keyboard Shortcut hints */}
             {searchQuery ? (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="p-1 mr-2 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer shrink-0"
-                title="Limpar busca"
+                className="p-1 mr-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer shrink-0"
+                title="Limpar busca (Esc)"
                 aria-label="Limpar busca"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             ) : searchType !== 'type' ? (
               <div className="flex items-center gap-1 mr-2.5 pointer-events-none select-none shrink-0">
-                <kbd className="text-[9px] px-1 py-0.5 rounded border border-[var(--border-default)] bg-[var(--surface-inset)] text-[var(--text-muted)] font-mono">
-                  Ctrl+K
-                </kbd>
-                <kbd className="text-[9px] px-1 py-0.5 rounded border border-[var(--border-default)] bg-[var(--surface-inset)] text-[var(--text-muted)] font-mono">
-                  /
-                </kbd>
+                <kbd className="pd-kbd">Ctrl K</kbd>
+                <kbd className="pd-kbd">/</kbd>
               </div>
             ) : null}
           </div>
 
-          {/* Animated Dropdown Menu */}
           <AnimatePresence>
             {isDropdownOpen && (
               <motion.div
-                initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                initial={{ opacity: 0, y: 6, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="absolute left-0 top-[calc(100%+6px)] w-56 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-2xl p-1.5 z-50 backdrop-blur-md"
+                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                transition={{ duration: 0.14, ease: 'easeOut' }}
+                className="absolute left-0 top-[calc(100%+6px)] w-60 rounded-xl border border-[var(--border-default)] bg-[var(--surface-card)] shadow-2xl shadow-black/40 p-1.5 z-50"
                 role="menu"
                 aria-label="Filtrar busca por tipo"
               >
-                <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] select-none">
+                <div className="px-2.5 py-1.5 text-[10.5px] font-medium text-[var(--text-muted)] select-none">
                   Filtrar busca por
                 </div>
                 <div className="space-y-0.5">
@@ -341,29 +337,23 @@ export function MainHeader({
                     const isSelected = searchType === opt.id;
                     const Icon = opt.icon;
                     return (
-                      <motion.button
+                      <button
                         key={opt.id}
                         type="button"
                         role="menuitem"
-                        whileHover={{ x: 2 }}
-                        whileTap={{ scale: 0.98 }}
                         onClick={() => handleSelectSearchType(opt.id)}
                         className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-blue-600/15 text-blue-600 dark:text-blue-400 font-semibold'
+                            ? 'bg-emerald-500/12 text-emerald-400'
                             : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5">
-                          <Icon
-                            className={`w-3.5 h-3.5 ${
-                              isSelected ? 'text-blue-600 dark:text-blue-400' : 'text-[var(--text-muted)]'
-                            }`}
-                          />
+                        <span className="flex items-center gap-2.5">
+                          <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-emerald-400' : 'text-[var(--text-muted)]'}`} />
                           <span>{opt.label}</span>
-                        </div>
-                        {isSelected && <Check className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />}
-                      </motion.button>
+                        </span>
+                        {isSelected && <Check className="w-3.5 h-3.5 text-emerald-400" />}
+                      </button>
                     );
                   })}
                 </div>
@@ -372,19 +362,18 @@ export function MainHeader({
           </AnimatePresence>
         </div>
 
-        {/* Right Actions: Theme Selector, Primary Single Import & Settings */}
+        {/* Right Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Quick Theme Switcher Pill */}
           <div className="flex items-center p-0.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-inset)] shrink-0">
             <button
               type="button"
               onClick={() => onUpdateTheme('light')}
-              className={`p-1.5 rounded-md transition-all cursor-pointer ${
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                 currentTheme === 'light'
-                  ? 'bg-white text-amber-500 shadow-xs'
+                  ? 'bg-[#18181b] text-amber-400'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
-              title="Tema Claro"
+              title="Tema claro"
               aria-label="Ativar tema claro"
             >
               <Sun className="w-3.5 h-3.5" />
@@ -392,12 +381,12 @@ export function MainHeader({
             <button
               type="button"
               onClick={() => onUpdateTheme('dark')}
-              className={`p-1.5 rounded-md transition-all cursor-pointer ${
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                 currentTheme === 'dark'
-                  ? 'bg-[#27272a] text-blue-400 shadow-xs'
+                  ? 'bg-[#27272a] text-emerald-400'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
-              title="Tema Escuro"
+              title="Tema escuro"
               aria-label="Ativar tema escuro"
             >
               <Moon className="w-3.5 h-3.5" />
@@ -408,7 +397,7 @@ export function MainHeader({
             type="button"
             onClick={onTriggerUploadXml}
             disabled={isUploading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold rounded-lg shadow-xs transition-all disabled:opacity-50 disabled:pointer-events-none cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#052e22] text-xs font-semibold rounded-lg transition-all disabled:opacity-50 disabled:pointer-events-none cursor-pointer shrink-0"
             title={selectedFolderId ? `Importar XML na pasta "${selectedFolderName}"` : 'Importar arquivos XML'}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -420,19 +409,19 @@ export function MainHeader({
               type="button"
               onClick={onImportDirectory}
               disabled={isUploading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-all disabled:opacity-50 disabled:pointer-events-none cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-colors disabled:opacity-50 disabled:pointer-events-none cursor-pointer shrink-0"
               title="Importar todos os XMLs de uma pasta"
             >
               <FolderOpen className="w-3.5 h-3.5 text-amber-400" />
-              <span>Importar Pasta</span>
+              <span className="hidden md:inline">Importar pasta</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={onOpenSettings}
-            className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] active:scale-95 transition cursor-pointer shrink-0"
-            title="Configurações do Sistema"
+            className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
+            title="Configurações do sistema"
             aria-label="Configurações do Sistema"
           >
             <Settings className="w-4 h-4" />
@@ -440,14 +429,13 @@ export function MainHeader({
         </div>
       </header>
 
-      {/* Error alert if any */}
       {uploadError && (
         <div className="bg-red-500/10 border-b border-red-500/20 px-4 py-2 flex items-center justify-between text-xs text-red-300 shrink-0">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-red-400" />
             <span>{uploadError}</span>
           </div>
-          <button onClick={onDismissUploadError} className="text-red-400 hover:text-white cursor-pointer">
+          <button onClick={onDismissUploadError} className="text-red-400 hover:text-white cursor-pointer" aria-label="Fechar aviso">
             <X className="w-4 h-4" />
           </button>
         </div>

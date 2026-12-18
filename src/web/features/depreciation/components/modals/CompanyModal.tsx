@@ -86,17 +86,17 @@ export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModal
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         className={`w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl outline-none ${
-          isLight ? 'bg-white border border-[#e2e8f0]' : 'bg-[#18181b] border border-[#3f3f46]'
+          isLight ? 'bg-white border border-[#e4e4e7]' : 'bg-[#18181b] border border-[#3f3f46]'
         }`}
         onMouseDown={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div
           className={`px-5 py-4 border-b flex items-center justify-between ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
           }`}
         >
-          <h3 id="deprec-company-modal-title" className={`text-sm font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+          <h3 id="deprec-company-modal-title" className={`text-sm font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
             {editing ? 'Editar empresa' : 'Nova empresa'}
           </h3>
           <button
@@ -104,7 +104,7 @@ export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModal
             aria-label="Fechar"
             disabled={saving}
             className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
-              isLight ? 'hover:bg-[#e2e8f0] text-slate-500' : 'hover:bg-white/10 text-zinc-400'
+              isLight ? 'hover:bg-[#e4e4e7] text-slate-500' : 'hover:bg-white/10 text-zinc-400'
             }`}
           >
             <X className="w-4 h-4" />
@@ -114,7 +114,7 @@ export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModal
         {/* Form Body */}
         <div className="p-5 space-y-4">
           <div>
-            <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+            <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
               Razão social *
             </label>
             <input
@@ -122,30 +122,30 @@ export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModal
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               className={`w-full mt-1 px-3 py-2 rounded-lg border text-sm outline-none ${
-                isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a]' : 'bg-[#09090b] border-[#3f3f46] text-white'
+                isLight ? 'bg-white border-[#d4d4d8] text-[#09090b]' : 'bg-[#09090b] border-[#3f3f46] text-white'
               }`}
               placeholder="Ex: ABC Comércio e Serviços Ltda."
             />
-            <p className={`text-[11px] mt-1 ${isLight ? 'text-[#94a3b8]' : 'text-[#71717a]'}`}>
+            <p className={`text-[11px] mt-1 ${isLight ? 'text-[#a1a1aa]' : 'text-[#71717a]'}`}>
               Nome oficial registrado na Receita Federal
             </p>
           </div>
 
           <div>
-            <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+            <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
               CNPJ *
             </label>
             <input
               value={form.document}
               onChange={(e) => handleCnpjChange(e.target.value)}
               className={`w-full mt-1 px-3 py-2 rounded-lg border text-sm font-mono outline-none ${
-                isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a]' : 'bg-[#09090b] border-[#3f3f46] text-white'
+                isLight ? 'bg-white border-[#d4d4d8] text-[#09090b]' : 'bg-[#09090b] border-[#3f3f46] text-white'
               }`}
               placeholder="00.000.000/0000-00"
             />
             <div className="mt-1 flex items-center gap-1.5 text-[11px]">
               {cleanCnpj.length === 0 ? (
-                <span className={isLight ? 'text-[#94a3b8]' : 'text-[#71717a]'}>
+                <span className={isLight ? 'text-[#a1a1aa]' : 'text-[#71717a]'}>
                   14 dígitos (apenas números ou formatado)
                 </span>
               ) : !has14Digits ? (
@@ -166,14 +166,14 @@ export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModal
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+              <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                 Estado (UF)
               </label>
               <select
                 value={form.state}
                 onChange={(e) => setForm({ ...form, state: e.target.value })}
                 className={`w-full mt-1 px-3 py-2 rounded-lg border text-sm outline-none cursor-pointer ${
-                  isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a]' : 'bg-[#09090b] border-[#3f3f46] text-white'
+                  isLight ? 'bg-white border-[#d4d4d8] text-[#09090b]' : 'bg-[#09090b] border-[#3f3f46] text-white'
                 }`}
               >
                 <option value="">Selecione...</option>
@@ -186,14 +186,14 @@ export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModal
             </div>
 
             <div>
-              <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+              <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                 Cidade
               </label>
               <input
                 value={form.city}
                 onChange={(e) => setForm({ ...form, city: e.target.value })}
                 className={`w-full mt-1 px-3 py-2 rounded-lg border text-sm outline-none ${
-                  isLight ? 'bg-white border-[#cbd5e1] text-[#0f172a]' : 'bg-[#09090b] border-[#3f3f46] text-white'
+                  isLight ? 'bg-white border-[#d4d4d8] text-[#09090b]' : 'bg-[#09090b] border-[#3f3f46] text-white'
                 }`}
                 placeholder="Ex: São Paulo"
               />
@@ -204,14 +204,14 @@ export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModal
         {/* Footer */}
         <div
           className={`px-5 py-3 border-t flex justify-end gap-2 ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
           }`}
         >
           <button
             onClick={onClose}
             disabled={saving}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
-              isLight ? 'bg-white border-[#e2e8f0] text-slate-700' : 'bg-[#27272a] border-[#3f3f46] text-white'
+              isLight ? 'bg-white border-[#e4e4e7] text-slate-700' : 'bg-[#27272a] border-[#3f3f46] text-white'
             }`}
           >
             Cancelar

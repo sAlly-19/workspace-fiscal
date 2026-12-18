@@ -22,13 +22,13 @@ export function CsvFormatOptionsBar({
   return (
     <div
       className={`p-3.5 rounded-xl border grid grid-cols-1 sm:grid-cols-3 gap-3 ${
-        isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#18181b]/50 border-[#27272a]'
+        isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b]/50 border-[#27272a]'
       }`}
     >
       <div>
         <label
-          className={`block text-[10px] font-bold uppercase mb-1 ${
-            isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'
+          className={`block text-[10px] font-medium mb-1 ${
+            isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'
           }`}
         >
           Separador de Colunas
@@ -38,7 +38,7 @@ export function CsvFormatOptionsBar({
           onChange={(e) => onSeparatorChange(e.target.value as ';' | ',')}
           className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
             isLight
-              ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+              ? 'bg-white border-[#d4d4d8] text-[#09090b]'
               : 'bg-[#18181b] border-[#27272a] text-white'
           }`}
         >
@@ -49,8 +49,8 @@ export function CsvFormatOptionsBar({
 
       <div>
         <label
-          className={`block text-[10px] font-bold uppercase mb-1 ${
-            isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'
+          className={`block text-[10px] font-medium mb-1 ${
+            isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'
           }`}
         >
           Formato Numérico
@@ -60,7 +60,7 @@ export function CsvFormatOptionsBar({
           onChange={(e) => onNumericFormatChange(e.target.value as 'RAW' | 'BRL')}
           className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
             isLight
-              ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+              ? 'bg-white border-[#d4d4d8] text-[#09090b]'
               : 'bg-[#18181b] border-[#27272a] text-white'
           }`}
         >
@@ -71,8 +71,8 @@ export function CsvFormatOptionsBar({
 
       <div>
         <label
-          className={`block text-[10px] font-bold uppercase mb-1 ${
-            isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'
+          className={`block text-[10px] font-medium mb-1 ${
+            isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'
           }`}
         >
           Formato de Data
@@ -82,7 +82,7 @@ export function CsvFormatOptionsBar({
           onChange={(e) => onDateFormatChange(e.target.value as 'DD/MM/YYYY' | 'YYYY-MM-DD')}
           className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
             isLight
-              ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+              ? 'bg-white border-[#d4d4d8] text-[#09090b]'
               : 'bg-[#18181b] border-[#27272a] text-white'
           }`}
         >

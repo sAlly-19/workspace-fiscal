@@ -40,13 +40,13 @@ export function EmptyState({
         <Icon className="w-6 h-6" />
       </div>
       <h3
-        className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}
+        className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#09090b]' : 'text-white'}`}
       >
         {title}
       </h3>
       {description && (
         <p
-          className={`text-[11px] mt-1.5 leading-relaxed max-w-xs ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}
+          className={`text-[11px] mt-1.5 leading-relaxed max-w-xs ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}
         >
           {description}
         </p>

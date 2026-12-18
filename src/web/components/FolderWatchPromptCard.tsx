@@ -50,7 +50,7 @@ export function FolderWatchPromptCard({
             {/* Info */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-blue-500">
+                <h4 className="text-xs font-medium text-blue-500">
                   Pasta Monitorada
                 </h4>
                 <button

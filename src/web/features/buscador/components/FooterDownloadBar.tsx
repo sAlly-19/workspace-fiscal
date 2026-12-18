@@ -50,7 +50,7 @@ export const FooterDownloadBar: React.FC<FooterDownloadBarProps> = ({
         type="button"
         disabled={selectedCount === 0}
         onClick={onOpenDownloadModal}
-        className="flex items-center gap-2 rounded-md bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+        className="flex items-center gap-2 rounded-md bg-[#047857] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#059669] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
       >
         <Download className="h-4 w-4" />
         <span>Baixar selecionados</span>

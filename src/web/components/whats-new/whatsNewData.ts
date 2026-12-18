@@ -337,7 +337,7 @@ export const WHATS_NEW_VERSIONS: VersionSectionData[] = [
           },
           {
             boldPrefix: 'Badges de Status em Tempo Real: ',
-            text: 'Indicadores visuais instantâneos no cabeçalho e na barra lateral (🟢 Conectado / 🟡 Não detectado / 🔴 Expirado).',
+            text: 'Indicadores visuais instantâneos no cabeçalho e na barra lateral (Conectado, Não detectado ou Expirado).',
           },
         ],
       },

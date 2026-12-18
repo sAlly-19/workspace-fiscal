@@ -34,7 +34,7 @@ export function UpdateModalFooter({
   return (
     <div
       className={`px-5 py-3.5 border-t flex items-center justify-between gap-2 shrink-0 ${
-        isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+        isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
       }`}
     >
       {/* Botão Ver no GitHub */}
@@ -42,7 +42,7 @@ export function UpdateModalFooter({
         onClick={openGitHubRelease}
         className={`px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors cursor-pointer ${
           isLight
-            ? 'bg-white hover:bg-[#f1f5f9] border-[#cbd5e1] text-[#475569]'
+            ? 'bg-white hover:bg-[#f4f4f5] border-[#d4d4d8] text-[#52525b]'
             : 'bg-[#18181b] hover:bg-[#27272a] border-[#3f3f46] text-[#e4e4e7]'
         }`}
       >
@@ -56,7 +56,7 @@ export function UpdateModalFooter({
             <button
               onClick={onClose}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                isLight ? 'text-[#64748b] hover:bg-[#e2e8f0]' : 'text-[#a1a1aa] hover:bg-white/10'
+                isLight ? 'text-[#71717a] hover:bg-[#e4e4e7]' : 'text-[#a1a1aa] hover:bg-white/10'
               }`}
             >
               Lembrar mais tarde
@@ -76,7 +76,7 @@ export function UpdateModalFooter({
             <button
               onClick={onClose}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                isLight ? 'text-[#64748b] hover:bg-[#e2e8f0]' : 'text-[#a1a1aa] hover:bg-white/10'
+                isLight ? 'text-[#71717a] hover:bg-[#e4e4e7]' : 'text-[#a1a1aa] hover:bg-white/10'
               }`}
             >
               Fechar
@@ -106,7 +106,7 @@ export function UpdateModalFooter({
             <button
               onClick={onClose}
               className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                isLight ? 'text-[#64748b] hover:bg-[#e2e8f0]' : 'text-[#a1a1aa] hover:bg-white/10'
+                isLight ? 'text-[#71717a] hover:bg-[#e4e4e7]' : 'text-[#a1a1aa] hover:bg-white/10'
               }`}
             >
               Depois
@@ -128,7 +128,7 @@ export function UpdateModalFooter({
                 onClick={onCheckAgain}
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold border flex items-center gap-1.5 transition-colors cursor-pointer ${
                   isLight
-                    ? 'bg-white border-[#cbd5e1] text-[#334155]'
+                    ? 'bg-white border-[#d4d4d8] text-[#3f3f46]'
                     : 'bg-[#18181b] border-[#3f3f46] text-[#e4e4e7]'
                 }`}
               >

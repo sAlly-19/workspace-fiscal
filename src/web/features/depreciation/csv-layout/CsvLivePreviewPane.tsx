@@ -18,7 +18,7 @@ export function CsvLivePreviewPane({
   return (
     <div
       className={`rounded-xl border overflow-hidden ${
-        isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+        isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
       }`}
     >
       <div
@@ -27,11 +27,11 @@ export function CsvLivePreviewPane({
       >
         <div className="flex items-center gap-2">
           <Eye className="w-3.5 h-3.5 text-blue-500" />
-          <span className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+          <span className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
             Pré-visualização do Layout do Arquivo ({previewColumns.length} colunas no CSV)
           </span>
         </div>
-        <span className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+        <span className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
           {showLivePreview ? 'Ocultar' : 'Exibir'}
         </span>
       </div>

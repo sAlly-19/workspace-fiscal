@@ -68,7 +68,7 @@ export function ConfirmModal({
         tabIndex={-1}
         className={`w-full max-w-md rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 outline-none ${
           isLight
-            ? 'bg-white border border-[#cbd5e1] text-[#0f172a] shadow-2xl'
+            ? 'bg-white border border-[#d4d4d8] text-[#09090b] shadow-2xl'
             : 'bg-[#18181b] border border-[#3f3f46] text-white shadow-2xl'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -78,8 +78,8 @@ export function ConfirmModal({
         <div
           className={`px-5 py-4 border-b flex items-center justify-between ${
             isLight
-              ? 'bg-[#f8fafc] border-[#e2e8f0]'
-              : 'bg-[#141418] border-[#27272a]'
+              ? 'bg-[#fafafa] border-[#e4e4e7]'
+              : 'bg-[#18181b] border-[#27272a]'
           }`}
         >
           <div className="flex items-center gap-3">
@@ -97,8 +97,8 @@ export function ConfirmModal({
               )}
             </div>
             <div>
-              <h3 id="confirm-modal-title" className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>{title}</h3>
-              <p className={`text-[11px] mt-0.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>Confirmação de ação</p>
+              <h3 id="confirm-modal-title" className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#09090b]' : 'text-white'}`}>{title}</h3>
+              <p className={`text-[11px] mt-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Confirmação de ação</p>
             </div>
           </div>
           <button
@@ -107,7 +107,7 @@ export function ConfirmModal({
             aria-label="Fechar"
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
               isLight
-                ? 'text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0]'
+                ? 'text-[#71717a] hover:text-[#09090b] hover:bg-[#e4e4e7]'
                 : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
@@ -116,13 +116,13 @@ export function ConfirmModal({
         </div>
 
         {/* Body */}
-        <div className={`p-5 text-xs leading-relaxed ${isLight ? 'text-[#334155]' : 'text-[#d4d4d8]'}`}>
+        <div className={`p-5 text-xs leading-relaxed ${isLight ? 'text-[#3f3f46]' : 'text-[#d4d4d8]'}`}>
           {description}
           {requireText && (
             <div className="mt-4">
               <label
-                className={`block text-[10px] font-bold uppercase tracking-wider mb-1.5 ${
-                  isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'
+                className={`block text-[10px] font-medium mb-1.5 ${
+                  isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'
                 }`}
               >
                 Digite <span className="font-mono text-red-500 font-bold">{requireText}</span> para confirmar
@@ -136,7 +136,7 @@ export function ConfirmModal({
                 placeholder={requireText}
                 className={`w-full px-3 py-1.5 text-xs rounded-lg border outline-none font-mono ${
                   isLight
-                    ? 'bg-[#f8fafc] border-[#cbd5e1] text-[#0f172a] focus:border-red-500'
+                    ? 'bg-[#fafafa] border-[#d4d4d8] text-[#09090b] focus:border-red-500'
                     : 'bg-[#09090b] border-[#3f3f46] text-white focus:border-red-500'
                 }`}
               />
@@ -147,7 +147,7 @@ export function ConfirmModal({
         {/* Footer */}
         <div
           className={`px-5 py-3.5 border-t flex items-center justify-end gap-2.5 ${
-            isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+            isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
           }`}
         >
           <button
@@ -155,7 +155,7 @@ export function ConfirmModal({
             disabled={isLoading}
             className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
               isLight
-                ? 'bg-[#e2e8f0] hover:bg-[#cbd5e1] text-[#334155]'
+                ? 'bg-[#e4e4e7] hover:bg-[#d4d4d8] text-[#3f3f46]'
                 : 'bg-[#27272a] hover:bg-[#3f3f46] text-white'
             }`}
           >

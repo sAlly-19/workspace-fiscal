@@ -292,7 +292,7 @@ export function DepreciateDocumentModal({
       const created = await res.json();
       const updatedList = await loadCompanies();
       setSelectedCompanyId(created.id);
-      setCompanySuggestionBadge('✨ Cadastrada e vinculada automaticamente');
+      setCompanySuggestionBadge('Empresa cadastrada e vinculada automaticamente');
       loadCategories(created.id);
       toast.success('Empresa Cadastrada!', `"${created.name}" pronta para receber o ativo.`);
     } catch (e: any) {
@@ -417,8 +417,8 @@ export function DepreciateDocumentModal({
           transition={{ duration: 0.18, ease: 'easeOut' }}
           className={`w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col border ${
             isLight
-              ? 'bg-white border-[#e2e8f0] text-[#0f172a]'
-              : 'bg-[#141418] border-[#27272a] text-[#fafafa]'
+              ? 'bg-white border-[#e4e4e7] text-[#09090b]'
+              : 'bg-[#18181b] border-[#27272a] text-[#fafafa]'
           }`}
           role="dialog"
           aria-modal="true"
@@ -426,7 +426,7 @@ export function DepreciateDocumentModal({
           {/* Header */}
           <div
             className={`px-5 py-3.5 border-b flex items-center justify-between shrink-0 ${
-              isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+              isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
             }`}
           >
             <div className="flex items-center gap-2.5">
@@ -444,7 +444,7 @@ export function DepreciateDocumentModal({
                     NF-e {form.documentNumber ? `Nº ${form.documentNumber}` : ''}
                   </span>
                 </h3>
-                <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   Vincule o item adquirido ao controle de Imobilizado e Depreciação.
                 </p>
               </div>
@@ -453,7 +453,7 @@ export function DepreciateDocumentModal({
               onClick={onClose}
               disabled={isSaving || isCreatingCompany}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 ${
-                isLight ? 'hover:bg-[#e2e8f0] text-[#64748b]' : 'hover:bg-white/10 text-[#a1a1aa]'
+                isLight ? 'hover:bg-[#e4e4e7] text-[#71717a]' : 'hover:bg-white/10 text-[#a1a1aa]'
               }`}
               title="Fechar (Esc)"
             >
@@ -466,7 +466,7 @@ export function DepreciateDocumentModal({
             {isLoading ? (
               <div className="py-16 flex flex-col items-center justify-center gap-3">
                 <Loader2 className="w-7 h-7 animate-spin text-emerald-500" />
-                <p className={`text-xs font-medium ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                <p className={`text-xs font-medium ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   Lendo XML do documento e analisando participantes...
                 </p>
               </div>
@@ -485,7 +485,7 @@ export function DepreciateDocumentModal({
                    ======================================================== */}
                 <div
                   className={`p-4 rounded-xl border space-y-3 ${
-                    isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#0e0e12] border-[#27272a]'
+                    isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -502,7 +502,7 @@ export function DepreciateDocumentModal({
                       onChange={(e) => handleSelectCompany(e.target.value)}
                       className={`flex-1 px-3 py-2 rounded-lg border text-xs cursor-pointer outline-none focus:ring-2 focus:ring-blue-500/30 ${
                         isLight
-                          ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                          ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                           : 'bg-[#18181b] border-[#3f3f46] text-white'
                       }`}
                     >
@@ -566,7 +566,7 @@ export function DepreciateDocumentModal({
                 {parsedData?.items && parsedData.items.length > 0 && (
                   <div
                     className={`p-4 rounded-xl border space-y-2.5 ${
-                      isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#0e0e12] border-[#27272a]'
+                      isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -585,7 +585,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => handleSelectItem(Number(e.target.value))}
                         className={`w-full px-3 py-2 rounded-lg border text-xs cursor-pointer outline-none focus:ring-2 focus:ring-purple-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                       >
@@ -599,7 +599,7 @@ export function DepreciateDocumentModal({
                     ) : (
                       <div
                         className={`px-3 py-2 rounded-lg border text-xs font-medium flex items-center justify-between ${
-                          isLight ? 'bg-white border-[#cbd5e1]' : 'bg-[#18181b] border-[#3f3f46]'
+                          isLight ? 'bg-white border-[#d4d4d8]' : 'bg-[#18181b] border-[#3f3f46]'
                         }`}
                       >
                         <span className="truncate pr-2 font-mono">
@@ -618,7 +618,7 @@ export function DepreciateDocumentModal({
                    ======================================================== */}
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between border-b pb-1">
-                    <span className="text-xs font-bold uppercase tracking-wider opacity-70">
+                    <span className="text-xs font-medium opacity-70">
                       Cadastro do Bem no Imobilizado
                     </span>
                     <span className="text-[10px] text-emerald-500 font-medium">Seção 3 de 3</span>
@@ -627,7 +627,7 @@ export function DepreciateDocumentModal({
                   {/* Descrição e Código/Plaqueta */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Descrição do Bem *
                       </label>
                       <input
@@ -636,14 +636,14 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, description: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                         placeholder="Ex: Notebook Corporativo Core i7"
                       />
                     </div>
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Código / Plaqueta
                       </label>
                       <input
@@ -652,7 +652,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, code: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                         placeholder="IMOB-12345-1"
@@ -663,7 +663,7 @@ export function DepreciateDocumentModal({
                   {/* Categoria e Taxa Anual */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Categoria Contábil
                       </label>
                       <select
@@ -671,7 +671,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => handleSelectCategory(e.target.value)}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs cursor-pointer outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                       >
@@ -685,7 +685,7 @@ export function DepreciateDocumentModal({
                     </div>
 
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Taxa de Depreciação Anual % *
                       </label>
                       <input
@@ -695,7 +695,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, annualRate: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                         placeholder="Ex: 20"
@@ -706,7 +706,7 @@ export function DepreciateDocumentModal({
                   {/* Datas */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Data de Aquisição *
                       </label>
                       <input
@@ -715,14 +715,14 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, acquisitionDate: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs cursor-pointer outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                       />
                     </div>
 
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Início da Depreciação
                       </label>
                       <input
@@ -731,7 +731,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, depreciationStartDate: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs cursor-pointer outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                       />
@@ -741,7 +741,7 @@ export function DepreciateDocumentModal({
                   {/* Valores (Aquisição, Residual, NCM) */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Valor de Aquisição (R$) *
                       </label>
                       <input
@@ -750,7 +750,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, acquisitionValue: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                         placeholder="R$ 0,00"
@@ -758,7 +758,7 @@ export function DepreciateDocumentModal({
                     </div>
 
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Valor Residual (R$)
                       </label>
                       <input
@@ -767,7 +767,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, residualValue: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                         placeholder="0,00"
@@ -775,7 +775,7 @@ export function DepreciateDocumentModal({
                     </div>
 
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         NCM
                       </label>
                       <input
@@ -784,7 +784,7 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, ncm: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                         placeholder="8471.30.12"
@@ -795,7 +795,7 @@ export function DepreciateDocumentModal({
                   {/* Fornecedor, Número e Série */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Fornecedor (Emitente da NF)
                       </label>
                       <input
@@ -804,14 +804,14 @@ export function DepreciateDocumentModal({
                         onChange={(e) => setForm({ ...form, supplier: e.target.value })}
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs outline-none focus:ring-2 focus:ring-blue-500/30 ${
                           isLight
-                            ? 'bg-white border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-white border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#18181b] border-[#3f3f46] text-white'
                         }`}
                       />
                     </div>
 
                     <div>
-                      <label className={`text-xs font-semibold ${isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'}`}>
+                      <label className={`text-xs font-semibold ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
                         Nº da Nota / Série
                       </label>
                       <input
@@ -820,7 +820,7 @@ export function DepreciateDocumentModal({
                         readOnly
                         className={`w-full mt-1 px-3 py-2 rounded-lg border text-xs font-mono opacity-80 ${
                           isLight
-                            ? 'bg-[#f1f5f9] border-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-[#f4f4f5] border-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#09090b] border-[#3f3f46] text-zinc-300'
                         }`}
                       />
@@ -830,7 +830,7 @@ export function DepreciateDocumentModal({
                   {/* Chave de Acesso */}
                   {form.accessKey && (
                     <div>
-                      <label className={`text-[11px] font-semibold ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+                      <label className={`text-[11px] font-semibold ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                         Chave de Acesso (44 dígitos)
                       </label>
                       <input
@@ -839,7 +839,7 @@ export function DepreciateDocumentModal({
                         readOnly
                         className={`w-full mt-0.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-mono opacity-70 ${
                           isLight
-                            ? 'bg-[#f1f5f9] border-[#cbd5e1] text-[#475569]'
+                            ? 'bg-[#f4f4f5] border-[#d4d4d8] text-[#52525b]'
                             : 'bg-[#09090b] border-[#27272a] text-[#a1a1aa]'
                         }`}
                       />
@@ -853,7 +853,7 @@ export function DepreciateDocumentModal({
           {/* Footer Actions */}
           <div
             className={`px-5 py-3 border-t flex items-center justify-end gap-2.5 shrink-0 ${
-              isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+              isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
             }`}
           >
             <button
@@ -862,7 +862,7 @@ export function DepreciateDocumentModal({
               disabled={isSaving}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
                 isLight
-                  ? 'bg-white border-[#cbd5e1] text-[#334155] hover:bg-[#f1f5f9]'
+                  ? 'bg-white border-[#d4d4d8] text-[#3f3f46] hover:bg-[#f4f4f5]'
                   : 'bg-[#18181b] border-[#3f3f46] text-[#fafafa] hover:bg-[#27272a]'
               }`}
             >

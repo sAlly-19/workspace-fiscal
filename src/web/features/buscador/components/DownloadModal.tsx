@@ -94,9 +94,9 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
       size="md"
     >
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-header)] px-5 py-3.5 select-none">
-        <div className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
           <Download className="h-4 w-4 text-[var(--primary)]" />
-          <span id="download-modal-title">Download em Massa ({selectedCount} selecionados)</span>
+          <span id="download-modal-title">Download em massa ({selectedCount} selecionados)</span>
         </div>
         <button
           type="button"
@@ -118,7 +118,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 
         <div>
           <label className="mb-2 block font-semibold text-[var(--text-primary)]">
-            Arquivos a Incluir no Pacote:
+            Arquivos a incluir no pacote
           </label>
           <div className="grid grid-cols-2 gap-3">
             <label
@@ -135,7 +135,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 className="rounded border-[var(--border-default)] text-[var(--primary)] focus:ring-[var(--primary)]"
               />
               <div>
-                <span className="font-bold">Arquivos XML</span>
+                <span className="font-semibold">Arquivos XML</span>
                 <span className="block text-[10px] text-[var(--text-muted)]">Documentos oficiais em XML</span>
               </div>
             </label>
@@ -157,7 +157,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 className="rounded border-[var(--border-default)] text-[var(--primary)] focus:ring-[var(--primary)] disabled:cursor-not-allowed"
               />
               <div>
-                <span className="font-bold">Documentos PDF</span>
+                <span className="font-semibold">Documentos PDF</span>
                 <span className="block text-[10px] text-[var(--text-muted)]">
                   {isNfse ? 'Indisponível para NFS-e Nacional' : 'DANFE e DACTE gerados'}
                 </span>
@@ -168,7 +168,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 
         <div>
           <label className="mb-1 block font-semibold text-[var(--text-primary)]">
-            Pasta de Destino para o Arquivo ZIP:
+            Pasta de destino para o arquivo ZIP
           </label>
           <div className="flex gap-2">
             <input
@@ -201,9 +201,9 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
           type="button"
           onClick={handleStartDownload}
           disabled={isProcessing}
-          className="rounded bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[var(--primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-50"
+          className="rounded bg-[#047857] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#059669] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] disabled:opacity-50"
         >
-          {isProcessing ? 'Gerando Pacote...' : 'Iniciar Download'}
+          {isProcessing ? 'Gerando pacote...' : 'Iniciar download'}
         </button>
       </div>
     </DialogShell>

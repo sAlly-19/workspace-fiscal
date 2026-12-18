@@ -69,7 +69,7 @@ export function DeleteProgressModal({
               onClick={() => setIsMinimized(false)}
               className={`fixed bottom-8 right-8 z-50 flex items-center gap-3 px-4 py-3 rounded-full shadow-2xl cursor-pointer select-none group border ${
                 isLight
-                  ? 'bg-white/95 text-[#0f172a] border-rose-500/50 shadow-rose-500/15'
+                  ? 'bg-white/95 text-[#09090b] border-rose-500/50 shadow-rose-500/15'
                   : 'bg-[#18181b]/95 text-white border-rose-500/40 shadow-black/60'
               }`}
               title="Clique para expandir o progresso da exclusão"
@@ -108,7 +108,7 @@ export function DeleteProgressModal({
                 <div className="text-xs font-bold flex items-center gap-1.5">
                   <span>{isComplete ? 'Concluído!' : `Excluindo: ${processed} de ${total}`}</span>
                 </div>
-                <span className={`text-[10px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                <span className={`text-[10px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                   {isComplete ? `${total} notas removidas` : `${displayPercent}% • ${remaining} restantes • ${etaLabel}`}
                 </span>
               </div>
@@ -116,7 +116,7 @@ export function DeleteProgressModal({
               <div
                 className={`p-1 rounded-full transition-colors ml-1 ${
                   isLight
-                    ? 'bg-[#f1f5f9] text-[#64748b] group-hover:text-white group-hover:bg-rose-600'
+                    ? 'bg-[#f4f4f5] text-[#71717a] group-hover:text-white group-hover:bg-rose-600'
                     : 'bg-white/10 text-white/70 group-hover:text-white group-hover:bg-rose-600'
                 }`}
               >
@@ -140,7 +140,7 @@ export function DeleteProgressModal({
                 transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                 className={`w-full max-w-md rounded-2xl overflow-hidden flex flex-col shadow-2xl ${
                   isLight
-                    ? 'bg-white border border-[#cbd5e1] text-[#0f172a]'
+                    ? 'bg-white border border-[#d4d4d8] text-[#09090b]'
                     : 'bg-[#18181b] border border-[#3f3f46] text-white'
                 }`}
                 onClick={(e) => e.stopPropagation()}
@@ -148,7 +148,7 @@ export function DeleteProgressModal({
                 {/* Header */}
                 <div
                   className={`px-5 py-4 border-b flex items-center justify-between ${
-                    isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#141418] border-[#27272a]'
+                    isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -156,10 +156,10 @@ export function DeleteProgressModal({
                       <Trash2 className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+                      <h3 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                         {isComplete ? 'Exclusão Concluída' : 'Excluindo Documentos Fiscais'}
                       </h3>
-                      <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                      <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                         Remoção permanente de documentos do workspace
                       </p>
                     </div>
@@ -171,7 +171,7 @@ export function DeleteProgressModal({
                         onClick={() => setIsMinimized(true)}
                         className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                           isLight
-                            ? 'text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0]'
+                            ? 'text-[#71717a] hover:text-[#09090b] hover:bg-[#e4e4e7]'
                             : 'text-slate-300 hover:text-white hover:bg-white/10'
                         }`}
                         title="Minimizar para Bolha flutuante"
@@ -184,7 +184,7 @@ export function DeleteProgressModal({
                         onClick={onClose}
                         className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                           isLight
-                            ? 'text-[#64748b] hover:text-[#0f172a] hover:bg-[#e2e8f0]'
+                            ? 'text-[#71717a] hover:text-[#09090b] hover:bg-[#e4e4e7]'
                             : 'text-slate-300 hover:text-white hover:bg-white/10'
                         }`}
                       >
@@ -205,7 +205,7 @@ export function DeleteProgressModal({
                       ) : (
                         <RotateCw className="w-5 h-5 text-rose-500 animate-spin" />
                       )}
-                      <span className={`text-xs font-semibold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+                      <span className={`text-xs font-semibold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                         {isComplete
                           ? `${total} documento${total > 1 ? 's' : ''} excluído${total > 1 ? 's' : ''} com sucesso!`
                           : `Excluindo: ${processed} de ${total}`}
@@ -220,15 +220,15 @@ export function DeleteProgressModal({
                   <div
                     className={`w-full h-3 rounded-full overflow-hidden p-0.5 border ${
                       isLight
-                        ? 'bg-[#e2e8f0] border-[#cbd5e1]'
+                        ? 'bg-[#e4e4e7] border-[#d4d4d8]'
                         : 'bg-[#27272a] border-[#3f3f46]'
                     }`}
                   >
                     <motion.div
                       className={`h-full rounded-full ${
                         isComplete
-                          ? 'bg-gradient-to-r from-emerald-500 to-teal-400 shadow-xs shadow-green-500/40'
-                          : 'bg-gradient-to-r from-rose-600 via-rose-500 to-red-500 shadow-xs shadow-rose-500/30'
+                          ? 'bg-[#047857]'
+                          : 'bg-red-500'
                       }`}
                       initial={{ width: 0 }}
                       animate={{ width: `${displayPercent}%` }}
@@ -240,19 +240,19 @@ export function DeleteProgressModal({
                   <div
                     className={`grid grid-cols-2 gap-2.5 text-xs p-3.5 rounded-xl border ${
                       isLight
-                        ? 'bg-[#f8fafc] border-[#e2e8f0]'
+                        ? 'bg-[#fafafa] border-[#e4e4e7]'
                         : 'bg-[#111114] border-[#27272a]'
                     }`}
                   >
                     <div>
                       <span
-                        className={`text-[10px] uppercase font-bold tracking-wider ${
-                          isLight ? 'text-[#64748b]' : 'text-[#71717a]'
+                        className={`text-[10px] font-bold ${
+                          isLight ? 'text-[#71717a]' : 'text-[#71717a]'
                         }`}
                       >
                         Status do Lote
                       </span>
-                      <div className={`font-semibold mt-0.5 ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+                      <div className={`font-semibold mt-0.5 ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                         {isComplete ? (
                           <span className="text-emerald-500 font-bold">Concluído (100%)</span>
                         ) : (
@@ -265,19 +265,19 @@ export function DeleteProgressModal({
 
                     <div>
                       <span
-                        className={`text-[10px] uppercase font-bold tracking-wider ${
-                          isLight ? 'text-[#64748b]' : 'text-[#71717a]'
+                        className={`text-[10px] font-bold ${
+                          isLight ? 'text-[#71717a]' : 'text-[#71717a]'
                         }`}
                       >
                         Tempo Restante
                       </span>
                       <div className={`font-semibold mt-0.5 flex items-center gap-1 ${
-                        isLight ? 'text-[#0f172a]' : 'text-white'
+                        isLight ? 'text-[#09090b]' : 'text-white'
                       }`}>
                         <Clock className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                         <span>{etaLabel}</span>
                         {throughputLabel && !isComplete && (
-                          <span className={`text-[10px] font-normal ml-1 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+                          <span className={`text-[10px] font-normal ml-1 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                             ({throughputLabel})
                           </span>
                         )}
@@ -296,12 +296,12 @@ export function DeleteProgressModal({
                 {/* Footer */}
                 <div
                   className={`px-5 py-3.5 border-t flex items-center justify-between ${
-                    isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#141418] border-[#27272a]'
+                    isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
                   }`}
                 >
                   <span
                     className={`text-[11px] ${
-                      isLight ? 'text-[#64748b]' : 'text-[#71717a]'
+                      isLight ? 'text-[#71717a]' : 'text-[#71717a]'
                     }`}
                   >
                     {isComplete ? 'Remoção finalizada' : 'Você pode minimizar e continuar navegando'}
@@ -312,7 +312,7 @@ export function DeleteProgressModal({
                         onClick={() => setIsMinimized(true)}
                         className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer ${
                           isLight
-                            ? 'bg-[#e2e8f0] hover:bg-[#cbd5e1] text-[#0f172a]'
+                            ? 'bg-[#e4e4e7] hover:bg-[#d4d4d8] text-[#09090b]'
                             : 'bg-[#27272a] hover:bg-[#3f3f46] text-white'
                         }`}
                       >

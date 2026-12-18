@@ -25,6 +25,7 @@ export function WorkspaceTree({ onImportToFolder, onSelectFolder }: WorkspaceTre
     deleteFolder,
     moveDocument,
     settings,
+    documents,
   } = useWorkspaceStore();
 
   const currentTheme = settings.theme || 'dark';
@@ -167,8 +168,8 @@ export function WorkspaceTree({ onImportToFolder, onSelectFolder }: WorkspaceTre
     <div
       className={`flex flex-col h-full ${
         currentTheme === 'light'
-          ? 'bg-[#f1f5f9] text-[#0f172a]'
-          : 'bg-[#0d0d10] text-[#fafafa]'
+          ? 'bg-[#fafafa] text-[#09090b]'
+          : 'bg-[#111114] text-[#fafafa]'
       }`}
     >
       {/* Delete Folder Modal Confirmation */}
@@ -210,6 +211,7 @@ export function WorkspaceTree({ onImportToFolder, onSelectFolder }: WorkspaceTre
           creatingParentId={creatingParentId}
           newFolderName={newFolderName}
           foldersCount={folders.length}
+          totalDocumentsCount={documents.length}
           inputRef={inputRef}
           onSelectAllDocuments={() => handleSelectFolder(null, 'Todos os Documentos')}
           onStartCreateRoot={(e) => handleStartCreate(null, e)}

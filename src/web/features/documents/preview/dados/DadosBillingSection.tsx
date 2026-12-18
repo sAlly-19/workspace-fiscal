@@ -19,17 +19,17 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
   return (
     <div
       className={`rounded-xl overflow-hidden border ${
-        isLight ? 'border-[#e2e8f0] bg-white' : 'border-[#27272a] bg-[#09090b]'
+        isLight ? 'border-[#e4e4e7] bg-white' : 'border-[#27272a] bg-[#09090b]'
       }`}
     >
       <div
         className={`px-4 py-3 border-b flex items-center justify-between ${
-          isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+          isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
         }`}
       >
         <div className="flex items-center gap-2">
           <Receipt className={`w-4 h-4 ${isLight ? 'text-blue-600' : 'text-blue-400'}`} />
-          <span className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+          <span className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
             Fatura / Duplicatas & Cobrança
           </span>
         </div>
@@ -51,37 +51,37 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div
               className={`p-2.5 rounded-lg border ${
-                isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+                isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
               }`}
             >
-              <div className={`text-[9px] uppercase font-bold mb-0.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <div className={`text-[9px] font-bold mb-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Nº da Fatura
               </div>
-              <div className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+              <div className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                 {doc.billing.invoice.number || doc.number || '-'}
               </div>
             </div>
             <div
               className={`p-2.5 rounded-lg border ${
-                isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+                isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
               }`}
             >
-              <div className={`text-[9px] uppercase font-bold mb-0.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <div className={`text-[9px] font-bold mb-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Valor Original
               </div>
-              <div className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+              <div className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                 R$ {doc.billing.invoice.originalAmount?.toFixed(2) || '0,00'}
               </div>
             </div>
             <div
               className={`p-2.5 rounded-lg border ${
-                isLight ? 'bg-[#f8fafc] border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+                isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
               }`}
             >
-              <div className={`text-[9px] uppercase font-bold mb-0.5 ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+              <div className={`text-[9px] font-bold mb-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
                 Desconto
               </div>
-              <div className={`text-xs font-bold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+              <div className={`text-xs font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                 R$ {doc.billing.invoice.discountAmount?.toFixed(2) || '0,00'}
               </div>
             </div>
@@ -90,7 +90,7 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
                 isLight ? 'bg-blue-50 border-blue-200' : 'bg-blue-500/10 border-blue-500/30'
               }`}
             >
-              <div className={`text-[9px] uppercase font-bold mb-0.5 ${isLight ? 'text-blue-700' : 'text-blue-300'}`}>
+              <div className={`text-[9px] font-bold mb-0.5 ${isLight ? 'text-blue-700' : 'text-blue-300'}`}>
                 Valor Líquido
               </div>
               <div className={`text-xs font-bold ${isLight ? 'text-blue-700' : 'text-blue-300'}`}>
@@ -107,8 +107,8 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
         {doc.billing.duplicates && doc.billing.duplicates.length > 0 && (
           <div>
             <div
-              className={`text-[11px] font-bold uppercase mb-2 flex items-center gap-1.5 ${
-                isLight ? 'text-[#334155]' : 'text-slate-300'
+              className={`text-[11px] font-medium mb-2 flex items-center gap-1.5 ${
+                isLight ? 'text-[#3f3f46]' : 'text-slate-300'
               }`}
             >
               <CalendarClock className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
                     key={idx}
                     className={`p-3 rounded-lg border transition-all ${
                       isLight
-                        ? 'bg-[#f8fafc] border-[#e2e8f0] hover:border-blue-300 shadow-xs'
+                        ? 'bg-[#fafafa] border-[#e4e4e7] hover:border-blue-300 shadow-xs'
                         : 'bg-[#141417] border-[#27272a] hover:border-blue-500/50'
                     }`}
                   >
@@ -142,7 +142,7 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
                       </span>
                       <span
                         className={`text-[10px] font-mono ${
-                          isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'
+                          isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'
                         }`}
                       >
                         {idx + 1} de {doc.billing.duplicates.length}
@@ -150,8 +150,8 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
                     </div>
                     <div className="space-y-1.5 text-xs">
                       <div className="flex justify-between items-center">
-                        <span className={isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}>Vencimento:</span>
-                        <span className={`font-semibold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+                        <span className={isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}>Vencimento:</span>
+                        <span className={`font-semibold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                           {dateFormatted}
                         </span>
                       </div>
@@ -160,7 +160,7 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
                           isLight ? 'border-gray-200' : 'border-zinc-800'
                         }`}
                       >
-                        <span className={isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}>Valor:</span>
+                        <span className={isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}>Valor:</span>
                         <span className={`font-bold ${isLight ? 'text-blue-600' : 'text-blue-400'}`}>
                           R$ {dup.amount?.toFixed(2) || '0,00'}
                         </span>
@@ -177,20 +177,20 @@ export function DadosBillingSection({ doc, isLight }: DadosBillingSectionProps) 
         {doc.billing.payments && doc.billing.payments.length > 0 && (
           <div
             className={`p-3 rounded-lg border flex flex-wrap items-center justify-between gap-3 ${
-              isLight ? 'bg-[#f1f5f9] border-[#e2e8f0]' : 'bg-[#18181b] border-[#27272a]'
+              isLight ? 'bg-[#f4f4f5] border-[#e4e4e7]' : 'bg-[#18181b] border-[#27272a]'
             }`}
           >
             <div className="flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-emerald-500" />
-              <span className={`text-xs font-semibold ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+              <span className={`text-xs font-semibold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
                 Forma de Pagamento:
               </span>
-              <span className={`text-xs font-medium ${isLight ? 'text-[#334155]' : 'text-slate-300'}`}>
+              <span className={`text-xs font-medium ${isLight ? 'text-[#3f3f46]' : 'text-slate-300'}`}>
                 {doc.billing.payments.map((p: any) => getPaymentLabel(p.paymentType)).join(', ')}
               </span>
             </div>
             <div className="text-xs">
-              <span className={`font-semibold ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>Total: </span>
+              <span className={`font-semibold ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>Total: </span>
               <span className={`font-bold ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`}>
                 R${' '}
                 {doc.billing.payments

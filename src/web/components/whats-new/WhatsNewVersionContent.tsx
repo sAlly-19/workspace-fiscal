@@ -46,7 +46,7 @@ export function WhatsNewVersionContent({ version, isLight }: WhatsNewVersionCont
             key={card.id}
             className={`p-4 rounded-xl border transition-all ${
               isLight
-                ? `bg-[#f8fafc] border-[#e2e8f0] ${lightHover}`
+                ? `bg-[#fafafa] border-[#e4e4e7] ${lightHover}`
                 : `bg-[#111114] border-[#27272a] ${darkHover}`
             }`}
           >
@@ -60,14 +60,14 @@ export function WhatsNewVersionContent({ version, isLight }: WhatsNewVersionCont
                 <h3 className="font-bold text-sm flex items-center justify-between">
                   <span>{card.title}</span>
                   <span
-                    className={`text-[10px] font-semibold ${card.badgeClasses} uppercase tracking-wider`}
+                    className={`text-[10px] font-semibold ${card.badgeClasses}`}
                   >
                     {card.badgeText}
                   </span>
                 </h3>
                 <p
                   className={`text-xs leading-relaxed ${
-                    isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'
+                    isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'
                   }`}
                 >
                   {card.description}
@@ -75,7 +75,7 @@ export function WhatsNewVersionContent({ version, isLight }: WhatsNewVersionCont
                 {card.bullets && card.bullets.length > 0 && (
                   <ul
                     className={`list-disc list-inside text-[11px] space-y-1 ${
-                      isLight ? 'text-[#475569]' : 'text-[#a1a1aa]'
+                      isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'
                     }`}
                   >
                     {card.bullets.map((bullet, idx) => {

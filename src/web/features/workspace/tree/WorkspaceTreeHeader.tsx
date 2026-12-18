@@ -17,44 +17,39 @@ export function WorkspaceTreeHeader({
   onStartCreateRoot,
   onSelectFolder,
 }: WorkspaceTreeHeaderProps) {
+  const isLight = currentTheme === 'light';
   return (
     <>
       {/* Workspace Header */}
       <div
-        className={`h-12 px-3 border-b flex items-center justify-between shrink-0 ${
-          currentTheme === 'light'
-            ? 'bg-[#f8fafc] border-[#e2e8f0]'
-            : 'bg-[#111114] border-[#27272a]'
+        className={`h-11 px-3 border-b flex items-center justify-between shrink-0 ${
+          isLight ? 'bg-[#fafafa] border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
         }`}
       >
-        <span
-          className={`text-[11px] font-bold uppercase tracking-wider ${
-            currentTheme === 'light' ? 'text-[#475569]' : 'text-[#a1a1aa]'
-          }`}
-        >
+        <span className={`text-[11.5px] font-medium ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
           Pastas
         </span>
         <button
           onClick={onStartCreateRoot}
-          className={`flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded transition-all cursor-pointer ${
-            currentTheme === 'light'
-              ? 'text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200'
-              : 'text-blue-400 hover:text-blue-300 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20'
+          className={`flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded-md border transition-colors cursor-pointer ${
+            isLight
+              ? 'text-emerald-700 bg-emerald-500/8 hover:bg-emerald-500/15 border-emerald-500/25'
+              : 'text-emerald-400 hover:text-emerald-300 bg-emerald-500/8 hover:bg-emerald-500/15 border-emerald-500/20'
           }`}
           title="Criar nova pasta no topo do workspace"
         >
           <FolderPlus className="w-3.5 h-3.5" />
-          Nova Pasta
+          Nova pasta
         </button>
       </div>
 
       {/* Breadcrumb (caminho da pasta atual) */}
       {selectedFolderId && breadcrumb.length > 0 && (
         <div
-          className={`px-3 py-1.5 text-[10px] flex items-center gap-1 overflow-x-auto whitespace-nowrap shrink-0 ${
-            currentTheme === 'light'
-              ? 'bg-[#f1f5f9] text-[#475569] border-b border-[#e2e8f0]'
-              : 'bg-[#0a0a0c] text-[#a1a1aa] border-b border-[#27272a]'
+          className={`px-3 py-1.5 text-[10.5px] flex items-center gap-1 overflow-x-auto whitespace-nowrap shrink-0 border-b ${
+            isLight
+              ? 'bg-[#f4f4f5] text-[#52525b] border-[#e4e4e7]'
+              : 'bg-[#0d0d10] text-[#a1a1aa] border-[#27272a]'
           }`}
           aria-label="Caminho da pasta atual"
         >
@@ -63,7 +58,7 @@ export function WorkspaceTreeHeader({
               {idx > 0 && <ChevronRight className="w-3 h-3 opacity-50 shrink-0" />}
               <button
                 onClick={() => onSelectFolder(node.id, node.name)}
-                className="hover:underline truncate max-w-[120px]"
+                className="hover:underline truncate max-w-[100px] cursor-pointer"
                 title={node.name}
               >
                 {node.name}
@@ -75,4 +70,3 @@ export function WorkspaceTreeHeader({
     </>
   );
 }
-

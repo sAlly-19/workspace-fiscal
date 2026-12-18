@@ -93,10 +93,10 @@ export function EventTimeline({ documentId }: { documentId: string }) {
     <div className="p-4 max-w-3xl mx-auto">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#0f172a]' : 'text-white'}`}>
+          <h2 className={`text-sm font-bold tracking-tight ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
             Eventos da Nota
           </h2>
-          <p className={`text-[11px] ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+          <p className={`text-[11px] ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
             Histórico cronológico de CC-e, cancelamentos e outros eventos.
           </p>
         </div>
@@ -128,14 +128,14 @@ export function EventTimeline({ documentId }: { documentId: string }) {
       </div>
 
       {loading ? (
-        <div className={`flex items-center gap-2 text-xs ${isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'}`}>
+        <div className={`flex items-center gap-2 text-xs ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
           <Loader2 className="w-4 h-4 animate-spin" />
           Carregando eventos…
         </div>
       ) : sorted.length === 0 ? (
         <div
           className={`text-center p-10 border border-dashed rounded-xl ${
-            isLight ? 'border-[#cbd5e1] text-[#64748b]' : 'border-[#27272a] text-[#71717a]'
+            isLight ? 'border-[#d4d4d8] text-[#71717a]' : 'border-[#27272a] text-[#71717a]'
           }`}
         >
           <CalendarClock className="w-8 h-8 mx-auto mb-2 opacity-40" />
@@ -158,26 +158,26 @@ export function EventTimeline({ documentId }: { documentId: string }) {
                 </span>
                 <div
                   className={`rounded-lg border p-3 ${
-                    isLight ? 'bg-white border-[#e2e8f0]' : 'bg-[#111114] border-[#27272a]'
+                    isLight ? 'bg-white border-[#e4e4e7]' : 'bg-[#111114] border-[#27272a]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded ${meta.color}`}>
+                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${meta.color}`}>
                       {meta.label} · Seq. {evt.sequence}
                     </span>
                     {evt.eventDate && (
-                      <span className={`text-[10px] ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+                      <span className={`text-[10px] ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                         {new Date(evt.eventDate).toLocaleString('pt-BR')}
                       </span>
                     )}
                   </div>
                   {evt.correctionText && (
-                    <p className={`text-xs leading-relaxed ${isLight ? 'text-[#334155]' : 'text-[#d4d4d8]'}`}>
+                    <p className={`text-xs leading-relaxed ${isLight ? 'text-[#3f3f46]' : 'text-[#d4d4d8]'}`}>
                       {evt.correctionText}
                     </p>
                   )}
                   {evt.protocol && (
-                    <p className={`text-[10px] font-mono mt-2 ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}>
+                    <p className={`text-[10px] font-mono mt-2 ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
                       Protocolo: {evt.protocol}
                     </p>
                   )}

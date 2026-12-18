@@ -59,7 +59,7 @@ export function ActivityLogDetailPane({
             onClick={onClose}
             className="text-xs text-muted-foreground hover:text-foreground cursor-pointer px-1.5 py-0.5"
           >
-            ✕ Fechar
+            Fechar
           </button>
         </div>
       </div>

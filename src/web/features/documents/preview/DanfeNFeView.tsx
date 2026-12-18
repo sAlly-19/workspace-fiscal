@@ -100,7 +100,7 @@ export function DanfeNFeView({ doc, theme }: DanfeNFeViewProps) {
   return (
     <div
       className={`p-2 sm:p-4 md:p-8 min-h-full flex justify-center overflow-x-auto print:bg-white print:p-0 ${
-        isLight ? 'bg-[#e2e8f0]' : 'bg-[#27272a]'
+        isLight ? 'bg-[#e4e4e7]' : 'bg-[#27272a]'
       }`}
     >
       <div className="bg-white text-black w-full max-w-[850px] min-w-[700px] shadow-2xl p-4 sm:p-6 font-sans text-[9px] border border-black select-text danfe-selectable cursor-text print:shadow-none print:border-none print:max-w-none print:w-full print:min-w-0 print:p-0">
