@@ -1,3 +1,11 @@
+import {
+  CARD_CLASS,
+  FIELD_LABEL_CLASS,
+  FIELD_VALUE_CLASS,
+  FIELD_VALUE_MONO_CLASS,
+} from '../shared/document-styles';
+import { DocumentBarcode } from '../shared/DocumentBarcode';
+
 export interface DanfeHeaderProps {
   issuerName: string;
   issuerStreet: string;
@@ -37,114 +45,109 @@ export function DanfeHeader({
   operationNature,
   protocol,
 }: DanfeHeaderProps) {
+  const hasStreet = Boolean(issuerStreet);
+  const hasPhone = Boolean(issuerPhone && issuerPhone !== '-');
+
   return (
-    <div className="border border-black mb-1.5">
-      <div className="flex border-b border-black">
-        {/* Emitente */}
-        <div className="w-[45%] p-2 border-r border-black flex flex-col justify-between">
-          <div>
-            <div className="text-[7px] text-gray-600 font-bold uppercase text-center mb-1">
-              IDENTIFICAÇÃO DO EMITENTE
-            </div>
-            <h1 className="font-black text-xs sm:text-sm leading-tight uppercase text-center">{issuerName}</h1>
-            <div className="text-[8px] text-center mt-1 text-gray-800 leading-tight">
-              {issuerStreet ? `${issuerStreet}, ${issuerNumber}${issuerComp}` : ''}
+    <section className="mb-3 last:mb-0">
+      <div className={CARD_CLASS}>
+        {/* Identificação do emitente, bloco DANFE e chave de acesso */}
+        <div className="flex">
+          <div className="flex w-[45%] flex-col justify-center border-r border-zinc-200 px-3 py-3 text-center">
+            <div className={FIELD_LABEL_CLASS}>Identificação do emitente</div>
+            <h1 className="mt-1 text-[13px] font-bold uppercase leading-tight tracking-tight text-zinc-900">
+              {issuerName}
+            </h1>
+            <div className="mt-1.5 text-[7.5px] leading-relaxed text-zinc-700">
+              {hasStreet ? (
+                <div>
+                  {issuerStreet}
+                  {issuerNumber ? `, ${issuerNumber}` : ''}
+                  {issuerComp}
+                </div>
+              ) : null}
               {issuerBairro ? (
-                <>
-                  <br />
-                  {issuerBairro} - {issuerCep}
-                </>
-              ) : (
-                ''
-              )}
+                <div>
+                  {issuerBairro}
+                  {issuerCep && issuerCep !== '-' ? ` - CEP ${issuerCep}` : ''}
+                </div>
+              ) : null}
               {issuerCity ? (
-                <>
-                  <br />
-                  {issuerCity} - {issuerState} {issuerPhone ? `Fone/Fax: ${issuerPhone}` : ''}
-                </>
-              ) : (
-                ''
-              )}
+                <div>
+                  {issuerCity} - {issuerState}
+                  {hasPhone ? ` · Fone/Fax: ${issuerPhone}` : ''}
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="flex w-[20%] flex-col items-center justify-between border-r border-zinc-200 bg-zinc-50/60 px-2 py-3 text-center">
+            <div>
+              <h2 className="text-[18px] font-black leading-none tracking-[0.08em] text-zinc-900">DANFE</h2>
+              <p className="mt-1 text-[6.5px] font-semibold uppercase leading-snug tracking-wide text-zinc-600">
+                Documento Auxiliar da Nota Fiscal Eletrônica
+              </p>
+            </div>
+
+            <div className="my-2 text-[7.5px] font-semibold leading-relaxed text-zinc-800">
+              <div>0 - ENTRADA</div>
+              <div>
+                1 - SAÍDA: <span className="font-bold text-zinc-900">[ 1 ]</span>
+              </div>
+            </div>
+
+            <div className="text-[8.5px] font-semibold leading-relaxed text-zinc-900">
+              <div className="text-[11px] font-bold">Nº {docNumber || '000.000'}</div>
+              <div>Série {docSeries || '001'}</div>
+              <div className="text-[7.5px] font-medium text-zinc-700">Folha 1/1</div>
+            </div>
+          </div>
+
+          <div className="flex w-[35%] flex-col justify-between px-3 py-3">
+            <div>
+              <DocumentBarcode className="mb-1.5 h-8" />
+              <div className={FIELD_LABEL_CLASS}>Chave de acesso</div>
+              <div className="mt-0.5 break-words font-mono text-[8px] font-semibold leading-snug tracking-tight text-zinc-900">
+                {formattedKey}
+              </div>
+            </div>
+            <div className="mt-1.5 border-t border-zinc-200 pt-1.5 text-center text-[6.5px] leading-snug text-zinc-600">
+              Consulta de autenticidade no portal nacional da NF-e
+              <br />
+              <span className="font-semibold text-zinc-700">www.nfe.fazenda.gov.br/portal</span> ou no site da Sefaz
+              Autorizadora
             </div>
           </div>
         </div>
 
-        {/* DANFE center box */}
-        <div className="w-[20%] p-1.5 border-r border-black flex flex-col justify-between items-center text-center">
-          <div>
-            <h2 className="font-black text-base tracking-wider leading-none">DANFE</h2>
-            <p className="text-[7px] text-gray-700 font-semibold mt-0.5 leading-tight">
-              Documento Auxiliar da Nota Fiscal Eletrônica
-            </p>
+        {/* Natureza da operação e protocolo */}
+        <div className="flex border-t border-zinc-200 text-[8px]">
+          <div className="w-[60%] border-r border-zinc-200 px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Natureza da operação</div>
+            <div className={`${FIELD_VALUE_CLASS} mt-0.5 uppercase`}>{operationNature || 'VENDA DE MERCADORIA'}</div>
           </div>
-          <div className="my-1 border border-black px-1.5 py-0.5 text-[8px] font-bold">
-            0 - ENTRADA
-            <br />1 - SAÍDA <span className="font-black text-[10px] ml-1">[ 1 ]</span>
-          </div>
-          <div className="text-[8.5px] font-bold leading-tight">
-            <div>Nº. {docNumber || '000.000'}</div>
-            <div>Série {docSeries || '001'}</div>
-            <div>Folha 1/1</div>
+          <div className="w-[40%] px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Protocolo de autorização de uso</div>
+            <div className={`${FIELD_VALUE_MONO_CLASS} mt-0.5`}>{protocol || '-'}</div>
           </div>
         </div>
 
-        {/* Chave de Acesso + Código de Barras */}
-        <div className="w-[35%] p-1.5 flex flex-col justify-between">
-          <div>
-            {/* Barcode representation */}
-            <div className="h-9 w-full flex items-center justify-between px-1 bg-white mb-1 overflow-hidden select-none danfe-no-select">
-              {Array.from({ length: 55 }).map((_, i) => (
-                <div
-                  key={i}
-                  className={`h-full bg-black ${i % 4 === 0 ? 'w-1' : i % 7 === 0 ? 'w-1.5' : 'w-0.5'}`}
-                />
-              ))}
-            </div>
-            <div className="text-[7px] text-gray-600 font-bold uppercase">CHAVE DE ACESSO</div>
-            <div className="font-mono text-[9px] font-black tracking-wide text-center select-text cursor-text">
-              {formattedKey}
-            </div>
+        {/* Inscrições e CNPJ do emitente */}
+        <div className="flex border-t border-zinc-200 text-[8px]">
+          <div className="w-[28%] border-r border-zinc-200 px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Inscrição estadual</div>
+            <div className={`${FIELD_VALUE_MONO_CLASS} mt-0.5`}>{issuerIE}</div>
           </div>
-          <div className="text-center text-[7px] text-gray-600 leading-tight mt-1 pt-1 border-t border-gray-300">
-            Consulta de autenticidade no portal nacional da NF-e
-            <br />
-            <span className="font-bold">www.nfe.fazenda.gov.br/portal</span> ou no site da Sefaz Autorizadora
+          <div className="w-[28%] border-r border-zinc-200 px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Inscrição municipal</div>
+            <div className={`${FIELD_VALUE_MONO_CLASS} mt-0.5`}>{issuerIM}</div>
+          </div>
+          <div className="flex-1 px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>CNPJ / CPF</div>
+            <div className={`${FIELD_VALUE_MONO_CLASS} mt-0.5`}>{issuerDoc}</div>
           </div>
         </div>
       </div>
-
-      {/* Natureza da Operação e Protocolo */}
-      <div className="flex border-b border-black text-[8px]">
-        <div className="w-[60%] p-1 border-r border-black">
-          <div className="text-[7px] text-gray-600 font-bold uppercase">NATUREZA DA OPERAÇÃO</div>
-          <div className="font-black uppercase">{operationNature || 'VENDA DE MERCADORIA'}</div>
-        </div>
-        <div className="w-[40%] p-1">
-          <div className="text-[7px] text-gray-600 font-bold uppercase">PROTOCOLO DE AUTORIZAÇÃO DE USO</div>
-          <div className="font-black font-mono">{protocol || '-'}</div>
-        </div>
-      </div>
-
-      {/* Inscrições e CNPJ Emitente */}
-      <div className="flex text-[8px]">
-        <div className="w-[28%] p-1 border-r border-black">
-          <div className="text-[7px] text-gray-600 font-bold uppercase">INSCRIÇÃO ESTADUAL</div>
-          <div className="font-bold font-mono">{issuerIE}</div>
-        </div>
-        <div className="w-[28%] p-1 border-r border-black">
-          <div className="text-[7px] text-gray-600 font-bold uppercase">INSCRIÇÃO MUNICIPAL</div>
-          <div className="font-bold font-mono">{issuerIM}</div>
-        </div>
-        <div className="w-[20%] p-1 border-r border-black">
-          <div className="text-[7px] text-gray-600 font-bold uppercase">INSC. ESTADUAL SUBST. TRIB.</div>
-          <div className="font-bold font-mono">-</div>
-        </div>
-        <div className="w-[24%] p-1">
-          <div className="text-[7px] text-gray-600 font-bold uppercase">CNPJ / CPF</div>
-          <div className="font-black font-mono">{issuerDoc}</div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }
-

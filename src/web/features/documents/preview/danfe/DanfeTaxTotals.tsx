@@ -1,3 +1,8 @@
+import { DocSection } from '../shared/DocSection';
+import { RtcTaxesSection, buildRtcTaxAmounts, type RtcTaxAmounts } from '../shared/RtcTaxesSection';
+import { CARD_CLASS, NUMERIC_CLASS } from '../shared/document-styles';
+import { formatNumberBr } from '../shared/document-formatters';
+
 export interface DanfeTaxTotalsProps {
   baseIcms: number;
   valorIcms: number;
@@ -26,6 +31,34 @@ export interface DanfeTaxTotalsProps {
   valorIs?: number;
   baseIs?: number;
   aliqIs?: number;
+  items?: any[];
+}
+
+interface TaxCellConfig {
+  label: string;
+  value: unknown;
+  emphasis?: boolean;
+}
+
+function TaxCell({ label, value, emphasis = false }: TaxCellConfig) {
+  return (
+    <div
+      className={`min-w-0 border-r border-zinc-200 px-2 py-1.5 last:border-r-0 ${
+        emphasis ? 'bg-zinc-50' : ''
+      }`}
+    >
+      <div className="text-[6px] font-semibold uppercase leading-tight tracking-[0.05em] text-zinc-600">
+        {label}
+      </div>
+      <div
+        className={`mt-0.5 break-words text-right text-[8px] leading-snug text-zinc-900 ${NUMERIC_CLASS} ${
+          emphasis ? 'font-bold' : 'font-semibold'
+        }`}
+      >
+        {formatNumberBr(value, 2, 2)}
+      </div>
+    </div>
+  );
 }
 
 export function DanfeTaxTotals({
@@ -56,141 +89,68 @@ export function DanfeTaxTotals({
   valorIs,
   baseIs,
   aliqIs,
+  items,
 }: DanfeTaxTotalsProps) {
-  const hasRtc = (valorIbs !== undefined && valorIbs > 0) || (valorCbs !== undefined && valorCbs > 0) || (valorIs !== undefined && valorIs > 0);
+  const rowOne: TaxCellConfig[] = [
+    { label: 'Base de cálculo ICMS', value: baseIcms },
+    { label: 'Valor do ICMS', value: valorIcms },
+    { label: 'Base de cálculo ICMS ST', value: baseIcmsSt },
+    { label: 'Valor do ICMS ST', value: valorIcmsSt },
+    { label: 'V. imp. importação', value: impImportacao },
+    { label: 'V. ICMS UF remet.', value: icmsUfRemet },
+    { label: 'V. FCP UF dest.', value: fcpUfDest },
+    { label: 'Valor do PIS', value: pis },
+    { label: 'V. total produtos', value: valorProdutos, emphasis: true },
+  ];
+
+  const rowTwo: TaxCellConfig[] = [
+    { label: 'Valor do frete', value: valorFrete },
+    { label: 'Valor do seguro', value: valorSeguro },
+    { label: 'Desconto', value: valorDesconto },
+    { label: 'Outras despesas', value: outrasDespesas },
+    { label: 'Valor total IPI', value: valorIpi },
+    { label: 'V. ICMS UF dest.', value: icmsUfDest },
+    { label: 'V. tot. trib.', value: totalTrib },
+    { label: 'Valor da COFINS', value: cofins },
+    { label: 'V. total da nota', value: valorTotalNota, emphasis: true },
+  ];
+
+  // Totais RTC vêm das props (DANFE os deriva do documento); se ausentes, deriva dos itens.
+  const itemsRtc: RtcTaxAmounts =
+    Array.isArray(items) && items.length > 0 ? buildRtcTaxAmounts({ items }) : {};
+
+  const rtcAmounts: RtcTaxAmounts = {
+    ibs:
+      valorIbs !== undefined || baseIbs !== undefined || aliqIbs !== undefined
+        ? { value: valorIbs, base: baseIbs, aliq: aliqIbs }
+        : itemsRtc.ibs,
+    cbs:
+      valorCbs !== undefined || baseCbs !== undefined || aliqCbs !== undefined
+        ? { value: valorCbs, base: baseCbs, aliq: aliqCbs }
+        : itemsRtc.cbs,
+    is:
+      valorIs !== undefined || baseIs !== undefined || aliqIs !== undefined
+        ? { value: valorIs, base: baseIs, aliq: aliqIs }
+        : itemsRtc.is,
+  };
+
   return (
     <>
-      <div className="text-[8px] font-black uppercase text-black mb-0.5">CÁLCULO DO IMPOSTO</div>
-      <div className="border border-black mb-1.5 text-[8px]">
-        <div className="flex border-b border-black">
-          <div className="w-[12%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">BASE DE CÁLC. DO ICMS</div>
-            <div className="font-bold text-right">{baseIcms.toFixed(2)}</div>
+      <DocSection title="Cálculo do imposto">
+        <div className={`${CARD_CLASS} text-[8px]`}>
+          <div className="grid grid-cols-9 border-b border-zinc-200">
+            {rowOne.map((cell) => (
+              <TaxCell key={cell.label} {...cell} />
+            ))}
           </div>
-          <div className="w-[10%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DO ICMS</div>
-            <div className="font-bold text-right">{valorIcms.toFixed(2)}</div>
-          </div>
-          <div className="w-[13%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">BASE DE CÁLC. ICMS S.T.</div>
-            <div className="font-bold text-right">{baseIcmsSt.toFixed(2)}</div>
-          </div>
-          <div className="w-[12%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DO ICMS SUBST.</div>
-            <div className="font-bold text-right">{valorIcmsSt.toFixed(2)}</div>
-          </div>
-          <div className="w-[11%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">V. IMP. IMPORTAÇÃO</div>
-            <div className="font-bold text-right">{impImportacao.toFixed(2)}</div>
-          </div>
-          <div className="w-[11%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">V. ICMS UF REMET.</div>
-            <div className="font-bold text-right">{icmsUfRemet.toFixed(2)}</div>
-          </div>
-          <div className="w-[10%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">V. FCP UF DEST.</div>
-            <div className="font-bold text-right">{fcpUfDest.toFixed(2)}</div>
-          </div>
-          <div className="w-[9%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DO PIS</div>
-            <div className="font-bold text-right">{pis.toFixed(2)}</div>
-          </div>
-          <div className="w-[12%] p-0.5 bg-gray-50">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">V. TOTAL PRODUTOS</div>
-            <div className="font-black text-right">{valorProdutos.toFixed(2)}</div>
+          <div className="grid grid-cols-9">
+            {rowTwo.map((cell) => (
+              <TaxCell key={cell.label} {...cell} />
+            ))}
           </div>
         </div>
-        <div className="flex">
-          <div className="w-[12%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DO FRETE</div>
-            <div className="font-bold text-right">{valorFrete.toFixed(2)}</div>
-          </div>
-          <div className="w-[10%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DO SEGURO</div>
-            <div className="font-bold text-right">{valorSeguro.toFixed(2)}</div>
-          </div>
-          <div className="w-[13%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">DESCONTO</div>
-            <div className="font-bold text-right">{valorDesconto.toFixed(2)}</div>
-          </div>
-          <div className="w-[12%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">OUTRAS DESPESAS</div>
-            <div className="font-bold text-right">{outrasDespesas.toFixed(2)}</div>
-          </div>
-          <div className="w-[11%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR TOTAL IPI</div>
-            <div className="font-bold text-right">{valorIpi.toFixed(2)}</div>
-          </div>
-          <div className="w-[11%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">V. ICMS UF DEST.</div>
-            <div className="font-bold text-right">{icmsUfDest.toFixed(2)}</div>
-          </div>
-          <div className="w-[10%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">V. TOT. TRIB.</div>
-            <div className="font-bold text-right">{totalTrib.toFixed(2)}</div>
-          </div>
-          <div className="w-[9%] p-0.5 border-r border-black">
-            <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DA COFINS</div>
-            <div className="font-bold text-right">{cofins.toFixed(2)}</div>
-          </div>
-          <div className="w-[12%] p-0.5 bg-gray-100">
-            <div className="text-[6.5px] text-black font-black uppercase">V. TOTAL DA NOTA</div>
-            <div className="font-black text-right text-[10px]">{valorTotalNota.toFixed(2)}</div>
-          </div>
-        </div>
-      </div>
-      {hasRtc && (
-        <>
-          <div className="text-[8px] font-black uppercase text-black mb-0.5 mt-1">REFORMA TRIBUTÁRIA (RTC 2026)</div>
-          <div className="border border-black mb-1.5 text-[8px]">
-            <div className="flex">
-              {valorIbs !== undefined && valorIbs > 0 && (
-                <>
-                  {baseIbs !== undefined && (
-                    <div className="w-[18%] p-0.5 border-r border-black">
-                      <div className="text-[6.5px] text-gray-600 font-bold uppercase">BASE CÁLC. IBS</div>
-                      <div className="font-bold text-right">{baseIbs.toFixed(2)}</div>
-                    </div>
-                  )}
-                  <div className="w-[15%] p-0.5 border-r border-black">
-                    <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DO IBS</div>
-                    <div className="font-bold text-right">{valorIbs.toFixed(2)}</div>
-                  </div>
-                </>
-              )}
-              {valorCbs !== undefined && valorCbs > 0 && (
-                <>
-                  {baseCbs !== undefined && (
-                    <div className="w-[18%] p-0.5 border-r border-black">
-                      <div className="text-[6.5px] text-gray-600 font-bold uppercase">BASE CÁLC. CBS</div>
-                      <div className="font-bold text-right">{baseCbs.toFixed(2)}</div>
-                    </div>
-                  )}
-                  <div className="w-[15%] p-0.5 border-r border-black">
-                    <div className="text-[6.5px] text-gray-600 font-bold uppercase">VALOR DA CBS</div>
-                    <div className="font-bold text-right">{valorCbs.toFixed(2)}</div>
-                  </div>
-                </>
-              )}
-              {valorIs !== undefined && valorIs > 0 && (
-                <>
-                  {baseIs !== undefined && (
-                    <div className="w-[18%] p-0.5 border-r border-black">
-                      <div className="text-[6.5px] text-gray-600 font-bold uppercase">BASE CÁLC. IS</div>
-                      <div className="font-bold text-right">{baseIs.toFixed(2)}</div>
-                    </div>
-                  )}
-                  <div className="w-[16%] p-0.5">
-                    <div className="text-[6.5px] text-gray-600 font-bold uppercase">IMPOSTO SELETIVO</div>
-                    <div className="font-bold text-right">{valorIs.toFixed(2)}</div>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-        </>
-      )}
+      </DocSection>
+      <RtcTaxesSection amounts={rtcAmounts} items={items} showItems={Boolean(items && items.length > 0)} />
     </>
   );
 }
-

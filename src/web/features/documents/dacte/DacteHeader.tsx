@@ -1,3 +1,10 @@
+import { DocumentBarcode } from '../preview/shared/DocumentBarcode';
+import {
+  CARD_CLASS,
+  FIELD_LABEL_CLASS,
+  FIELD_VALUE_MONO_CLASS,
+} from '../preview/shared/document-styles';
+
 export interface DacteHeaderProps {
   issuerName: string;
   issuerStreet: string;
@@ -11,6 +18,8 @@ export interface DacteHeaderProps {
   series: string;
   number: string;
   formattedKey: string;
+  issueDateStr?: string;
+  issueTimeStr?: string;
 }
 
 export function DacteHeader({
@@ -26,69 +35,88 @@ export function DacteHeader({
   series,
   number,
   formattedKey,
+  issueDateStr,
+  issueTimeStr,
 }: DacteHeaderProps) {
+  const emission = [issueDateStr, issueTimeStr].filter((part) => part && part !== '-').join(' ');
+  const hasPhone = Boolean(issuerPhone && issuerPhone !== '-');
+
   return (
-    <div className="border-b border-black flex">
-      {/* Identificação do Emitente */}
-      <div className="w-[42%] p-2 border-r border-black flex flex-col justify-center">
-        <div className="text-[11px] font-black uppercase tracking-tight leading-tight">{issuerName}</div>
-        <div className="text-[7.5px] text-gray-700 mt-1 leading-snug">
-          <div>
-            {issuerStreet} - {issuerBairro}
+    <section className="mb-3 last:mb-0">
+      <div className={CARD_CLASS}>
+        {/* Identificação do emitente, bloco DACTE e chave de acesso */}
+        <div className="flex">
+          <div className="flex w-[42%] flex-col justify-center border-r border-zinc-200 px-4 py-3.5">
+            <div className={FIELD_LABEL_CLASS}>Identificação do emitente</div>
+            <h1 className="mt-1 text-[13px] font-bold uppercase leading-tight tracking-tight text-zinc-900">
+              {issuerName}
+            </h1>
+            <div className="mt-2 space-y-0.5 text-[7.5px] leading-relaxed text-zinc-700">
+              {issuerStreet && <div>{issuerStreet}</div>}
+              <div>
+                {[issuerBairro, issuerCep && issuerCep !== '-' ? `CEP ${issuerCep}` : '']
+                  .filter(Boolean)
+                  .join(' · ')}
+              </div>
+              <div>
+                {issuerCity} - {issuerState}
+                {hasPhone ? ` · Fone: ${issuerPhone}` : ''}
+              </div>
+            </div>
           </div>
-          <div>
-            CEP: {issuerCep} - {issuerCity} / {issuerState}
-          </div>
-          {issuerPhone !== '-' && <div>Fone: {issuerPhone}</div>}
-          <div className="font-mono mt-0.5">
-            <b>CNPJ:</b> {issuerDoc} | <b>IE:</b> {issuerIE}
-          </div>
-        </div>
-      </div>
 
-      {/* DACTE Box */}
-      <div className="w-[20%] p-1.5 border-r border-black flex flex-col justify-between text-center bg-gray-50/50">
-        <div>
-          <div className="text-[14px] font-black tracking-wider">DACTE</div>
-          <div className="text-[6.5px] uppercase text-gray-600 font-bold leading-tight">
-            Documento Auxiliar do Conhecimento de Transporte Eletrônico
-          </div>
-        </div>
-        <div className="border-t border-b border-black py-1 my-0.5">
-          <div className="text-[7px] font-bold">MODAL RODOVIÁRIO</div>
-        </div>
-        <div className="grid grid-cols-2 text-[7.5px] text-left">
-          <div>
-            <b>MOD:</b> 57
-          </div>
-          <div>
-            <b>SÉRIE:</b> {series}
-          </div>
-          <div className="col-span-2 text-[9px] font-mono font-bold mt-0.5">
-            <b>Nº:</b> {number}
-          </div>
-          <div className="col-span-2 text-[6.5px] text-gray-600 mt-0.5">FL: 1/1</div>
-        </div>
-      </div>
+          <div className="flex w-[20%] flex-col items-center justify-between border-r border-zinc-200 bg-zinc-50/60 px-2 py-3.5 text-center">
+            <div>
+              <h2 className="text-[18px] font-black leading-none tracking-[0.08em] text-zinc-900">DACTE</h2>
+              <p className="mt-1 text-[6.5px] font-semibold uppercase leading-snug tracking-wide text-zinc-600">
+                Documento Auxiliar do Conhecimento de Transporte Eletrônico
+              </p>
+            </div>
 
-      {/* Código de Barras e Chave */}
-      <div className="w-[38%] p-2 flex flex-col justify-between">
-        {/* Barcode visual */}
-        <div className="h-9 w-full bg-black flex items-center justify-center p-0.5 select-none danfe-no-select">
-          <div className="w-full h-full bg-white flex items-center justify-center font-mono text-[7px] tracking-widest font-bold">
-            ||| | |||| || ||| ||||| ||| || |||| ||| |||| ||||
+            <div className="my-2 w-full rounded border border-zinc-200 bg-white px-1 py-1 text-[7px] font-bold uppercase tracking-[0.06em] text-zinc-700">
+              Modal rodoviário
+            </div>
+
+            <div className="text-[8.5px] font-semibold leading-relaxed text-zinc-900">
+              <div className="text-[11px] font-bold">Nº {number}</div>
+              <div>Série {series}</div>
+              <div className="text-[7.5px] font-medium text-zinc-700">Folha 1/1</div>
+            </div>
+          </div>
+
+          <div className="flex w-[38%] flex-col justify-between px-4 py-3.5">
+            <div>
+              <DocumentBarcode className="mb-2 h-9" />
+              <div className={FIELD_LABEL_CLASS}>Chave de acesso</div>
+              <div className="mt-0.5 break-words font-mono text-[8px] font-semibold leading-snug tracking-tight text-zinc-900">
+                {formattedKey}
+              </div>
+            </div>
+            <div className="mt-2 border-t border-zinc-200 pt-1.5 text-center text-[6.5px] leading-snug text-zinc-600">
+              Consulta de autenticidade no portal nacional do CT-e
+              <br />
+              <span className="font-semibold text-zinc-700">www.cte.fazenda.gov.br/portal</span> ou no site da
+              Sefaz autorizadora
+            </div>
           </div>
         </div>
-        <div className="mt-1">
-          <div className="text-[6.5px] uppercase font-bold text-gray-600">CHAVE DE ACESSO</div>
-          <div className="font-mono text-[8.5px] font-bold tracking-tight">{formattedKey}</div>
-        </div>
-        <div className="mt-1 pt-1 border-t border-gray-200 text-[6.5px] text-gray-600">
-          Consulta de autenticidade no portal nacional do CT-e:{' '}
-          <span className="font-bold text-black">www.cte.fazenda.gov.br/portal</span>
+
+        {/* Inscrições, CNPJ e emissão */}
+        <div className="flex border-t border-zinc-200 text-[8px]">
+          <div className="w-[24%] border-r border-zinc-200 px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Inscrição estadual</div>
+            <div className={`${FIELD_VALUE_MONO_CLASS} mt-0.5`}>{issuerIE}</div>
+          </div>
+          <div className="w-[36%] border-r border-zinc-200 px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>CNPJ / CPF</div>
+            <div className={`${FIELD_VALUE_MONO_CLASS} mt-0.5`}>{issuerDoc}</div>
+          </div>
+          <div className="flex-1 px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Data e hora da emissão</div>
+            <div className={`${FIELD_VALUE_MONO_CLASS} mt-0.5`}>{emission || '-'}</div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
-

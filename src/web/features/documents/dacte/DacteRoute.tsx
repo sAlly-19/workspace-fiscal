@@ -1,3 +1,6 @@
+import { CARD_CLASS, FIELD_LABEL_CLASS } from '../preview/shared/document-styles';
+import { formatRole } from './dacte.helpers';
+
 export interface DacteRouteProps {
   cfop: string;
   natOp: string;
@@ -6,6 +9,8 @@ export interface DacteRouteProps {
   startState: string;
   endCity: string;
   endState: string;
+  tomadorRole?: string;
+  serviceType?: string;
 }
 
 export function DacteRoute({
@@ -16,39 +21,58 @@ export function DacteRoute({
   startState,
   endCity,
   endState,
+  tomadorRole = '0',
+  serviceType = 'Normal',
 }: DacteRouteProps) {
-  return (
-    <>
-      {/* PROTOCOLO E NATUREZA DA OPERAÇÃO */}
-      <div className="border-b border-black flex text-[7.5px]">
-        <div className="w-[62%] p-1.5 border-r border-black">
-          <div className="text-[6.5px] uppercase font-bold text-gray-600">NATUREZA DA OPERAÇÃO / CFOP</div>
-          <div className="font-bold uppercase text-[8px]">
-            {cfop} - {natOp}
-          </div>
-        </div>
-        <div className="w-[38%] p-1.5">
-          <div className="text-[6.5px] uppercase font-bold text-gray-600">PROTOCOLO DE AUTORIZAÇÃO DE USO</div>
-          <div className="font-mono font-bold text-[8px]">{protocolStr}</div>
-        </div>
-      </div>
+  const valueClass = 'mt-0.5 text-[9px] font-semibold leading-snug text-zinc-900';
 
-      {/* INÍCIO E FIM DA PRESTAÇÃO */}
-      <div className="border-b border-black flex text-[7.5px]">
-        <div className="w-[50%] p-1.5 border-r border-black">
-          <div className="text-[6.5px] uppercase font-bold text-gray-600">INÍCIO DA PRESTAÇÃO (ORIGEM)</div>
-          <div className="font-bold uppercase text-[8.5px]">
-            {startCity} / {startState}
+  return (
+    <section className="mb-3 last:mb-0">
+      <div className={`${CARD_CLASS} text-[8px]`}>
+        {/* Tipo do serviço e tomador */}
+        <div className="grid grid-cols-2 divide-x divide-zinc-200 border-b border-zinc-200 bg-zinc-50/60">
+          <div className="px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Tipo do serviço</div>
+            <div className={valueClass}>{serviceType}</div>
+          </div>
+          <div className="px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Tomador do serviço</div>
+            <div className={valueClass}>{formatRole(tomadorRole)}</div>
           </div>
         </div>
-        <div className="w-[50%] p-1.5">
-          <div className="text-[6.5px] uppercase font-bold text-gray-600">TÉRMINO DA PRESTAÇÃO (DESTINO)</div>
-          <div className="font-bold uppercase text-[8.5px]">
-            {endCity} / {endState}
+
+        {/* Natureza da operação / CFOP e protocolo */}
+        <div className="grid grid-cols-[1.4fr_1fr] divide-x divide-zinc-200 border-b border-zinc-200">
+          <div className="px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Natureza da operação / CFOP</div>
+            <div className={`${valueClass} uppercase`}>
+              {cfop} - {natOp}
+            </div>
+          </div>
+          <div className="px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Protocolo de autorização de uso</div>
+            <div className="mt-0.5 break-all font-mono text-[8.5px] font-semibold leading-snug text-zinc-900">
+              {protocolStr}
+            </div>
+          </div>
+        </div>
+
+        {/* Início e fim da prestação */}
+        <div className="grid grid-cols-2 divide-x divide-zinc-200">
+          <div className="px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Início da prestação (origem)</div>
+            <div className={`${valueClass} uppercase`}>
+              {startCity} / {startState}
+            </div>
+          </div>
+          <div className="px-3 py-2">
+            <div className={FIELD_LABEL_CLASS}>Término da prestação (destino)</div>
+            <div className={`${valueClass} uppercase`}>
+              {endCity} / {endState}
+            </div>
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 }
-

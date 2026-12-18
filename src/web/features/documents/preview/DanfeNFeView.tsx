@@ -16,6 +16,9 @@ import {
   DanfeItemsTable,
   DanfeAdditionalInfo,
 } from './danfe';
+import { buildRtcTaxAmounts } from './shared/RtcTaxesSection';
+import { DOC_PAPER_CLASS, DOC_WRAPPER_CLASS } from './shared/document-styles';
+import { formatAccessKey } from './shared/document-formatters';
 
 export interface DanfeNFeViewProps {
   doc: any;
@@ -23,7 +26,8 @@ export interface DanfeNFeViewProps {
 }
 
 export function DanfeNFeView({ doc, theme }: DanfeNFeViewProps) {
-  const isLight = theme === 'light';
+  // O papel permanece branco nos dois temas; o tema atua no canvas ao redor.
+  void theme;
 
   // Totais e Impostos
   const baseIcms = doc.totals?.icmsBase ?? (doc.taxes?.find((t: any) => t.taxType === 'ICMS')?.base || 0);
@@ -48,12 +52,8 @@ export function DanfeNFeView({ doc, theme }: DanfeNFeViewProps) {
   const cofins = doc.totals?.taxes?.cofins ?? (doc.taxes?.find((t: any) => t.taxType === 'COFINS')?.amount || 0);
   const valorTotalNota = doc.totalAmount || doc.totals?.total || 0;
 
-  const valorIbs = doc.totals?.taxes?.ibs ?? (doc.taxes?.find((t: any) => t.taxType === 'IBS')?.amount || 0);
-  const baseIbs = doc.totals?.taxes?.ibsBase;
-  const valorCbs = doc.totals?.taxes?.cbs ?? (doc.taxes?.find((t: any) => t.taxType === 'CBS')?.amount || 0);
-  const baseCbs = doc.totals?.taxes?.cbsBase;
-  const valorIs = doc.totals?.taxes?.is ?? (doc.taxes?.find((t: any) => t.taxType === 'IS')?.amount || 0);
-  const baseIs = doc.totals?.taxes?.isBase;
+  // Reforma Tributária (IBS / CBS / IS): totais, lista legada e fallback pelos itens.
+  const rtc = buildRtcTaxAmounts(doc);
 
   // Emitente
   const issuerName = doc.issuer?.name || doc.issuerName || 'NOME / RAZÃO SOCIAL';
@@ -89,21 +89,16 @@ export function DanfeNFeView({ doc, theme }: DanfeNFeViewProps) {
   const exitDateStr = formatDate(doc.exitDate || doc.issueDate);
   const exitTimeStr = doc.exitTime || formatTime(doc.issueDate);
 
-  const formattedKey = doc.accessKey
-    ? doc.accessKey.match(/.{1,4}/g)?.join(' ') || doc.accessKey
-    : '0000 0000 0000 0000 0000 0000 0000 0000 0000 0000';
+  const formattedKey =
+    formatAccessKey(doc.accessKey) || '0000 0000 0000 0000 0000 0000 0000 0000 0000 0000';
 
   // Transporte
   const transport = doc.transport || {};
   const transpMod = formatModFrete(transport.modFrete);
 
   return (
-    <div
-      className={`p-2 sm:p-4 md:p-8 min-h-full flex justify-center overflow-x-auto print:bg-white print:p-0 ${
-        isLight ? 'bg-[#e4e4e7]' : 'bg-[#27272a]'
-      }`}
-    >
-      <div className="bg-white text-black w-full max-w-[850px] min-w-[700px] shadow-2xl p-4 sm:p-6 font-sans text-[9px] border border-black select-text danfe-selectable cursor-text print:shadow-none print:border-none print:max-w-none print:w-full print:min-w-0 print:p-0">
+    <div className={DOC_WRAPPER_CLASS}>
+      <div className={`${DOC_PAPER_CLASS} max-w-[850px] min-w-[700px]`}>
         <DanfeCanhoto
           issuerName={issuerName}
           issueDateStr={issueDateStr}
@@ -169,12 +164,16 @@ export function DanfeNFeView({ doc, theme }: DanfeNFeViewProps) {
           totalTrib={totalTrib}
           cofins={cofins}
           valorTotalNota={valorTotalNota}
-          valorIbs={valorIbs}
-          baseIbs={baseIbs}
-          valorCbs={valorCbs}
-          baseCbs={baseCbs}
-          valorIs={valorIs}
-          baseIs={baseIs}
+          valorIbs={rtc.ibs?.value}
+          baseIbs={rtc.ibs?.base}
+          aliqIbs={rtc.ibs?.aliq}
+          valorCbs={rtc.cbs?.value}
+          baseCbs={rtc.cbs?.base}
+          aliqCbs={rtc.cbs?.aliq}
+          valorIs={rtc.is?.value}
+          baseIs={rtc.is?.base}
+          aliqIs={rtc.is?.aliq}
+          items={doc.items}
         />
         <DanfeTransport transport={transport} transpMod={transpMod} />
         <DanfeItemsTable items={doc.items} />
