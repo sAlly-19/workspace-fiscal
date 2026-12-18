@@ -99,7 +99,7 @@ export function MoreActionsDropdown({
       >
         {accessKey && (
           <button type="button" role="menuitem" onClick={handleCopyKey} className={itemClass}>
-            {copiedKey ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedKey ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedKey ? 'Chave copiada!' : 'Copiar Chave de Acesso'}</span>
           </button>
         )}
@@ -119,7 +119,7 @@ export function MoreActionsDropdown({
 
         {mode === 'xml' && (
           <button type="button" role="menuitem" onClick={handleCopyXml} className={itemClass}>
-            {copiedXml ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedXml ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedXml ? 'XML copiado!' : 'Copiar Conteúdo XML'}</span>
           </button>
         )}
@@ -285,7 +285,7 @@ export function PreviewToolbar({
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-1.5">
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-400' : 'opacity-70'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-70'}`} />
                   <span className="hidden sm:inline">{tab.label}</span>
                   <span className="sm:hidden">{tab.shortLabel || tab.label}</span>
                 </span>

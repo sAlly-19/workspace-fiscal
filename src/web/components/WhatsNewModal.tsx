@@ -85,7 +85,7 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className={`w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border flex flex-col max-h-[90vh] ${
+          className={`theme-${currentTheme} w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border flex flex-col max-h-[90vh] ${
             isLight
               ? 'bg-white border-[#d4d4d8] text-[#09090b]'
               : 'bg-[#18181b] border-[#3f3f46] text-white'
@@ -108,7 +108,7 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
                   <h2 className="font-semibold text-base tracking-tight">
                     Novidades da versão
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                     v{CURRENT_APP_VERSION}
                   </span>
                 </div>
@@ -182,7 +182,7 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
             </div>
             <button
               onClick={handleClose}
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-[#052e22] flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
             >
               <Check className="w-4 h-4" /> Entendido, vamos começar
             </button>

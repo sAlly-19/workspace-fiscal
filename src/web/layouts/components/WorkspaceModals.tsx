@@ -4,14 +4,11 @@ import type { FolderNode } from '../../stores/workspace.store';
 import { ConfirmModal } from '../../components/ConfirmModal';
 import { ImportProgressModal } from '../../components/ImportProgressModal';
 import { SettingsModal, type SettingsTabType } from '../../components/SettingsModal';
-import { SplashScreen } from '../../components/SplashScreen';
 import { FolderWatchModal } from '../../components/FolderWatchModal';
 import { DeleteProgressModal } from '../../components/DeleteProgressModal';
 
 export interface WorkspaceModalsProps {
-  showSplash: boolean;
   settingsInitialTab?: SettingsTabType;
-  onFinishSplash: () => void;
   confirmConfig: {
     isOpen: boolean;
     title: string;
@@ -59,9 +56,7 @@ export interface WorkspaceModalsProps {
 }
 
 export function WorkspaceModals({
-  showSplash,
   settingsInitialTab = 'general',
-  onFinishSplash,
   confirmConfig,
   isConfirmLoading,
   onCancelConfirm,
@@ -103,9 +98,6 @@ export function WorkspaceModals({
 
   return (
     <>
-      {/* Splash Screen on Initial Startup */}
-      {showSplash && <SplashScreen onFinish={onFinishSplash} />}
-
       {/* Settings Modal */}
       <SettingsModal initialTab={settingsInitialTab} />
 
@@ -146,12 +138,12 @@ export function WorkspaceModals({
 
       {/* Full-screen Drag & Drop Overlay */}
       {isDraggingOver && (
-        <div className="absolute inset-0 bg-blue-600/30 backdrop-blur-xs z-50 flex flex-col items-center justify-center border-4 border-dashed border-blue-400 m-4 rounded-2xl pointer-events-none animate-in fade-in zoom-in-95">
+        <div className="absolute inset-0 bg-emerald-600/30 backdrop-blur-xs z-50 flex flex-col items-center justify-center border-4 border-dashed border-emerald-400 m-4 rounded-2xl pointer-events-none animate-in fade-in zoom-in-95">
           <UploadCloud className="w-16 h-16 text-white mb-2 animate-pulse" />
           <h2 className="text-xl font-bold text-white shadow-xs">
             Solte seus arquivos XML, ZIP ou pastas para importar
           </h2>
-          <p className="text-sm text-blue-100 mt-1">
+          <p className="text-sm text-emerald-50 mt-1">
             {selectedFolderId
               ? `Serão organizados diretamente na pasta "${selectedFolderName}"`
               : 'Serão salvos no workspace geral'}
@@ -187,7 +179,7 @@ export function WorkspaceModals({
               }`}
             >
               <div className="flex items-center gap-2">
-                <FolderOpen className="w-4 h-4 text-blue-400" />
+                <FolderOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <h3 className="text-xs font-bold">
                   {isBulkMoveOpen
                     ? `Mover ${selectedDocIds.length} Documentos para Pasta`
@@ -210,11 +202,11 @@ export function WorkspaceModals({
                 onClick={() => onMoveToFolder(null)}
                 className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center gap-2 transition-colors cursor-pointer ${
                   currentTheme === 'light'
-                    ? 'hover:bg-blue-600 hover:text-white text-[#3f3f46]'
-                    : 'hover:bg-blue-600 hover:text-white text-[#d4d4d8]'
+                    ? 'hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 text-[#3f3f46]'
+                    : 'hover:bg-emerald-500/10 hover:text-emerald-300 text-[#d4d4d8]'
                 }`}
               >
-                <FileText className="w-3.5 h-3.5 text-blue-400" />
+                <FileText className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Sem Pasta (Raiz / Geral)</span>
               </button>
 
@@ -231,8 +223,8 @@ export function WorkspaceModals({
                   style={{ paddingLeft: `${f.depth * 14 + 12}px` }}
                   className={`w-full text-left py-1.5 pr-2 rounded-xl text-xs flex items-center gap-2 truncate transition-colors cursor-pointer ${
                     currentTheme === 'light'
-                      ? 'hover:bg-blue-600 hover:text-white text-[#3f3f46]'
-                      : 'hover:bg-blue-600 hover:text-white text-[#d4d4d8]'
+                      ? 'hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 text-[#3f3f46]'
+                      : 'hover:bg-emerald-500/10 hover:text-emerald-300 text-[#d4d4d8]'
                   }`}
                 >
                   <FolderOpen className="w-3.5 h-3.5 text-amber-400 shrink-0" />

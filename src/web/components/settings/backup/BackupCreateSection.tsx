@@ -21,7 +21,7 @@ export function BackupCreateSection({
   return (
     <div>
       <div className={`flex items-center gap-2 mb-3 font-semibold text-[13px] ${isLight ? 'text-[#09090b]' : 'text-[#fafafa]'}`}>
-        <HardDrive className="w-4 h-4 text-emerald-400" />
+        <HardDrive className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         <span>Exportar Backup (.wfb)</span>
       </div>
 

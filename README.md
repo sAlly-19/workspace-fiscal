@@ -3,7 +3,7 @@
 Hub desktop corporativo para gestão, visualização, auditoria e impressão de documentos fiscais eletrônicos brasileiros e controle patrimonial com cálculo linear de depreciação de ativos imobilizados.
 
 Repositório: [https://github.com/sAlly-19/workspace-fiscal](https://github.com/sAlly-19/workspace-fiscal)  
-Versão: **3.5.4**
+Versão: **4.0.0**
 
 ---
 
@@ -413,7 +413,18 @@ npm run lint
 
 O Workspace Fiscal mantém o histórico documentado de todas as suas versões e recursos lançados, acessível também no modal interno de novidades da aplicação:
 
-### Versão 3.5.4 (Atual)
+### Versão 4.0.0 (Atual)
+- **Nova identidade visual Precision Dark/Light:**
+  - Acento único esmeralda, superfícies neutras em zinc, badges semânticas dessaturadas e tipografia Inter + JetBrains Mono com algarismos tabulares.
+  - Cabeçalho global de 56px, sub-toolbars de 48px e Status Bar de 24px padronizados entre Hub, NF View, Depreciação Fiscal e Buscador NF.
+- **Carregamento unificado entre módulos:**
+  - Tela de carregamento compartilhada (`ModuleSplashScreen`) com atraso anti-flicker de 150ms, mensagens por módulo e suporte a `prefers-reduced-motion`.
+  - Splash exibido dentro da área de conteúdo, preservando cabeçalho e Status Bar visíveis durante o carregamento.
+- **Acabamento visual e acessibilidade:**
+  - Modais de Configurações, Sobre e Novidades alinhados ao tema ativo, com foco em contraste legível em modo claro e escuro.
+  - Compatibilidade preservada com bancos SQLite e backups `.wfb` das versões 3.x.
+
+### Versão 3.5.4
 - **Envio Direto de Notas do Buscador para o NF View:**
   - Encaminhamento individual (botão de envio por linha na tabela) ou em lote (barra inferior de ações) de notas localizadas na SEFAZ diretamente para pastas e subpastas do NF View.
   - Modal inteligente de seleção de pasta de destino com suporte a busca em tempo real e criação inline de novas pastas sem sair do fluxo.

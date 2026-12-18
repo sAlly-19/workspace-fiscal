@@ -123,7 +123,7 @@ export const DocumentDetailsModal: React.FC<DocumentDetailsModalProps> = ({
             <div
               className={`flex items-center justify-between rounded-lg border p-2.5 ${
                 hasXml
-                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
+                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-header)] text-[var(--text-muted)]'
               }`}
             >
@@ -137,7 +137,7 @@ export const DocumentDetailsModal: React.FC<DocumentDetailsModalProps> = ({
             <div
               className={`flex items-center justify-between rounded-lg border p-2.5 ${
                 hasPdf
-                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400'
+                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                   : 'border-[var(--border-subtle)] bg-[var(--surface-header)] text-[var(--text-muted)]'
               }`}
             >

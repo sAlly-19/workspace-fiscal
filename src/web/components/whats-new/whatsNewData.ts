@@ -18,9 +18,9 @@ import {
   Send,
 } from 'lucide-react';
 
-export type AppVersion = '3.5.4' | '3.5.3' | '3.5.2' | '3.5.1' | '3.5.0' | '3.0.0' | '2.5.3' | '2.5.2' | '2.5.1' | '2.5.0';
+export type AppVersion = '4.0.0' | '3.5.4' | '3.5.3' | '3.5.2' | '3.5.1' | '3.5.0' | '3.0.0' | '2.5.3' | '2.5.2' | '2.5.1' | '2.5.0';
 
-export const CURRENT_APP_VERSION = '3.5.4';
+export const CURRENT_APP_VERSION = '4.0.0';
 
 export function parseSemver(versionStr: string): [number, number, number] {
   const clean = (versionStr || '').trim().replace(/^[vV]/, '');
@@ -72,9 +72,89 @@ export interface VersionSectionData {
 
 export const WHATS_NEW_VERSIONS: VersionSectionData[] = [
   {
-    id: '3.5.4',
-    label: 'v3.5.4 (Atual)',
+    id: '4.0.0',
+    label: 'v4.0.0 (Atual)',
     isCurrent: true,
+    subtitleText: 'Lançamento mais recente',
+    cards: [
+      {
+        id: '4.0.0-nova-identidade-visual',
+        icon: LayoutTemplate,
+        iconClasses: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        hoverBorderClasses: 'hover:border-emerald-300 dark:hover:border-emerald-500/30',
+        title: 'Nova identidade visual em tema claro e escuro',
+        badgeText: 'Interface & UX',
+        badgeClasses: 'text-emerald-600 dark:text-emerald-400',
+        description: 'Repaginação completa do Hub e dos três módulos com o padrão Precision Dark/Light:',
+        bullets: [
+          {
+            boldPrefix: 'Paleta unificada: ',
+            text: 'Acento único esmeralda, superfícies neutras em zinc e badges dessaturadas para NF-e, CT-e, NFS-e e alertas.',
+          },
+          {
+            boldPrefix: 'Tipografia consistente: ',
+            text: 'Inter em títulos e controles; JetBrains Mono com algarismos tabulares em valores, chaves, CNPJs, NSUs, competências e logs.',
+          },
+          {
+            boldPrefix: 'Cabeçalho global: ',
+            text: 'Header de 56px idêntico nos três módulos, sub-toolbar de 48px e Status Bar de 24px com certificado A1, SQLite e versão.',
+          },
+        ],
+      },
+      {
+        id: '4.0.0-splash-unificado',
+        icon: RefreshCw,
+        iconClasses: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+        hoverBorderClasses: 'hover:border-blue-300 dark:hover:border-blue-500/30',
+        title: 'Experiência de carregamento unificada',
+        badgeText: 'Desempenho',
+        badgeClasses: 'text-emerald-600 dark:text-emerald-400',
+        description: 'Os estados de carregamento de NF View, Depreciação Fiscal e Buscador NF agora compartilham a mesma linguagem visual:',
+        bullets: [
+          {
+            boldPrefix: 'Transições sem piscar: ',
+            text: 'Atraso anti-flicker de 150ms evita que o splash apareça em carregamentos rápidos.',
+          },
+          {
+            boldPrefix: 'Contexto preservado: ',
+            text: 'O carregamento ocorre dentro da área de conteúdo do módulo, mantendo cabeçalho e Status Bar visíveis.',
+          },
+          {
+            boldPrefix: 'Mensagens por módulo: ',
+            text: 'Textos objetivos em duas linhas monoespaçadas indicam exatamente o que está sendo sincronizado.',
+          },
+        ],
+      },
+      {
+        id: '4.0.0-acabamento-e-acessibilidade',
+        icon: SlidersHorizontal,
+        iconClasses: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        hoverBorderClasses: 'hover:border-emerald-300 dark:hover:border-emerald-500/30',
+        title: 'Acabamento visual, modais e acessibilidade',
+        badgeText: 'Qualidade',
+        badgeClasses: 'text-emerald-600 dark:text-emerald-400',
+        description: 'Ajustes finos em todo o aplicativo para uma experiência mais coerente e previsível:',
+        bullets: [
+          {
+            boldPrefix: 'Modais e configurações: ',
+            text: 'Novidades, atualizações e configurações alinhados ao tema ativo, sem botões ou cores destoantes.',
+          },
+          {
+            boldPrefix: 'Movimento reduzido: ',
+            text: 'Animações do splash respeitam a preferência prefers-reduced-motion do sistema operacional.',
+          },
+          {
+            boldPrefix: 'Compatibilidade total: ',
+            text: 'Bancos SQLite e backups .wfb das versões 3.x continuam compatíveis sem migração manual.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: '3.5.4',
+    label: 'v3.5.4',
+    isCurrent: false,
     subtitleText: 'Lançamento mais recente',
     cards: [
       {

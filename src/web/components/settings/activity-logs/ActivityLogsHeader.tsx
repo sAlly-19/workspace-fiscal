@@ -134,11 +134,11 @@ export function ActivityLogsHeader({
             <span className="text-[10px] font-medium text-emerald-500">
               Sucessos
             </span>
-            <div className="text-base font-semibold mono-num text-emerald-400">
+            <div className="text-base font-semibold mono-num text-emerald-700 dark:text-emerald-400">
               {stats.successCount.toLocaleString('pt-BR')}
             </div>
           </div>
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
             <CheckCircle2 className="w-4 h-4" />
           </div>
         </div>

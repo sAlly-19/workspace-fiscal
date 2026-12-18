@@ -95,7 +95,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
       {/* Header */}
       <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-header)] p-4 select-none">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
             <Send className="h-5 w-5" />
           </div>
           <div>
@@ -160,7 +160,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCreatingFolder(true)}
-                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 font-semibold cursor-pointer transition-colors"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Nova pasta</span>
@@ -174,7 +174,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
                 onSubmit={handleCreateFolder}
                 className="p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 space-y-2"
               >
-                <div className="flex items-center gap-1.5 text-emerald-400 font-semibold text-[11px]">
+                <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold text-[11px]">
                   <FolderPlus className="h-3.5 w-3.5" />
                   <span>Criar nova pasta no NF View</span>
                 </div>
@@ -234,7 +234,7 @@ export const SendToNfViewModal: React.FC<SendToNfViewModalProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <FileText className={`h-4 w-4 ${selectedFolderId === null ? 'text-white' : 'text-emerald-400'}`} />
+                  <FileText className={`h-4 w-4 ${selectedFolderId === null ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
                   <span>Sem Pasta (Raiz / Geral)</span>
                 </div>
                 {selectedFolderId === null && <Check className="h-3.5 w-3.5 text-white" />}

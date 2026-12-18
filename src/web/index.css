@@ -2,6 +2,14 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 
+/* Tema controlado por classe (.theme-dark / .theme-light) no wrapper da aplicação */
+@custom-variant dark (&:where(.theme-dark, .theme-dark *));
+
+/* Scan de classes restrito ao frontend (evita falsos positivos de strings do Electron/scripts) */
+@source not "../../electron";
+@source not "../../scripts";
+@source not "../../tests";
+
 /* =========================================================================
    0. ELECTRON: barra de título customizada (renderizada em React)
    ========================================================================= */
@@ -314,11 +322,11 @@ html, body {
   --warning: #fbbf24;
   --danger: #f87171;
 
-  /* Semântica fiscal */
-  --accent-nfe: #60a5fa;
-  --accent-cte: #a78bfa;
+  /* Semântica fiscal dessaturada: NF-e azul ardósia, CT-e violeta suave, NFS-e esmeralda, alerta coral */
+  --accent-nfe: #8ba8c7;
+  --accent-cte: #b3a1e6;
   --accent-nfse: #34d399;
-  --accent-alert: #f87171;
+  --accent-alert: #f47c7c;
 
   /* Marca: tinta neutra e selo do logotipo */
   --brand-ink: #fafafa;
@@ -368,11 +376,11 @@ html, body {
   --warning: #d97706;
   --danger: #dc2626;
 
-  /* Semântica fiscal */
-  --accent-nfe: #2563eb;
-  --accent-cte: #7c3aed;
-  --accent-nfse: #059669;
-  --accent-alert: #dc2626;
+  /* Semântica fiscal dessaturada: NF-e azul ardósia, CT-e violeta suave, NFS-e esmeralda, alerta coral */
+  --accent-nfe: #48678f;
+  --accent-cte: #7c66b5;
+  --accent-nfse: #047857;
+  --accent-alert: #c94f45;
 
   /* Marca: tinta neutra e selo do logotipo */
   --brand-ink: #18181b;
@@ -482,22 +490,22 @@ samp {
 }
 .pd-badge-nfe {
   color: var(--accent-nfe);
-  background: color-mix(in srgb, var(--accent-nfe) 13%, transparent);
+  background: color-mix(in srgb, var(--accent-nfe) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-nfe) 22%, transparent);
 }
 .pd-badge-cte {
   color: var(--accent-cte);
-  background: color-mix(in srgb, var(--accent-cte) 13%, transparent);
+  background: color-mix(in srgb, var(--accent-cte) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-cte) 22%, transparent);
 }
 .pd-badge-nfse {
   color: var(--accent-nfse);
-  background: color-mix(in srgb, var(--accent-nfse) 13%, transparent);
+  background: color-mix(in srgb, var(--accent-nfse) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-nfse) 22%, transparent);
 }
 .pd-badge-alert {
   color: var(--accent-alert);
-  background: color-mix(in srgb, var(--accent-alert) 13%, transparent);
+  background: color-mix(in srgb, var(--accent-alert) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-alert) 22%, transparent);
 }
 .pd-badge-neutral {
@@ -529,6 +537,23 @@ samp {
 }
 .pd-fade-up {
   animation: pd-fade-up 280ms ease-out both;
+}
+
+/* Splash de módulos: indicador deslizante 180px x 2px */
+@keyframes module-splash-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.module-splash-indicator {
+  animation: module-splash-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-splash-indicator {
+    animation: none;
+    transform: none;
+    width: 100%;
+  }
 }
 
 /* =========================================================================

@@ -35,7 +35,7 @@ export function GeneralSettingsTab({
       {/* 1. Tema da interface */}
       <div>
         <div className={`flex items-center gap-2 mb-3 font-semibold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-          <Sparkles className="w-4 h-4 text-emerald-400" />
+          <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Tema da interface</span>
         </div>
 
@@ -93,7 +93,7 @@ export function GeneralSettingsTab({
       {/* 2. Atalhos de Teclado */}
       <div>
         <div className={`flex items-center gap-2 mb-3 font-semibold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-          <Keyboard className="w-4 h-4 text-emerald-400" />
+          <Keyboard className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Atalhos de teclado</span>
         </div>
 
@@ -144,7 +144,7 @@ export function GeneralSettingsTab({
         >
           <div className="flex items-center justify-between">
             <span>Versão instalada</span>
-            <span className={`font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>v{CURRENT_APP_VERSION}</span>
+            <span className={`font-bold mono-num ${isLight ? 'text-[#09090b]' : 'text-white'}`}>v{CURRENT_APP_VERSION}</span>
           </div>
 
           <div className="flex items-center justify-between">
@@ -154,7 +154,7 @@ export function GeneralSettingsTab({
 
           <div className="flex items-center justify-between">
             <span>Módulos ativos</span>
-            <span className={`font-semibold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>NF View (Visualizador DANFE) + Depreciação Patrimonial</span>
+            <span className={`font-semibold text-right ${isLight ? 'text-[#09090b]' : 'text-white'}`}>NF View (Visualizador DANFE), Depreciação Patrimonial e Buscador NF (SEFAZ e NFS-e Nacional)</span>
           </div>
 
           <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
@@ -168,14 +168,14 @@ export function GeneralSettingsTab({
                   : 'bg-[#18181b] hover:bg-[#27272a] border-[#3f3f46] text-[#e4e4e7]'
               }`}
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${checkingUpdates ? 'animate-spin text-blue-500' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${checkingUpdates ? 'animate-spin text-emerald-500' : ''}`} />
               <span>{checkingUpdates ? 'Verificando...' : 'Verificar atualizações'}</span>
             </button>
 
             <button
               type="button"
               onClick={onShowWhatsNew}
-              className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#052e22] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Novidades da versão</span>

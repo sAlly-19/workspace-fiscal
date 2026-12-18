@@ -36,7 +36,7 @@ export function BackupRestoreSection({
   return (
     <div>
       <div className={`flex items-center gap-2 mb-3 font-bold text-xs  ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-        <Upload className="w-4 h-4 text-emerald-400" />
+        <Upload className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         <span>Restaurar backup</span>
       </div>
 

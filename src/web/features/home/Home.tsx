@@ -299,7 +299,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
       <TitleBar />
 
       {/* Top bar */}
-      <header className="h-16 shrink-0 border-b border-[var(--border-app)] bg-[var(--bg-header)] flex items-center justify-between px-5 gap-4">
+      <header className="h-14 shrink-0 border-b border-[var(--border-app)] bg-[var(--bg-header)] flex items-center justify-between px-5 gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <BrandLogo size="sm" showText withBadge className="shrink-0" />
           <span className="hidden md:block h-5 w-px shrink-0 bg-[var(--border-app)]" />
@@ -448,7 +448,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
                           <span
                             className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
                               isActive
-                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                                 : 'border-[var(--border-app)] bg-[var(--surface-inset)] text-[var(--text-secondary)]'
                             }`}
                           >
@@ -493,7 +493,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
               className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
               style={{ animationDelay: '80ms' }}
             >
-              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                 <FileSearch className="w-4.5 h-4.5" />
               </span>
               <span className="mt-4 text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
@@ -502,13 +502,13 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
               <span className="mt-1 text-[12px] leading-relaxed text-[var(--text-secondary)]">
                 Visualização, auditoria e organização de XMLs fiscais (NF-e, CT-e, NFS-e).
               </span>
-              <span className="mt-3 mono-num text-[11.5px] text-emerald-400">
+              <span className="mt-3 mono-num text-[11.5px] text-emerald-700 dark:text-emerald-400">
                 {docCount.toLocaleString('pt-BR')} XMLs indexados
                 <span className="text-[var(--text-muted)]"> · </span>
                 {folderCount} {folderCount === 1 ? 'pasta' : 'pastas'}
               </span>
               <span className="mt-4 pt-3 border-t border-[var(--border-app)] flex items-center justify-end">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-700 dark:text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
                   Gerenciar XMLs
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -521,7 +521,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
               className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
               style={{ animationDelay: '120ms' }}
             >
-              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                 <TrendingDown className="w-4.5 h-4.5" />
               </span>
               <span className="mt-4 text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
@@ -530,13 +530,13 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
               <span className="mt-1 text-[12px] leading-relaxed text-[var(--text-secondary)]">
                 Controle patrimonial e cálculo de quotas lineares em centavos.
               </span>
-              <span className="mt-3 mono-num text-[11.5px] text-emerald-400">
+              <span className="mt-3 mono-num text-[11.5px] text-emerald-700 dark:text-emerald-400">
                 {assetCount} {assetCount === 1 ? 'bem' : 'bens'} cadastrados
                 <span className="text-[var(--text-muted)]"> · </span>
                 {assetsAcquisitionTotal > 0 ? `${formatBRL(assetsAcquisitionTotal)} em aquisição` : `${companyCount} empresas`}
               </span>
               <span className="mt-4 pt-3 border-t border-[var(--border-app)] flex items-center justify-end">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-700 dark:text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
                   Calcular Quotas
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -549,7 +549,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
               className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
               style={{ animationDelay: '160ms' }}
             >
-              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center">
+              <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
                 <Radar className="w-4.5 h-4.5" />
               </span>
               <span className="mt-4 text-[15px] font-semibold tracking-tight text-[var(--text-primary)]">
@@ -558,13 +558,13 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
               <span className="mt-1 text-[12px] leading-relaxed text-[var(--text-secondary)]">
                 Distribuição automática SEFAZ e consulta NFS-e Nacional.
               </span>
-              <span className="mt-3 mono-num text-[11.5px] text-emerald-400">
+              <span className="mt-3 mono-num text-[11.5px] text-emerald-700 dark:text-emerald-400">
                 {companyCount} {companyCount === 1 ? 'empresa' : 'empresas'}
                 <span className="text-[var(--text-muted)]"> · </span>
                 NF-e · CT-e · NFS-e
               </span>
               <span className="mt-4 pt-3 border-t border-[var(--border-app)] flex items-center justify-end">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[11.5px] font-semibold text-emerald-700 dark:text-emerald-400 group-hover:bg-emerald-500/10 transition-colors">
                   Consultar SEFAZ
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -582,7 +582,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
                 <button
                   type="button"
                   onClick={onOpenNFView}
-                  className="text-[11.5px] font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                  className="text-[11.5px] font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 cursor-pointer"
                 >
                   Ver no NF View
                 </button>
@@ -628,7 +628,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
                         <span className="mono-num text-[11px] text-[var(--text-muted)] whitespace-nowrap">
                           {formatDateShort(doc.issueDate)}
                         </span>
-                        <span className="mono-num text-[11.5px] font-semibold text-emerald-400 whitespace-nowrap text-right min-w-[92px]">
+                        <span className="mono-num text-[11.5px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap text-right min-w-[92px]">
                           {doc.totalAmount ? formatBRL(doc.totalAmount) : '—'}
                         </span>
                         <span className={typeBadgeClass(doc.type)}>{doc.type || 'NF-e'}</span>
@@ -669,7 +669,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
       </main>
 
       {/* Status bar 24px */}
-      <footer className="h-6 shrink-0 border-t border-[var(--border-app)] bg-[#09090b] flex items-center justify-between px-3.5 text-[10.5px] text-[var(--text-muted)]">
+      <footer className="h-6 shrink-0 border-t border-[var(--border-app)] bg-[var(--surface-header)] flex items-center justify-between px-3.5 text-[10.5px] text-[var(--text-muted)]">
         <div className="flex items-center gap-3 min-w-0">
           <span className="flex items-center gap-1.5 shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />

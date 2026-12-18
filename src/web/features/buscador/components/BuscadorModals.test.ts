@@ -15,8 +15,6 @@ describe('BuscadorModals component contracts', () => {
   };
 
   const defaultProps: BuscadorModalsProps = {
-    showSplash: false,
-    onFinishSplash: vi.fn(),
     isCompanyModalOpen: false,
     onCloseCompanyModal: vi.fn(),
     editingCompany: null,

@@ -137,7 +137,7 @@ const DocumentCardItem = React.memo(function DocumentCardItem({
         } ${isLight ? 'text-[#a1a1aa] hover:text-[#09090b]' : 'text-[#71717a] hover:text-white'}`}
       >
         {isChecked ? (
-          <CheckSquare className="w-3.5 h-3.5 text-emerald-400" />
+          <CheckSquare className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
         ) : (
           <Square className="w-3.5 h-3.5" />
         )}
@@ -201,7 +201,7 @@ const DocumentCardItem = React.memo(function DocumentCardItem({
           }}
           className={`p-1 rounded-md transition-colors cursor-pointer ${
             isImmobilized
-              ? 'bg-emerald-500/15 text-emerald-400'
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
               : isLight
               ? 'text-[#71717a] hover:bg-emerald-500/10 hover:text-emerald-700'
               : 'text-[#a1a1aa] hover:bg-emerald-500/15 hover:text-emerald-300'
@@ -337,7 +337,7 @@ export function DocumentListPane({
               aria-label={allFilteredSelected ? 'Desmarcar todos' : 'Selecionar todos os documentos'}
             >
               {allFilteredSelected ? (
-                <CheckSquare className="w-3.5 h-3.5 text-emerald-400" />
+                <CheckSquare className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               ) : (
                 <Square className="w-3.5 h-3.5" />
               )}
@@ -384,7 +384,7 @@ export function DocumentListPane({
             </button>
           )}
           {selectedDocIds.length > 0 && (
-            <span className="mono-num text-[10.5px] font-medium text-emerald-400 shrink-0">
+            <span className="mono-num text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400 shrink-0">
               {selectedDocIds.length} sel.
             </span>
           )}
@@ -399,7 +399,7 @@ export function DocumentListPane({
           }`}
         >
           <div className="flex items-center gap-1.5 shrink-0 select-none">
-            <span className="mono-num px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
+            <span className="mono-num px-1.5 py-0.5 rounded text-[10.5px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
               {selectedDocIds.length}
             </span>
             <span className={`text-[10.5px] font-medium whitespace-nowrap ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>

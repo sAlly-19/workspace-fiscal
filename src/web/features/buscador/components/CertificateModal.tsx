@@ -215,7 +215,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                         Expirado
                       </span>
                     ) : (
-                      <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                      <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                         Válido até {formattedExp}
                       </span>
                     )}

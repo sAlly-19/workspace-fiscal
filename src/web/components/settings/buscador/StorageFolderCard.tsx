@@ -19,7 +19,7 @@ export function StorageFolderCard({
           isLight ? 'text-[#09090b]' : 'text-white'
         }`}
       >
-        <Folder className="w-4 h-4 text-purple-500" />
+        <Folder className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         <span>Pasta de Armazenamento dos Documentos</span>
       </div>
 
@@ -37,7 +37,7 @@ export function StorageFolderCard({
         <button
           type="button"
           onClick={onSelectFolder}
-          className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+          className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-[#052e22] rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
         >
           <Folder className="w-3.5 h-3.5" />
           <span>Alterar</span>

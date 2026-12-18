@@ -6,7 +6,9 @@ import { apiFetch } from '../../lib/api';
 import { TitleBar } from '../../components/TitleBar';
 import { ToastHost, toast } from '../../components/Toast';
 import { SettingsModal } from '../../components/SettingsModal';
-import { DepreciationSplashScreen } from './DepreciationSplashScreen';
+import { ModuleSplashScreen } from '../../components/ModuleSplashScreen';
+import { ModuleStatusBar } from '../../components/ModuleStatusBar';
+import { useCertificateHealth } from '../../hooks/useCertificateHealth';
 import {
   CsvExportOptions,
   DEFAULT_USER_MAPPING,
@@ -117,7 +119,7 @@ export function DepreciationApp({
   const [selectedAssetIds, setSelectedAssetIds] = useState<Set<string>>(new Set());
   const [showRetroBatchModal, setShowRetroBatchModal] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [showCsvLayoutModal, setShowCsvLayoutModal] = useState(false);
   const [pendingExportOptions, setPendingExportOptions] = useState<CsvExportOptions | null>(null);
 
@@ -125,6 +127,11 @@ export function DepreciationApp({
     () => companies.find((c) => c.id === selectedCompanyId) || null,
     [companies, selectedCompanyId]
   );
+  const certHealth = useCertificateHealth(selectedCompany?.numericId ?? null);
+  const competenceLabel =
+    competence && competence.includes('-')
+      ? `${competence.split('-')[1]}/${competence.split('-')[0]}`
+      : '--/----';
 
   const handleSelectGlobalCompany = (id: string | null) => {
     selectCompany(id);
@@ -141,12 +148,18 @@ export function DepreciationApp({
 
   // Initial loads & cross-module companies sync (IMP-012)
   useEffect(() => {
-    fetchCompanies();
+    let cancelled = false;
+    Promise.resolve(fetchCompanies())
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setIsInitialLoading(false);
+      });
     const handleCompaniesUpdated = () => {
       fetchCompanies();
     };
     window.addEventListener('wsf:companies-updated', handleCompaniesUpdated);
     return () => {
+      cancelled = true;
       window.removeEventListener('wsf:companies-updated', handleCompaniesUpdated);
     };
   }, [fetchCompanies]);
@@ -294,7 +307,6 @@ export function DepreciationApp({
       style={{ paddingTop: isElectron ? 36 : 0 }}
     >
       <TitleBar />
-      {showSplash && <DepreciationSplashScreen onFinish={() => setShowSplash(false)} />}
 
       {/* Header / TopBar */}
       <DepreciationTopBar
@@ -323,6 +335,9 @@ export function DepreciationApp({
         <DepreciationSidebar tab={tab} onSelectTab={setTab} isLight={isLight} />
 
         {/* Main Content Area */}
+        {isInitialLoading ? (
+          <ModuleSplashScreen module="depreciation" className="min-w-0" />
+        ) : (
         <main className={`flex-1 overflow-y-auto ${isLight ? 'bg-[#f4f4f5]' : 'bg-[#09090b]'}`}>
           {!selectedCompany && tab !== 'companies' ? (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center">
@@ -335,9 +350,9 @@ export function DepreciationApp({
               </p>
               <button
                 onClick={() => setTab('companies')}
-                className="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold cursor-pointer"
+                className="mt-4 px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-[#052e22] rounded-lg text-xs font-semibold cursor-pointer"
               >
-                + Nova empresa
+                Nova empresa
               </button>
             </div>
           ) : (
@@ -432,7 +447,27 @@ export function DepreciationApp({
             </>
           )}
         </main>
+        )}
       </div>
+
+      {/* Status Bar 24px */}
+      <ModuleStatusBar certHealth={certHealth}>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+          <span className="shrink-0">Empresa:</span>
+          <strong className="max-w-[220px] truncate font-medium text-[var(--text-secondary)]">
+            {selectedCompany?.name || 'Nenhuma empresa selecionada'}
+          </strong>
+        </span>
+        <span className="hidden shrink-0 opacity-40 sm:inline">|</span>
+        <span className="hidden shrink-0 sm:inline">
+          Competência <span className="mono-num">{competenceLabel}</span>
+        </span>
+        <span className="hidden shrink-0 opacity-40 md:inline">|</span>
+        <span className="hidden shrink-0 md:inline mono-num">
+          {assets.length} {assets.length === 1 ? 'bem' : 'bens'}
+        </span>
+      </ModuleStatusBar>
 
       {/* Modais Orchestrator */}
       <DepreciationModals

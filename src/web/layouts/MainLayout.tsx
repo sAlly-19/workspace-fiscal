@@ -10,6 +10,8 @@ import { apiFetch } from '../lib/api';
 import { MainHeader } from './components/MainHeader';
 import { MainFooter } from './components/MainFooter';
 import { WorkspaceModals } from './components/WorkspaceModals';
+import { ModuleSplashScreen } from '../components/ModuleSplashScreen';
+import { useCertificateHealth } from '../hooks/useCertificateHealth';
 import { DocumentListPane } from '../features/documents/workspace/DocumentListPane';
 import { DocumentPreviewEmptyState } from '../features/documents/workspace/DocumentPreviewEmptyState';
 import { DepreciateDocumentModal } from '../features/documents/modals/DepreciateDocumentModal';
@@ -88,7 +90,7 @@ export function MainLayout({
     [selectDepCompany]
   );
 
-  const [showSplash, setShowSplash] = useState(true);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [docDetails, setDocDetails] = useState<any>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<{ total: number; processed: number; percent: number } | null>(
@@ -168,9 +170,20 @@ export function MainLayout({
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetchWorkspace();
-    fetchDocuments();
+    let cancelled = false;
+    Promise.allSettled([fetchWorkspace(), fetchDocuments()]).finally(() => {
+      if (!cancelled) setIsInitialLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [fetchWorkspace, fetchDocuments]);
+
+  const selectedDepCompany = useMemo(
+    () => depCompanies.find((c) => c.id === depSelectedCompanyId) || null,
+    [depCompanies, depSelectedCompanyId]
+  );
+  const certHealth = useCertificateHealth(selectedDepCompany?.numericId ?? null);
 
   useEffect(() => {
     fetchImmobilizedIdentifiers();
@@ -946,11 +959,9 @@ export function MainLayout({
       {/* Toast Notifications */}
       <ToastHost />
 
-      {/* Workspace Modals (Confirmation, Import Progress, Move picker, Splash, Settings) */}
+      {/* Workspace Modals (Confirmation, Import Progress, Move picker, Settings) */}
       <WorkspaceModals
-        showSplash={showSplash}
         settingsInitialTab={settingsInitialTab}
-        onFinishSplash={() => setShowSplash(false)}
         confirmConfig={confirmConfig}
         isConfirmLoading={isConfirmLoading}
         onCancelConfirm={() => setConfirmConfig((prev) => ({ ...prev, isOpen: false }))}
@@ -1039,6 +1050,9 @@ export function MainLayout({
       />
 
       {/* Main 3-Column Body (Workspace Tree | Documents List | DANFE Preview) */}
+      {isInitialLoading ? (
+        <ModuleSplashScreen module="nfview" />
+      ) : (
       <div className="flex-1 flex overflow-hidden relative print:overflow-visible">
         {/* Column 1: Workspace Hierarchy Tree */}
         {!isTreeCollapsed && (
@@ -1123,6 +1137,7 @@ export function MainLayout({
           )}
         </main>
       </div>
+      )}
 
       {/* Footer */}
       <MainFooter
@@ -1131,6 +1146,7 @@ export function MainLayout({
         documentsCount={documents.length}
         selectedCount={selectedDocIds.length}
         onOpenLogs={onOpenSettingsTab ? () => onOpenSettingsTab('logs') : undefined}
+        certHealth={certHealth}
       />
     </div>
   );

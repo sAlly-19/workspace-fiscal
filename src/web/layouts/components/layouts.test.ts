@@ -156,13 +156,11 @@ describe('Layout Components Contracts & Props', () => {
   });
 
   describe('WorkspaceModals', () => {
-    it('initializes with confirmation and splash configurations', () => {
+    it('initializes with confirmation configuration', () => {
       const onConfirm = vi.fn().mockResolvedValue(undefined);
       const onCancelConfirm = vi.fn();
 
       const props = {
-        showSplash: false,
-        onFinishSplash: () => {},
         confirmConfig: {
           isOpen: true,
           title: 'Excluir Nota',
@@ -196,8 +194,6 @@ describe('Layout Components Contracts & Props', () => {
 
     it('handles bulk move modal configuration', () => {
       const props = {
-        showSplash: false,
-        onFinishSplash: () => {},
         confirmConfig: {
           isOpen: false,
           title: '',
@@ -233,8 +229,6 @@ describe('Layout Components Contracts & Props', () => {
     it('handles delete progress modal configuration', () => {
       const onCloseDelete = vi.fn();
       const props = {
-        showSplash: false,
-        onFinishSplash: () => {},
         confirmConfig: {
           isOpen: false,
           title: '',

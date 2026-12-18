@@ -174,7 +174,7 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
     <>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 select-none bg-black/75 backdrop-blur-xs">
         <div
-          className={`w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col max-h-[90vh] transition-all duration-150 animate-in fade-in zoom-in-95 ${
+          className={`theme-${currentTheme} w-full max-w-4xl rounded-2xl overflow-hidden flex flex-col max-h-[90vh] transition-all duration-150 animate-in fade-in zoom-in-95 ${
             isLight
               ? 'bg-white border border-[#d4d4d8] text-[#09090b] shadow-2xl'
               : 'bg-[#111114] border border-[#27272a] text-white shadow-2xl'
@@ -188,7 +188,7 @@ export function SettingsModal({ open, onClose, initialTab = 'general' }: { open?
             }`}
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/12 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/12 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                 <Settings className="w-4 h-4" />
               </div>
               <div>

@@ -47,7 +47,7 @@ export function NfViewSettingsTab({
       {/* 1. Preferências do DANFE */}
       <div>
         <div className={`flex items-center gap-2 mb-3 font-semibold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-          <LayoutTemplate className="w-4 h-4 text-emerald-400" />
+          <LayoutTemplate className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Layout e emissão do DANFE</span>
         </div>
 
@@ -157,7 +157,7 @@ export function NfViewSettingsTab({
                 disabled={dedupeSaving || dedupePolicy?.policy === p}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold border transition-all cursor-pointer disabled:cursor-not-allowed ${
                   dedupePolicy?.policy === p
-                    ? 'border-blue-500 bg-blue-500/15 text-emerald-400 shadow-sm ring-1 ring-blue-500/30'
+                    ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 shadow-sm ring-1 ring-emerald-500/30'
                     : isLight
                       ? 'border-[#d4d4d8] bg-white text-[#52525b] hover:border-blue-400 hover:text-blue-700'
                       : 'border-[#27272a] bg-[#18181b] text-[#a1a1aa] hover:border-emerald-500/60 hover:text-white'
@@ -181,7 +181,7 @@ export function NfViewSettingsTab({
       {/* 3. Armazenamento e Estatísticas do NF View */}
       <div>
         <div className={`flex items-center gap-2 mb-3 font-semibold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-          <Database className="w-4 h-4 text-emerald-400" />
+          <Database className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Estatísticas de documentos</span>
         </div>
 
@@ -194,7 +194,7 @@ export function NfViewSettingsTab({
             <div>
               <span className={isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}>Total de documentos no banco</span>
               <div className={`font-medium mt-0.5 ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-                <strong className="text-emerald-400">{documents.length}</strong> documentos carregados em <strong className="text-emerald-400">{folders.length}</strong> pastas
+                <strong className="text-emerald-700 dark:text-emerald-400">{documents.length}</strong> documentos carregados em <strong className="text-emerald-700 dark:text-emerald-400">{folders.length}</strong> pastas
               </div>
             </div>
             <button
@@ -206,7 +206,7 @@ export function NfViewSettingsTab({
                   : 'bg-[#18181b] hover:bg-[#27272a] text-white border-[#3f3f46]'
               }`}
             >
-              <Download className="w-3.5 h-3.5 text-emerald-400" />
+              <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               Exportar lista (CSV)
             </button>
           </div>

@@ -47,7 +47,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-purple-600/20 text-purple-400">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
               <FileText className="h-5 w-5" />
             </div>
             <div>
@@ -55,7 +55,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
                 <h2 className="text-base font-bold text-[var(--text-primary)]">
                   NFS-e Nacional nº {doc.document_number || '—'}
                 </h2>
-                <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[10px] font-medium text-purple-400">
+                <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
                   Série {doc.series || '—'}
                 </span>
               </div>
@@ -139,7 +139,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
                 <DollarSign className="h-3 w-3" />
                 <span>Valor Total</span>
               </div>
-              <div className="mt-1 font-mono font-bold text-sm text-emerald-400">{formattedValue}</div>
+              <div className="mt-1 font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">{formattedValue}</div>
             </div>
 
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-workspace)] p-3">
@@ -151,7 +151,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
                   className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
                     doc.situacao_fiscal === 'CANCELADA'
                       ? 'border-rose-500/30 bg-rose-500/10 text-rose-400'
-                      : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                      : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
                   {doc.situacao_fiscal || 'AUTORIZADA'}
@@ -166,7 +166,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
               <span className="text-[var(--text-secondary)]">Arquivo XML:</span>
               <span
                 className={`font-semibold ${
-                  doc.xml_status === 'XML_DISPONIVEL' ? 'text-emerald-400' : 'text-amber-400'
+                  doc.xml_status === 'XML_DISPONIVEL' ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-500 dark:text-amber-400'
                 }`}
               >
                 {doc.xml_status === 'XML_DISPONIVEL' ? 'Disponível no disco' : 'Indisponível'}
@@ -209,7 +209,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
                         Data: {ev.event_date ? new Date(ev.event_date).toLocaleString('pt-BR') : '—'}
                       </div>
                     </div>
-                    <span className="rounded-md border border-purple-500/20 bg-purple-500/10 px-2 py-0.5 font-mono text-[10px] text-purple-400">
+                    <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
                       {ev.schema_type}
                     </span>
                   </div>
@@ -239,7 +239,7 @@ export const NfseDetailsModal: React.FC<NfseDetailsModalProps> = ({
               type="button"
               onClick={() => onDownloadXml(doc.id)}
               disabled={doc.xml_status !== 'XML_DISPONIVEL'}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-purple-500 disabled:opacity-40 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-[#052e22] shadow-sm hover:bg-emerald-400 disabled:opacity-40 transition cursor-pointer"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>Baixar XML</span>

@@ -26,14 +26,14 @@ export const NfseFilters: React.FC<NfseFiltersProps> = ({
           type="date"
           value={filters.startDate || ''}
           onChange={(e) => onChange({ startDate: e.target.value || undefined })}
-          className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-workspace)] px-2 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-purple-500"
+          className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-workspace)] px-2 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-emerald-500"
         />
         <span className="text-xs text-[var(--text-muted)]">até</span>
         <input
           type="date"
           value={filters.endDate || ''}
           onChange={(e) => onChange({ endDate: e.target.value || undefined })}
-          className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-workspace)] px-2 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-purple-500"
+          className="rounded-lg border border-[var(--border-default)] bg-[var(--surface-workspace)] px-2 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-emerald-500"
         />
       </div>
 
@@ -50,7 +50,7 @@ export const NfseFilters: React.FC<NfseFiltersProps> = ({
               }
             }}
             placeholder="Pesquisar por número, prestador, tomador ou chave..."
-            className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-workspace)] pl-3 pr-8 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-purple-500"
+            className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-workspace)] pl-3 pr-8 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-emerald-500"
           />
           {filters.searchQuery && (
             <button
@@ -69,7 +69,7 @@ export const NfseFilters: React.FC<NfseFiltersProps> = ({
           type="button"
           onClick={onSearch}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600 px-3 py-1 text-xs font-semibold text-white shadow-sm hover:bg-purple-500 disabled:opacity-40 transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1 text-xs font-semibold text-[#052e22] shadow-sm hover:bg-emerald-400 disabled:opacity-40 transition cursor-pointer"
         >
           <Search className="h-3.5 w-3.5" />
           <span>Filtrar</span>

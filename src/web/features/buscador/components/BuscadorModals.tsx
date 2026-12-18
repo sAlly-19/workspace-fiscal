@@ -1,6 +1,5 @@
 import type { Company, FiscalDocument, AppSettings, DownloadBatchResult } from '@/core/buscador/domain/types';
 import type { BuscadorWorkspaceMode } from '../features/workspace/workspace-controller';
-import { BuscadorSplashScreen } from '../BuscadorSplashScreen';
 import { CompanyModal } from './CompanyModal';
 import { CertificateModal } from './CertificateModal';
 import { SettingsModal, type SettingsTabType } from '@/web/components/SettingsModal';
@@ -13,8 +12,6 @@ import { SendToNfViewModal } from './SendToNfViewModal';
 import { ImportProgressModal } from '@/web/components/ImportProgressModal';
 
 export interface BuscadorModalsProps {
-  showSplash: boolean;
-  onFinishSplash: () => void;
   // Company Modal
   isCompanyModalOpen: boolean;
   onCloseCompanyModal: () => void;
@@ -77,8 +74,6 @@ export interface BuscadorModalsProps {
 }
 
 export function BuscadorModals({
-  showSplash,
-  onFinishSplash,
   isCompanyModalOpen,
   onCloseCompanyModal,
   editingCompany,
@@ -131,8 +126,6 @@ export function BuscadorModals({
 }: BuscadorModalsProps) {
   return (
     <>
-      {showSplash && <BuscadorSplashScreen onFinish={onFinishSplash} />}
-
       {/* MODAIS DA APLICAÇÃO */}
       <CompanyModal
         isOpen={isCompanyModalOpen}

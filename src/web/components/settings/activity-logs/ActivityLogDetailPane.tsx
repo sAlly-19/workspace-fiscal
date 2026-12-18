@@ -45,7 +45,7 @@ export function ActivityLogDetailPane({
               onClick={() => onCopyJson(selectedLog.details)}
               className={`px-2 py-1 rounded text-[11px] font-semibold border flex items-center gap-1 transition cursor-pointer ${
                 copied
-                  ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+                  ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
                   : isLight
                   ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
                   : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border-zinc-700'

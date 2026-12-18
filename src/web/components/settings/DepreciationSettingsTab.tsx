@@ -95,7 +95,7 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
       {/* 1. Regra de início da depreciação */}
       <div>
         <div className={`flex items-center gap-2 mb-3 font-semibold text-xs ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-          <TrendingDown className="w-4 h-4 text-emerald-400" />
+          <TrendingDown className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Regra de início da depreciação</span>
         </div>
 
@@ -106,7 +106,7 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
         >
           <div>
             <label className={`text-[11px] font-semibold flex items-center gap-1.5 ${isLight ? 'text-[#52525b]' : 'text-[#a1a1aa]'}`}>
-              <Building2 className="w-3.5 h-3.5 text-emerald-400" />
+              <Building2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>Empresa selecionada para configuração</span>
             </label>
             {companies.length > 0 ? (
@@ -172,10 +172,10 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                       name="depreciationRule"
                       checked={activeCompanyRule === opt.value}
                       onChange={() => setActiveCompanyRule(opt.value as any)}
-                      className="mt-0.5 text-emerald-400 focus:ring-blue-500 cursor-pointer"
+                      className="mt-0.5 text-emerald-600 dark:text-emerald-400 focus:ring-emerald-500 cursor-pointer"
                     />
                     <div className="flex-1">
-                      <div className={`text-xs font-semibold ${activeCompanyRule === opt.value ? 'text-emerald-400' : (isLight ? 'text-[#09090b]' : 'text-white')}`}>
+                      <div className={`text-xs font-semibold ${activeCompanyRule === opt.value ? 'text-emerald-700 dark:text-emerald-400' : (isLight ? 'text-[#09090b]' : 'text-white')}`}>
                         {opt.title}
                       </div>
                       <div className={`text-[11px] mt-0.5 ${isLight ? 'text-[#71717a]' : 'text-[#a1a1aa]'}`}>
@@ -277,7 +277,7 @@ export function DepreciationSettingsTab({ isLight }: DepreciationSettingsTabProp
                   : 'bg-[#18181b] hover:bg-[#27272a] border-[#3f3f46] text-[#e4e4e7]'
               }`}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-400" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>Configurar colunas do CSV</span>
             </button>
           </div>

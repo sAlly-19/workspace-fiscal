@@ -15,6 +15,8 @@ import { DocumentWorkspace } from './components/documents/DocumentWorkspace';
 import { NfseWorkspace } from './components/nfse/NfseWorkspace';
 import { FooterDownloadBar } from './components/FooterDownloadBar';
 import { BuscadorModals } from './components/BuscadorModals';
+import { ModuleSplashScreen } from '@/web/components/ModuleSplashScreen';
+import { ModuleStatusBar } from '@/web/components/ModuleStatusBar';
 import { useSefazSync } from './hooks/useSefazSync';
 import { useWorkspaceStore } from '@/web/stores/workspace.store';
 import { useDepreciationStore } from '@/web/stores/depreciation.store';
@@ -104,7 +106,7 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
   const [settingsInitialTab, setSettingsInitialTab] = useState<SettingsTabType>('buscador');
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
   const [selectedDetailsDoc, setSelectedDetailsDoc] = useState<FiscalDocument | null>(null);
-  const [showSplash, setShowSplash] = useState(true);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
 
   // Sincronização NFS-e
   const nfseSyncTriggerRef = useRef<(() => Promise<void>) | null>(null);
@@ -133,13 +135,21 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
 
   // Carregamento inicial e sincronização reativa de empresas (IMP-012)
   useEffect(() => {
-    loadInitialData();
+    let cancelled = false;
+    void (async () => {
+      try {
+        await loadInitialData();
+      } finally {
+        if (!cancelled) setIsInitialLoading(false);
+      }
+    })();
     const handleCompaniesUpdated = () => {
-      loadInitialData();
+      void loadInitialData();
       void Promise.resolve(fetchDepCompanies()).catch(() => {});
     };
     window.addEventListener('wsf:companies-updated', handleCompaniesUpdated);
     return () => {
+      cancelled = true;
       window.removeEventListener('wsf:companies-updated', handleCompaniesUpdated);
     };
   }, [fetchDepCompanies]);
@@ -170,7 +180,7 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
 
       if (active || allCompanies[0]) {
         const target = active || allCompanies[0];
-        loadCompanyContext(target, curSettings || undefined);
+        await loadCompanyContext(target, curSettings || undefined);
       }
     } catch (err: any) {
       pushFeedback(feedbackFromError('Falha ao iniciar o aplicativo', err, 'Falha ao inicializar dados locais.'));
@@ -630,6 +640,11 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
       ? nsuStatus.cteLastNSU
       : nsuStatus.nfeLastNSU;
 
+  const activeEnvironment =
+    workspaceMode === 'NFSE'
+      ? settings?.nfse_environment || 'production'
+      : settings?.sefaz_environment || 'production';
+
   const openSettings = (tab: SettingsTabType) => {
     setSettingsInitialTab(tab);
     setIsSettingsModalOpen(true);
@@ -641,7 +656,7 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
         <AppHeader
           activeCompany={activeCompany}
           certHealth={certHealth}
-          environment={workspaceMode === 'NFSE' ? (settings?.nfse_environment || 'production') : (settings?.sefaz_environment || 'production')}
+          environment={activeEnvironment}
           workspaceMode={workspaceMode}
           onWorkspaceModeChange={handleWorkspaceModeChange}
           theme={theme}
@@ -716,7 +731,9 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
         />
       )}
       toolbar={null}
-      content={workspaceMode === 'NFSE' ? (
+      content={isInitialLoading ? (
+        <ModuleSplashScreen module="buscador" />
+      ) : workspaceMode === 'NFSE' ? (
         <NfseWorkspace
           company={activeCompany}
           environment={(settings?.nfse_environment || 'production')}
@@ -780,18 +797,34 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
       )}
 
       footer={(
-        <FooterDownloadBar
-          selectedCount={workspaceMode === 'NFSE' ? selectedNfseDocIds.length : selectedDocIds.length}
-          totalOnPage={workspaceMode === 'NFSE' ? nfseDocuments.length : documents.length}
-          defaultStoragePath={settings?.default_storage_path}
-          onOpenDownloadModal={() => setIsDownloadModalOpen(true)}
-          onOpenSendModal={handleTriggerSendBatch}
-        />
+        <>
+          <FooterDownloadBar
+            selectedCount={workspaceMode === 'NFSE' ? selectedNfseDocIds.length : selectedDocIds.length}
+            totalOnPage={workspaceMode === 'NFSE' ? nfseDocuments.length : documents.length}
+            defaultStoragePath={settings?.default_storage_path}
+            onOpenDownloadModal={() => setIsDownloadModalOpen(true)}
+            onOpenSendModal={handleTriggerSendBatch}
+          />
+          <ModuleStatusBar certHealth={certHealth}>
+            <span className="flex shrink-0 items-center gap-1.5">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+              <span>{workspaceMode === 'NFSE' ? 'NFS-e Nacional' : 'SEFAZ'}</span>
+            </span>
+            <span className="shrink-0 opacity-40">|</span>
+            <span className="shrink-0">
+              {activeEnvironment === 'production' ? 'Produção' : 'Homologação'}
+            </span>
+            <span className="hidden shrink-0 opacity-40 md:inline">|</span>
+            <span className="hidden min-w-0 truncate md:inline">
+              {activeCompany?.name || 'Sem empresa ativa'}
+            </span>
+            <span className="hidden shrink-0 opacity-40 lg:inline">|</span>
+            <span className="hidden shrink-0 lg:inline mono-num">NSU {lastNsu || '0'}</span>
+          </ModuleStatusBar>
+        </>
       )}
       overlays={(
         <BuscadorModals
-          showSplash={showSplash}
-          onFinishSplash={() => setShowSplash(false)}
           isCompanyModalOpen={isCompanyModalOpen}
           onCloseCompanyModal={() => setIsCompanyModalOpen(false)}
           editingCompany={editingCompany}
