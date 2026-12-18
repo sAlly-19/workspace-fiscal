@@ -181,7 +181,7 @@ export const NfseWorkspace: React.FC<NfseWorkspaceProps> = ({
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden bg-[var(--surface-workspace)] select-none">
+    <div className="flex h-full flex-col overflow-hidden bg-[var(--surface-workspace)] pd-grid-bg select-none">
       {/* Top Controls: Status Card + Direct Query + Filters */}
       <div className="shrink-0 space-y-3 border-b border-[var(--border-subtle)] bg-[var(--surface-header)] p-4 shadow-xs">
         <NfseStatusCard

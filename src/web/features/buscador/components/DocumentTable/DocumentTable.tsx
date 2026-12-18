@@ -53,7 +53,7 @@ export const DocumentTable: React.FC<DocumentTableProps> = ({
         </span>
       </div>
 
-      <div className="flex-1 overflow-auto bg-[var(--surface-workspace)]">
+      <div className="flex-1 overflow-auto bg-[var(--surface-workspace)] pd-grid-bg">
         {loadingDocs ? (
           <div className="flex h-full min-h-52 items-center justify-center gap-2 text-sm text-[var(--text-muted)]">
             <LoaderCircle className="h-5 w-5 animate-spin text-[var(--primary)]" />

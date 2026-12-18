@@ -1125,7 +1125,7 @@ export function MainLayout({
 
         {/* Column 3: DANFE / PDF Viewer & Converter Area */}
         <main
-          className="flex-1 flex flex-col overflow-hidden select-text print:overflow-visible print:bg-white bg-[var(--preview-canvas-bg)]"
+          className="flex-1 flex flex-col overflow-hidden select-text print:overflow-visible print:bg-white bg-[var(--preview-canvas-bg)] pd-grid-bg"
         >
           {docDetails ? (
             <DocumentPreview

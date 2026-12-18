@@ -338,7 +338,7 @@ export function DepreciationApp({
         {isInitialLoading ? (
           <ModuleSplashScreen module="depreciation" className="min-w-0" />
         ) : (
-        <main className={`flex-1 overflow-y-auto ${isLight ? 'bg-[#f4f4f5]' : 'bg-[#09090b]'}`}>
+        <main className={`flex-1 overflow-y-auto pd-grid-bg ${isLight ? 'bg-[#f4f4f5]' : 'bg-[#09090b]'}`}>
           {!selectedCompany && tab !== 'companies' ? (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center">
               <Building2 className={`w-12 h-12 mb-3 ${isLight ? 'text-[#d4d4d8]' : 'text-[#3f3f46]'}`} />

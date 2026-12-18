@@ -7,7 +7,7 @@ export interface DocumentPreviewEmptyStateProps {
 export function DocumentPreviewEmptyState({ currentTheme }: DocumentPreviewEmptyStateProps) {
   return (
     <div
-      className={`flex-1 flex flex-col items-center justify-center p-8 text-center overflow-y-auto ${
+      className={`flex-1 flex flex-col items-center justify-center p-8 text-center overflow-y-auto pd-grid-bg ${
         currentTheme === 'light' ? 'bg-[#f4f4f5]' : 'bg-[#18181b]'
       }`}
     >

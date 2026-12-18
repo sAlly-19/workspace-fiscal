@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import {
   ArrowRight,
   FileSearch,
@@ -99,6 +100,8 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const searchWrapRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const pointerFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
     fetchWorkspace();
@@ -135,6 +138,48 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
     document.addEventListener('mousedown', onPointerDown);
     return () => document.removeEventListener('mousedown', onPointerDown);
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (pointerFrameRef.current !== null) {
+        cancelAnimationFrame(pointerFrameRef.current);
+        pointerFrameRef.current = null;
+      }
+    };
+  }, []);
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const glow = glowRef.current;
+    if (!glow) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    if (pointerFrameRef.current !== null) {
+      cancelAnimationFrame(pointerFrameRef.current);
+    }
+    pointerFrameRef.current = requestAnimationFrame(() => {
+      pointerFrameRef.current = null;
+      glow.style.setProperty('--pointer-x', `${x}px`);
+      glow.style.setProperty('--pointer-y', `${y}px`);
+      glow.style.opacity = '1';
+    });
+  };
+
+  const handlePointerLeave = () => {
+    if (pointerFrameRef.current !== null) {
+      cancelAnimationFrame(pointerFrameRef.current);
+      pointerFrameRef.current = null;
+    }
+    if (glowRef.current) {
+      glowRef.current.style.opacity = '0';
+    }
+  };
 
   const docCount = documents.length;
   const folderCount = folders.length;
@@ -293,13 +338,20 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
 
   return (
     <div
-      className={`theme-${currentTheme} min-h-screen w-full flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)] select-none`}
+      className={`theme-${currentTheme} relative min-h-screen w-full flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)] select-none pd-grid-bg`}
       style={{ paddingTop: isElectron ? 36 : 0 }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
     >
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pd-pointer-glow pointer-events-none absolute inset-0 z-0"
+      />
       <TitleBar />
 
       {/* Top bar */}
-      <header className="h-14 shrink-0 border-b border-[var(--border-app)] bg-[var(--bg-header)] flex items-center justify-between px-5 gap-4">
+      <header className="relative z-10 h-14 shrink-0 border-b border-[var(--border-app)] bg-[var(--bg-header)] flex items-center justify-between px-5 gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <BrandLogo size="sm" showText withBadge className="shrink-0" />
           <span className="hidden md:block h-5 w-px shrink-0 bg-[var(--border-app)]" />
@@ -350,13 +402,13 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
       </header>
 
       {/* Main */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="relative z-10 flex-1 overflow-y-auto">
         <div className="w-full max-w-6xl mx-auto px-5 md:px-7 py-7 md:py-8">
           <div className="pd-fade-up">
             <h1 className="flex items-center">
-              <BrandLogo size="lg" showText withBadge />
+              <BrandLogo size="xl" showText withBadge animated />
             </h1>
-            <p className="mt-1.5 text-[12.5px] text-[var(--text-secondary)]">
+            <p className="mt-2 text-[12.5px] text-[var(--text-secondary)]">
               Command Center · Selecione um módulo ou pressione{' '}
               <span className="pd-kbd align-middle">Ctrl K</span> para busca rápida
             </p>
@@ -490,7 +542,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
             <button
               type="button"
               onClick={onOpenNFView}
-              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
+              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--bg-card-hover)] transition-colors cursor-pointer"
               style={{ animationDelay: '80ms' }}
             >
               <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
@@ -518,7 +570,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
             <button
               type="button"
               onClick={onOpenDepreciation}
-              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
+              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--bg-card-hover)] transition-colors cursor-pointer"
               style={{ animationDelay: '120ms' }}
             >
               <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
@@ -546,7 +598,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
             <button
               type="button"
               onClick={onOpenBuscador}
-              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]/40 transition-colors cursor-pointer"
+              className="pd-fade-up group text-left rounded-[14px] border border-[var(--border-app)] bg-[var(--bg-card)] p-5 flex flex-col min-h-[206px] hover:border-emerald-500/35 hover:bg-[var(--bg-card-hover)] transition-colors cursor-pointer"
               style={{ animationDelay: '160ms' }}
             >
               <span className="w-9 h-9 rounded-lg bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">

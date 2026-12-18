@@ -25,7 +25,7 @@ export const AppShell: React.FC<AppShellProps> = ({ header, sidebar, toolbar, co
       {header}
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {sidebar}
-        <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--surface-workspace)]">
+        <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--surface-workspace)] pd-grid-bg">
           {toolbar}
           {content}
         </main>

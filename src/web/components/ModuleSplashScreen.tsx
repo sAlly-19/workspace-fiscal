@@ -78,8 +78,8 @@ export function ModuleSplashScreen({
   const line2 = messages?.line2 === undefined ? content.line2 : messages.line2;
 
   const containerClasses = fullScreen
-    ? `theme-${theme} fixed inset-0 z-[100] bg-[var(--surface-workspace)] text-[var(--text-primary)]`
-    : 'flex-1 min-h-0 w-full bg-[var(--surface-workspace)] text-[var(--text-primary)]';
+    ? `theme-${theme} fixed inset-0 z-[100] pd-grid-bg bg-[var(--surface-workspace)] text-[var(--text-primary)]`
+    : 'flex-1 min-h-0 w-full pd-grid-bg bg-[var(--surface-workspace)] text-[var(--text-primary)]';
 
   return (
     <div

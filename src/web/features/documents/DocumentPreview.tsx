@@ -283,7 +283,7 @@ export function DocumentPreview({
 
   return (
     <div
-      className={`flex flex-col h-full overflow-hidden print:bg-white print:overflow-visible bg-[var(--preview-canvas-bg)] ${
+      className={`flex flex-col h-full overflow-hidden print:bg-white print:overflow-visible bg-[var(--preview-canvas-bg)] pd-grid-bg ${
         currentTheme === 'light' ? 'text-[#09090b]' : 'text-[#fafafa]'
       }`}
     >

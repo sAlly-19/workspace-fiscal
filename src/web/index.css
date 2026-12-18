@@ -278,6 +278,9 @@ html, body {
   --brand-ink: #fafafa;
   --brand-badge-bg: #09090b;
   --brand-badge-border: #27272a;
+  --app-grid-dot: rgb(250 250 250 / 0.04);
+  --app-grid-glow: rgb(16 185 129 / 0.04);
+  --app-pointer-glow: rgb(16 185 129 / 0.08);
 }
 
 /* --- TEMA: DARK --- */
@@ -332,6 +335,11 @@ html, body {
   --brand-ink: #fafafa;
   --brand-badge-bg: #09090b;
   --brand-badge-border: #27272a;
+
+  /* Fundo geométrico: dot-grid técnico + brilho esmeralda no topo */
+  --app-grid-dot: rgb(250 250 250 / 0.04);
+  --app-grid-glow: rgb(16 185 129 / 0.04);
+  --app-pointer-glow: rgb(16 185 129 / 0.08);
 }
 
 /* --- TEMA: LIGHT --- */
@@ -386,6 +394,11 @@ html, body {
   --brand-ink: #18181b;
   --brand-badge-bg: #f4f4f5;
   --brand-badge-border: #e4e4e7;
+
+  /* Fundo geométrico: dot-grid técnico + vinheta neutra no topo */
+  --app-grid-dot: rgb(24 24 27 / 0.045);
+  --app-grid-glow: rgb(24 24 27 / 0.02);
+  --app-pointer-glow: rgb(16 185 129 / 0.05);
 }
 
 .theme-dark input,
@@ -531,6 +544,56 @@ samp {
   transition: width 240ms ease;
 }
 
+/* Fundo geométrico global: dot-grid técnico 24px + vinheta radial no topo */
+.pd-grid-bg {
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% 0%, var(--app-grid-glow), transparent 72%),
+    radial-gradient(circle, var(--app-grid-dot) 1px, transparent 1.2px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: 0 0, 0 0;
+}
+
+/* Brilho sutil que acompanha o ponteiro na tela inicial */
+.pd-pointer-glow {
+  opacity: 0;
+  background: radial-gradient(
+    520px circle at var(--pointer-x, 50%) var(--pointer-y, 0%),
+    var(--app-pointer-glow),
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
+}
+
+/* Logotipo: "Montagem de blocos" em loop contínuo (1x — 520ms por segmento, stagger 70ms) */
+@keyframes brand-block-assemble {
+  0% {
+    opacity: 0;
+    transform: translate(var(--brand-shift-x, 0px), var(--brand-shift-y, 0px)) scale(0.92);
+  }
+  21.67% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--brand-shift-x, 0px), var(--brand-shift-y, 0px)) scale(0.92);
+  }
+}
+.brand-block {
+  animation: brand-block-assemble 2400ms cubic-bezier(0.16, 1, 0.3, 1) both infinite;
+  will-change: transform, opacity;
+}
+.brand-segment--accent {
+  transition: transform 180ms ease-out;
+}
+.brand-badge--animated:hover .brand-segment--accent {
+  transform: translate(var(--brand-hover-x, 0px), var(--brand-hover-y, 0px));
+}
+
 @keyframes pd-fade-up {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
@@ -553,6 +616,23 @@ samp {
     animation: none;
     transform: none;
     width: 100%;
+  }
+  .brand-block {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .brand-segment--accent {
+    transition: none;
+  }
+  .brand-badge--animated:hover .brand-segment--accent {
+    transform: none;
+  }
+  .pd-pointer-glow {
+    display: none;
+  }
+  .pd-fade-up {
+    animation: none;
   }
 }
 
