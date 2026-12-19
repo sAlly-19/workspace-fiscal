@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, X, Check } from 'lucide-react';
+import { X, Check } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { useWorkspaceStore } from '../stores/workspace.store';
 import { apiFetch } from '../lib/api';
 import { CURRENT_APP_VERSION, WHATS_NEW_VERSIONS, type AppVersion } from './whats-new/whatsNewData';
@@ -100,9 +101,7 @@ export function WhatsNewModal({ open, onClose }: WhatsNewModalProps) {
             }`}
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#047857] flex items-center justify-center text-white">
-                <Sparkles className="w-5 h-5" />
-              </div>
+              <BrandLogo size="md" withBadge />
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-semibold text-base tracking-tight">
