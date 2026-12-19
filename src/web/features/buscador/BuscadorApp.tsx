@@ -241,6 +241,12 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
       ? String(activeCompany.id)
       : null;
 
+  const sidebarCompanyId = depCompanies.length > 0
+    ? depCompanies.find((company) => company.id === headerSelectedCompanyId)?.numericId
+    : activeCompany?.id;
+  const sidebarCompany = companies.find((company) => company.id === sidebarCompanyId) ??
+    (activeCompany?.id === sidebarCompanyId ? activeCompany : null);
+
   const handleSelectGlobalCompany = (id: string | null) => {
     if (!id) return;
     const depCompany = depCompanies.find((company) => company.id === id);
@@ -645,6 +651,14 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
       ? settings?.nfse_environment || 'production'
       : settings?.sefaz_environment || 'production';
 
+  const handleSynchronize = () => {
+    if (workspaceMode === 'NFSE') {
+      nfseSyncTriggerRef.current?.();
+    } else {
+      handleConsultSefaz();
+    }
+  };
+
   const openSettings = (tab: SettingsTabType) => {
     setSettingsInitialTab(tab);
     setIsSettingsModalOpen(true);
@@ -672,24 +686,19 @@ export function BuscadorApp({ onBackToHome, onNavigateNfView, onNavigateDeprecia
           onOpenCertModal={() => setIsCertModalOpen(true)}
           onOpenHistory={() => openSettings('logs')}
           lastNsu={lastNsu}
-          onSynchronize={() => {
-            if (workspaceMode === 'NFSE') {
-              nfseSyncTriggerRef.current?.();
-            } else {
-              handleConsultSefaz();
-            }
-          }}
+          onSynchronize={handleSynchronize}
           isSynchronizing={workspaceMode === 'NFSE' ? isNfseSyncing : isSefazModalOpen}
         />
       )}
       sidebar={(
         <CompanySidebar
-          companies={companies}
-          activeCompany={activeCompany}
+          companies={sidebarCompany ? [sidebarCompany] : []}
+          activeCompany={sidebarCompany}
           companyCert={companyCert}
           certHealth={certHealth}
           activeFilter={activeFilter}
           onSelectCompany={handleSelectCompany}
+          onSynchronize={sidebarCompany?.id === activeCompany?.id ? handleSynchronize : undefined}
           onNewCompany={() => {
             setEditingCompany(null);
             setIsCompanyModalOpen(true);

@@ -9,6 +9,7 @@ export interface CompanySidebarProps {
   certHealth?: CertificateHealthResult | null;
   onSelectCompany: (id: number) => void;
   onNewCompany: () => void;
+  onSynchronize?: () => void;
   onEditCompany?: (company: Company) => void;
   onDeleteCompany?: (company: Company) => void;
   onFilterNFeOnly: (id: number) => void;
@@ -26,6 +27,7 @@ export const CompanySidebar: React.FC<CompanySidebarProps> = ({
   certHealth,
   onSelectCompany,
   onNewCompany,
+  onSynchronize,
   onEditCompany,
   onDeleteCompany,
   onFilterNFeOnly,
@@ -45,6 +47,7 @@ export const CompanySidebar: React.FC<CompanySidebarProps> = ({
         activeCompany={activeCompany}
         onSelectCompany={onSelectCompany}
         onNewCompany={onNewCompany}
+        onSynchronize={onSynchronize}
         onEditCompany={onEditCompany}
         onDeleteCompany={onDeleteCompany}
         onFilterNFeOnly={onFilterNFeOnly}

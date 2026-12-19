@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, FileStack, Plus, Pencil, Trash2 } from 'lucide-react';
+import { Building2, FileStack, RefreshCw, Plus, Pencil, Trash2 } from 'lucide-react';
 import { Company } from '@/core/buscador/domain/types';
 import { formatCNPJ } from '@/core/buscador/domain/cnpj';
 import { getUfAcronym } from '@/core/buscador/domain/uf';
@@ -9,6 +9,7 @@ export interface CompanyListProps {
   activeCompany: Company | null;
   onSelectCompany: (id: number) => void;
   onNewCompany: () => void;
+  onSynchronize?: () => void;
   onEditCompany?: (company: Company) => void;
   onDeleteCompany?: (company: Company) => void;
   onFilterNFeOnly: (id: number) => void;
@@ -23,6 +24,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
   activeCompany,
   onSelectCompany,
   onNewCompany,
+  onSynchronize,
   onEditCompany,
   onDeleteCompany,
   onFilterNFeOnly,
@@ -49,7 +51,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
 
     {companies.length === 0 && (
       <p className="rounded border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3 text-xs text-[var(--text-muted)]">
-        Cadastre uma empresa para começar.
+        Selecione uma empresa ativa no cabeçalho.
       </p>
     )}
 
@@ -118,7 +120,7 @@ export const CompanyList: React.FC<CompanyListProps> = ({
             </div>
 
             {isActive && (
-              <div className="mt-2.5 grid grid-cols-4 gap-1 border-t border-[var(--border-subtle)] pt-2 text-[10px]">
+              <div className="mt-2.5 grid grid-cols-5 gap-1 border-t border-[var(--border-subtle)] pt-2 text-[10px]">
                 <button
                   type="button"
                   onClick={() => onFilterNFeOnly(company.id)}
@@ -167,6 +169,16 @@ export const CompanyList: React.FC<CompanyListProps> = ({
                   }`}
                 >
                   <FileStack className="h-3 w-3" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onSynchronize}
+                  disabled={!onSynchronize}
+                  aria-label="Sincronizar documentos fiscais"
+                  title="Sincronizar documentos fiscais"
+                  className="flex items-center justify-center rounded border border-[var(--border-subtle)] bg-[var(--surface-panel)] text-[var(--primary)] hover:bg-[var(--surface-hover)] cursor-pointer disabled:opacity-40"
+                >
+                  <RefreshCw className="h-3 w-3" />
                 </button>
               </div>
             )}
