@@ -8,6 +8,6 @@
 - [x] 6. Impressão e PDF — documents.routes.ts, MainLayout.tsx e visualizadores fiscais. Reutilizar o renderizador do NF View e aplicar os temas à barra de impressão. Verificar navegação e layout impresso.
 - [x] 7. Atualizações — electron/main.ts e useAutoUpdate.ts. Primeira verificação após 10 s, recorrência de 30 min e descarte de timers.
 - [x] 8. Buscador NF — BuscadorApp.tsx e CompanySidebar.tsx. Mostrar só a empresa ativa com ações rápidas ou orientar a seleção.
-- [ ] Validar tipagem, testes e build. Remover plano e referências da árvore publicada após as correções.
+- [x] Tipagem, build e suíte completa validados: 666 testes passaram e 1 foi ignorado. A busca e a geração de PDF nos dois temas foram verificadas no Electron.
 
 IBS, CBS e IS confirmados no DANFE e na Auditoria Tributária. Tarefa 5 dispensada conforme solicitado.
