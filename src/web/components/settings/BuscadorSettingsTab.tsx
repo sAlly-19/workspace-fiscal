@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from '../Toast';
-import type { AppSettings, Company, CertificateInfo, SefazEnvironment } from '@/core/buscador/domain/types';
+import type { AppSettings, Company, CertificateInfo } from '@/core/buscador/domain/types';
 import {
-  SefazEnvironmentCard,
-  NfseEnvironmentCard,
   StorageFolderCard,
   CompaniesListCard,
   SefazRulesCard,
@@ -19,7 +17,6 @@ export function BuscadorSettingsTab({ isLight }: BuscadorSettingsTabProps) {
   const [activeCompany, setActiveCompany] = useState<Company | null>(null);
   const [activeCert, setActiveCert] = useState<CertificateInfo | null>(null);
   const [, setLoading] = useState(false);
-  const [saving, setSaving] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
@@ -49,27 +46,6 @@ export function BuscadorSettingsTab({ isLight }: BuscadorSettingsTabProps) {
     loadData();
   }, []);
 
-  const handleUpdateEnv = async (newEnv: SefazEnvironment) => {
-    if (!settings || settings.sefaz_environment === newEnv) return;
-    setSaving(true);
-    try {
-      const updated = await window.fiscalApi?.settings.update({
-        sefaz_environment: newEnv,
-      });
-      if (updated) {
-        setSettings(updated);
-        toast.success(
-          'Ambiente SEFAZ atualizado',
-          `Alterado para ${newEnv === 'production' ? 'Produção' : 'Homologação'}.`
-        );
-      }
-    } catch (err: any) {
-      toast.error('Erro ao atualizar ambiente', err.message);
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const handleSelectFolder = async () => {
     try {
       const selected = await window.fiscalApi?.settings.selectFolder(
@@ -89,47 +65,10 @@ export function BuscadorSettingsTab({ isLight }: BuscadorSettingsTabProps) {
     }
   };
 
-  const handleUpdateNfseEnv = async (newEnv: 'homologation' | 'production') => {
-    if (!settings || settings.nfse_environment === newEnv) return;
-    setSaving(true);
-    try {
-      const updated = await window.fiscalApi?.settings.update({
-        nfse_environment: newEnv,
-      });
-      if (updated) {
-        setSettings(updated);
-        toast.success(
-          'Ambiente NFS-e Nacional atualizado',
-          `Alterado para ${newEnv === 'production' ? 'Produção' : 'Produção Restrita (Testes)'}.`
-        );
-      }
-    } catch (err: any) {
-      toast.error('Erro ao atualizar ambiente NFS-e', err.message);
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const env = settings?.sefaz_environment || 'production';
-  const nfseEnv = settings?.nfse_environment || 'production';
   const defaultFolder = settings?.default_storage_path || '';
 
   return (
     <div className="space-y-6 select-none">
-      <SefazEnvironmentCard
-        env={env}
-        saving={saving}
-        onUpdateEnv={handleUpdateEnv}
-        isLight={isLight}
-      />
-
-      <NfseEnvironmentCard
-        nfseEnv={nfseEnv}
-        saving={saving}
-        onUpdateNfseEnv={handleUpdateNfseEnv}
-        isLight={isLight}
-      />
-
       <StorageFolderCard
         defaultFolder={defaultFolder}
         onSelectFolder={handleSelectFolder}
