@@ -27,8 +27,9 @@ import { rawClient } from '../db';
  * `server.ts` (web/dev) e `electron/main.ts` (desktop).
  * Helmet + rate limit + error handler seguro são aplicados aqui.
  */
-export function createApp(): express.Express {
+export function createApp(printStylesheet?: string): express.Express {
   const app = express();
+  app.locals.printStylesheet = printStylesheet;
 
   // Helmet: substitui o middleware manual e adiciona defaults sensatos.
   // Em Electron desktop, CSP rígida quebraria o Vite HMR; usamos defaults

@@ -2,7 +2,9 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import http from 'http';
 import { createApp } from '../app';
 import { setApiToken } from '../middleware/localAuth';
-import { initDatabase } from '../../db';
+import { db, initDatabase } from '../../db';
+import { documents } from '../../db/schema';
+import { eq } from 'drizzle-orm';
 import { folderWatcherService } from '../services/folder-watcher.service';
 
 describe('Batch Print Routes & Authentication', () => {
@@ -72,6 +74,24 @@ describe('Batch Print Routes & Authentication', () => {
     expect(printRes.status).toBe(404);
     const text = await printRes.text();
     expect(text).toContain('Nenhum documento fiscal encontrado');
+  });
+
+  it('renderiza o mesmo papel fiscal do visualizador e escapa os dados do documento', async () => {
+    const id = crypto.randomUUID();
+    const issuerName = '<em>Empresa Demonstrativa</em>';
+    await db.insert(documents).values({ id, type: 'NFE', status: 'VALID', rawXmlPath: '', issuerName });
+    try {
+      const query = new URLSearchParams({ ids: id, theme: 'light', token: SECRET });
+      const response = await fetch(`${baseUrl}/api/documents/batch-print?${query}`);
+      expect(response.status).toBe(200);
+      const html = await response.text();
+      expect(html).toContain('theme-light fiscal-print');
+      expect(html).toContain('danfe-selectable');
+      expect(html).toContain('&lt;em&gt;Empresa Demonstrativa&lt;/em&gt;');
+      expect(html).not.toContain(issuerName);
+    } finally {
+      await db.delete(documents).where(eq(documents.id, id));
+    }
   });
 });
 

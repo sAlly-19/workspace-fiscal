@@ -406,21 +406,22 @@ export function MainLayout({
   // Batch Print handler
   const handleBatchPrint = async (docIdsToPrint?: string[]) => {
     const rawIds = docIdsToPrint && docIdsToPrint.length > 0 ? docIdsToPrint : selectedDocIds;
-    const targetIds =
-      rawIds && rawIds.length > 0
-        ? rawIds
-        : filteredDocuments.length > 0
-        ? filteredDocuments.map((d) => d.id)
-        : null;
+    const visibleIds = new Set(filteredDocuments.map((doc) => doc.id));
+    const targetIds = rawIds.length > 0 ? rawIds.filter((id) => visibleIds.has(id)) : [...visibleIds];
+    if (targetIds.length === 0) {
+      toast.error('Nenhum documento disponível para impressão');
+      return;
+    }
 
     // Em Electron usa base URL e token dinâmicos
     const { getApiBaseUrl, getApiToken, apiFetch } = await import('../lib/api');
     const base = await getApiBaseUrl();
     const token = await getApiToken();
-    const tokenParam = token ? `&token=${encodeURIComponent(token)}` : '';
+    const params = new URLSearchParams({ autoprint: 'true', theme: currentTheme });
+    if (token) params.set('token', token);
 
     // Se temos mais de 15 documentos específicos, cria ticket de sessão para URL curta e limpa no navegador
-    if (targetIds && targetIds.length > 15) {
+    if (targetIds.length > 15) {
       try {
         const sessionRes = await apiFetch('/api/documents/batch-print-session', {
           method: 'POST',
@@ -429,7 +430,8 @@ export function MainLayout({
         });
         if (sessionRes.ok) {
           const { ticket } = await sessionRes.json();
-          window.open(`${base}/api/documents/batch-print?ticket=${ticket}&autoprint=true${tokenParam}`, '_blank');
+          params.set('ticket', ticket);
+          window.open(`${base}/api/documents/batch-print?${params}`, '_blank');
           return;
         }
       } catch (err) {
@@ -437,13 +439,8 @@ export function MainLayout({
       }
     }
 
-    const buildUrl = (qs: string) => `${base}/api/documents/batch-print?${qs}${tokenParam}`;
-
-    if (targetIds && targetIds.length > 0) {
-      window.open(buildUrl(`ids=${targetIds.join(',')}&autoprint=true`), '_blank');
-    } else {
-      window.open(buildUrl(`batchId=${selectedFolderId || 'all'}&autoprint=true`), '_blank');
-    }
+    params.set('ids', targetIds.join(','));
+    window.open(`${base}/api/documents/batch-print?${params}`, '_blank');
   };
 
   // Upload handlers

@@ -34,7 +34,7 @@ export const DANFE_BATCH_CLIENT_SCRIPT = `
 
       function zoomFit() {
         const available = window.innerWidth - 40;
-        const base = 860;
+        const base = container ? container.offsetWidth : 860;
         if (available > 0) {
           const calculated = Math.round((available / base) * 100);
           updateZoom(calculated);
@@ -73,7 +73,9 @@ export const DANFE_BATCH_CLIENT_SCRIPT = `
 
       // Auto trigger print prompt if requested via query param
       if (new URLSearchParams(window.location.search).get('autoprint') === 'true') {
-        setTimeout(function() { window.print(); }, 350);
+        window.addEventListener('load', function() {
+          document.fonts.ready.then(function() { window.print(); });
+        }, { once: true });
       }
     })();
 `;

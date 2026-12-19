@@ -7,6 +7,7 @@ import { promises as fs } from 'fs';
 
 import { initDatabase } from '../src/db';
 import { createApp } from '../src/api/app';
+import { resolvePrintStylesheet } from '../src/api/services/document-print.service';
 import { setApiToken } from '../src/api/middleware/localAuth';
 import { backupService } from '../src/api/services/backup.service';
 import { updateService } from '../src/api/services/update.service';
@@ -50,7 +51,8 @@ async function createExpressServerInstance(): Promise<{ server: any; port: numbe
   localApiToken = crypto.randomBytes(32).toString('hex');
   setApiToken(localApiToken);
 
-  const expressApp = createApp();
+  const distPath = path.join(__dirname, '..', 'dist');
+  const expressApp = createApp(resolvePrintStylesheet(distPath, isDev));
   const PORT = 0;
 
   if (isDev) {
@@ -60,7 +62,6 @@ async function createExpressServerInstance(): Promise<{ server: any; port: numbe
     });
     expressApp.use(vite.middlewares);
   } else {
-    const distPath = path.join(__dirname, '..', 'dist');
     expressApp.use(express.static(distPath));
     expressApp.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

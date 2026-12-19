@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import { documentsRepository } from '../repositories/documents.repository';
 import { storageService } from '../services/storage.service';
 import { enrichDocumentFromXml } from '../services/document-enricher.service';
-import { generateDanfeBatchHtml } from '../../core/danfe';
+import { renderDocumentPrint } from '../services/document-print.service';
 import { validateBulkDeleteDocuments, validateBulkMoveDocuments } from '../validators';
 
 const router = Router();
@@ -134,7 +134,7 @@ router.get('/batch-print', async (req, res) => {
     if (!docsList || docsList.length === 0) {
       return res.status(404).send('Nenhum documento fiscal encontrado para o lote especificado.');
     }
-    const html = generateDanfeBatchHtml(docsList);
+    const html = await renderDocumentPrint(docsList, req.query.theme, req.app.locals.printStylesheet);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
   } catch (error) {
@@ -149,7 +149,7 @@ router.post('/batch-print', async (req, res) => {
     if (!docsList || docsList.length === 0) {
       return res.status(404).json({ error: 'Nenhum documento fiscal encontrado para o lote.' });
     }
-    const html = generateDanfeBatchHtml(docsList);
+    const html = await renderDocumentPrint(docsList, req.body?.theme, req.app.locals.printStylesheet);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
   } catch (error) {
@@ -232,7 +232,7 @@ router.get('/:id/print', async (req, res) => {
       return res.status(404).send('Documento não encontrado.');
     }
 
-    const html = generateDanfeBatchHtml([doc]);
+    const html = await renderDocumentPrint([doc], req.query.theme, req.app.locals.printStylesheet);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
   } catch (error) {
