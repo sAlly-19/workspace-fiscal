@@ -43,7 +43,6 @@ export interface UpdaterState {
   isDev: boolean;
 }
 
-const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 horas (verificação diária)
 const LAST_CHECK_KEY = 'workspace_fiscal_last_update_check';
 
 export function useAutoUpdate() {
@@ -170,19 +169,19 @@ export function useAutoUpdate() {
     setIsOpen(false);
   }, []);
 
-  // Verificação diária automática ao iniciar a aplicação
+  // No desktop, o processo principal mantém uma única agenda.
   useEffect(() => {
-    const now = Date.now();
-    const shouldCheck = !lastCheck || now - lastCheck >= CHECK_INTERVAL_MS;
-
-    if (shouldCheck) {
-      const timer = setTimeout(() => {
-        checkNow(false);
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [lastCheck, checkNow]);
-
+    if (window.api?.updater) return;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const startup = setTimeout(() => {
+      void checkNow();
+      interval = setInterval(() => void checkNow(), 30 * 60 * 1000);
+    }, 10_000);
+    return () => {
+      clearTimeout(startup);
+      if (interval !== undefined) clearInterval(interval);
+    };
+  }, [checkNow]);
   return {
     isOpen,
     updaterState,

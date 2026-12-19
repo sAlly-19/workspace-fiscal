@@ -512,18 +512,20 @@ app.whenReady().then(async () => {
     console.error('[backup] startup check failed:', err)
   );
 
-  // Verificação diária de atualizações via GitHub Releases (a cada 24h)
-  const checkDailyUpdate = () => {
-    appUpdater.checkForUpdates().catch(() => {});
-    updateService.checkLatestRelease().then((result) => {
-      if (result.hasUpdate && mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.webContents.send('app:updateAvailable', result);
-      }
-    }).catch(() => {});
+  const checkUpdates = () => {
+    const { status } = appUpdater.getState();
+    if (status === 'checking' || status === 'downloading' || status === 'downloaded') return;
+    void appUpdater.checkForUpdates();
   };
-  setTimeout(checkDailyUpdate, 15000);
-  setInterval(checkDailyUpdate, 24 * 60 * 60 * 1000);
-
+  let updateInterval: ReturnType<typeof setInterval> | undefined;
+  const firstUpdateCheck = setTimeout(() => {
+    checkUpdates();
+    updateInterval = setInterval(checkUpdates, 30 * 60 * 1000);
+  }, 10_000);
+  app.once('before-quit', () => {
+    clearTimeout(firstUpdateCheck);
+    if (updateInterval !== undefined) clearInterval(updateInterval);
+  });
   app.on('activate', async () => {
     if (BrowserWindow.getAllWindows().length === 0) {
       await createWindow(apiBaseUrl);

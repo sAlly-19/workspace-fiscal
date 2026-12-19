@@ -6,7 +6,7 @@
 - [ ] 4. Empresas e pastas — schema, migração, rotas de pastas, store, MainLayout e árvore do NF View. Persistir o vínculo da raiz e a decisão de ignorar. Filtrar pela empresa ativa, oferecer transferência da árvore e detectar similaridade na entrada do módulo. Validar pastas legadas e a troca de empresa.
 - [x] 5. IBS/CBS/IS — DanfeTaxTotals.tsx e DadosTaxesSection.tsx. Confirmar presença no visualizador e na auditoria para dispensar a implementação.
 - [ ] 6. Impressão e PDF — documents.routes.ts, MainLayout.tsx e visualizadores fiscais. Reutilizar o renderizador do NF View e aplicar os temas à barra de impressão. Verificar navegação e layout impresso.
-- [ ] 7. Atualizações — electron/main.ts e useAutoUpdate.ts. Primeira verificação após 10 s, recorrência de 30 min e descarte de timers.
+- [x] 7. Atualizações — electron/main.ts e useAutoUpdate.ts. Primeira verificação após 10 s, recorrência de 30 min e descarte de timers.
 - [ ] 8. Buscador NF — BuscadorApp.tsx e CompanySidebar.tsx. Mostrar só a empresa ativa com ações rápidas ou orientar a seleção.
 - [ ] Validar tipagem, testes e build. Remover plano e referências da árvore publicada após as correções.
 
