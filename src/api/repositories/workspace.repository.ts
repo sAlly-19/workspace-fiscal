@@ -1,7 +1,7 @@
 import path from 'path';
 import { db } from '../../db';
-import { folders, batches, documents, documentItems, documentTaxes, importJobs, folderWatchFiles } from '../../db/schema';
-import { eq, inArray, or, sql } from 'drizzle-orm';
+import { companies, folders, batches, documents, documentItems, documentTaxes, importJobs, folderWatchFiles } from '../../db/schema';
+import { and, eq, exists, inArray, isNull, or, sql } from 'drizzle-orm';
 
 export interface ExistingDocumentIdentifiers {
   accessKeys: Set<string>;
@@ -13,6 +13,8 @@ export interface FolderNode {
   id: string;
   name: string;
   parentId: string | null;
+  companyId?: string | null;
+  linkSuggestionIgnored?: boolean;
   createdAt: Date;
   updatedAt: Date;
   children: FolderNode[];
@@ -23,6 +25,18 @@ export interface FolderNode {
 }
 
 export class WorkspaceRepository {
+  async updateRootFolderLink(id: string, companyId: string | null) {
+    const root = and(eq(folders.id, id), isNull(folders.parentId));
+    const eligible = companyId
+      ? exists(db.select({ id: companies.id }).from(companies).where(eq(companies.id, companyId)))
+      : isNull(folders.companyId);
+    const [updated] = await db.update(folders)
+      .set({ companyId, linkSuggestionIgnored: companyId === null, updatedAt: new Date() })
+      .where(and(root, eligible))
+      .returning();
+    return updated;
+  }
+
   // Create a new folder at root (parentId = null) or as a subfolder
   async createFolder(
     id: string,
@@ -270,6 +284,8 @@ export class WorkspaceRepository {
         id: f.id,
         name: f.name,
         parentId: f.parentId,
+        companyId: f.companyId,
+        linkSuggestionIgnored: Boolean(f.linkSuggestionIgnored),
         createdAt: f.createdAt,
         updatedAt: f.updatedAt,
         children: [],

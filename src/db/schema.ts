@@ -62,6 +62,8 @@ export const folders = sqliteTable('folders', {
   id: text('id').primaryKey(), // UUID
   name: text('name').notNull(),
   parentId: text('parent_id'), // Self-referencing UUID for hierarchy
+  companyId: text('company_id').references(() => companies.id, { onDelete: 'set null' }),
+  linkSuggestionIgnored: integer('link_suggestion_ignored', { mode: 'boolean' }).default(false),
   watchPath: text('watch_path'),
   watchRecursive: integer('watch_recursive', { mode: 'boolean' }).default(false),
   watchMode: text('watch_mode').$type<'off' | 'prompt'>().default('off'),

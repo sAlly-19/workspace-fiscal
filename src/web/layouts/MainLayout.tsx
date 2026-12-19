@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useWorkspaceStore } from '../stores/workspace.store';
+import { useWorkspaceStore, type FolderNode } from '../stores/workspace.store';
 import { getFolderAndDescendantIds } from '../stores/workspace/workspace.utils';
 import { DocumentPreview } from '../features/documents/DocumentPreview';
+import { FolderCompanyWorkflow, suggestFolderCompanies, type FolderCompanySuggestion } from '../features/workspace/FolderCompanyWorkflow';
 import { WorkspaceTree } from '../features/workspace/WorkspaceTree';
 import { TitleBar } from '../components/TitleBar';
 import { ToastHost, toast } from '../components/Toast';
@@ -41,6 +42,7 @@ export function MainLayout({
     selectedDocumentId,
     selectedFolderId,
     selectedFolderName,
+    selectFolder,
     selectedDocIds,
     toggleDocSelection,
     selectAllDocs,
@@ -70,7 +72,6 @@ export function MainLayout({
   const selectDepCompany = useDepreciationStore((s) => s.selectCompany);
 
   useEffect(() => {
-    void Promise.resolve(fetchDepCompanies()).catch(() => {});
     const handleCompaniesUpdated = () => {
       void Promise.resolve(fetchDepCompanies()).catch(() => {});
     };
@@ -83,12 +84,34 @@ export function MainLayout({
   const handleSelectGlobalCompany = useCallback(
     (companyId: string | null) => {
       selectDepCompany(companyId);
+      clearDocSelection();
       if (!companyId) return;
       const company = useDepreciationStore.getState().companies.find((c) => c.id === companyId);
       syncBuscadorActiveFromGlobalCompany(company);
     },
-    [selectDepCompany]
+    [selectDepCompany, clearDocSelection]
   );
+
+  const [folderSuggestions, setFolderSuggestions] = useState<FolderCompanySuggestion[]>([]);
+  const [transferFolder, setTransferFolder] = useState<FolderNode | null>(null);
+  const visibleFolders = useMemo(
+    () => folders.filter((folder) => !depSelectedCompanyId || !folder.companyId || folder.companyId === depSelectedCompanyId),
+    [folders, depSelectedCompanyId]
+  );
+  const visibleFolderIds = useMemo(() => {
+    const ids = new Set<string>();
+    const visit = (nodes: FolderNode[]) => nodes.forEach((folder) => {
+      ids.add(folder.id);
+      visit(folder.children);
+    });
+    visit(visibleFolders);
+    return ids;
+  }, [visibleFolders]);
+
+  useEffect(() => {
+    if (folders.length === 0 || !selectedFolderId || selectedFolderId === 'all') return;
+    if (!visibleFolderIds.has(selectedFolderId)) selectFolder(null, 'Todos os Documentos');
+  }, [folders.length, selectedFolderId, visibleFolderIds, selectFolder]);
 
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [docDetails, setDocDetails] = useState<any>(null);
@@ -171,13 +194,18 @@ export function MainLayout({
 
   useEffect(() => {
     let cancelled = false;
-    Promise.allSettled([fetchWorkspace(), fetchDocuments()]).finally(() => {
-      if (!cancelled) setIsInitialLoading(false);
+    Promise.allSettled([fetchWorkspace(), fetchDocuments(), fetchDepCompanies()]).then(() => {
+      if (cancelled) return;
+      setFolderSuggestions(suggestFolderCompanies(
+        useWorkspaceStore.getState().folders,
+        useDepreciationStore.getState().companies
+      ));
+      setIsInitialLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, [fetchWorkspace, fetchDocuments]);
+  }, [fetchWorkspace, fetchDocuments, fetchDepCompanies]);
 
   const selectedDepCompany = useMemo(
     () => depCompanies.find((c) => c.id === depSelectedCompanyId) || null,
@@ -293,6 +321,7 @@ export function MainLayout({
   const { filteredDocuments, hiddenUnidentifiedCount } = useMemo(() => {
     let hiddenCount = 0;
     const filtered = documents.filter((doc) => {
+      if (depSelectedCompanyId && doc.batchId && !visibleFolderIds.has(doc.batchId)) return false;
       const isUnidentified = isUnidentifiedDocument(doc);
       if (settings.hideUnidentifiedDocs && isUnidentified) {
         hiddenCount++;
@@ -359,7 +388,17 @@ export function MainLayout({
     });
 
     return { filteredDocuments: filtered, hiddenUnidentifiedCount: hiddenCount };
-  }, [documents, settings.hideUnidentifiedDocs, searchQuery, searchType, allowedFolderIds]);
+  }, [documents, settings.hideUnidentifiedDocs, searchQuery, searchType, allowedFolderIds, depSelectedCompanyId, visibleFolderIds]);
+
+  useEffect(() => {
+    if (!depSelectedCompanyId || isInitialLoading || !selectedDocumentId) return;
+    const selected = documents.find((doc) => doc.id === selectedDocumentId);
+    if (!selected?.batchId || visibleFolderIds.has(selected.batchId)) return;
+    clearDocSelection();
+    if (filteredDocuments[0]) selectDocument(filteredDocuments[0].id);
+    else useWorkspaceStore.setState({ selectedDocumentId: null });
+  }, [depSelectedCompanyId, isInitialLoading, selectedDocumentId, documents, visibleFolderIds,
+    filteredDocuments, clearDocSelection, selectDocument]);
 
   const allFilteredSelected =
     filteredDocuments.length > 0 && filteredDocuments.every((d) => selectedDocIds.includes(d.id));
@@ -998,7 +1037,7 @@ export function MainLayout({
         isBulkMoveOpen={isBulkMoveOpen}
         selectedDocIds={selectedDocIds}
         currentTheme={currentTheme}
-        folders={folders}
+        folders={visibleFolders}
         onMoveToFolder={handleMoveToFolder}
         onCloseFolderPicker={() => {
           setMovingDocId(null);
@@ -1049,6 +1088,9 @@ export function MainLayout({
         onSelectCompany={handleSelectGlobalCompany}
       />
 
+      <FolderCompanyWorkflow folders={folders} companies={depCompanies} suggestions={folderSuggestions}
+        transferFolder={transferFolder} onTransfer={setTransferFolder} isLight={currentTheme === 'light'} />
+
       {/* Main 3-Column Body (Workspace Tree | Documents List | DANFE Preview) */}
       {isInitialLoading ? (
         <ModuleSplashScreen module="nfview" />
@@ -1060,7 +1102,7 @@ export function MainLayout({
             style={{ width: `${treeWidth}px` }}
             className="h-full flex flex-col shrink-0 print:hidden overflow-hidden border-r border-[var(--border-app)] bg-[var(--bg-panel-left)]"
           >
-            <WorkspaceTree onImportToFolder={handleImportToSpecificFolder} />
+            <WorkspaceTree visibleFolders={visibleFolders} onTransferFolder={setTransferFolder} onImportToFolder={handleImportToSpecificFolder} />
           </aside>
         )}
 
@@ -1127,7 +1169,7 @@ export function MainLayout({
         <main
           className="flex-1 flex flex-col overflow-hidden select-text print:overflow-visible print:bg-white bg-[var(--preview-canvas-bg)] pd-grid-bg"
         >
-          {docDetails ? (
+          {docDetails && (!depSelectedCompanyId || !docDetails.batchId || visibleFolderIds.has(docDetails.batchId)) ? (
             <DocumentPreview
               docDetails={docDetails}
               onDepreciate={(docId) => setDepreciatingDocId(docId)}

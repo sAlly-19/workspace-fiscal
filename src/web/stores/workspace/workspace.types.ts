@@ -2,6 +2,8 @@ export interface FolderNode {
   id: string;
   name: string;
   parentId: string | null;
+  companyId?: string | null;
+  linkSuggestionIgnored?: boolean;
   createdAt: string;
   updatedAt: string;
   children: FolderNode[];

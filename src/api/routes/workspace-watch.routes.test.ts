@@ -2,7 +2,9 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import http from 'http';
 import { createApp } from '../app';
 import { setApiToken } from '../middleware/localAuth';
-import { initDatabase } from '../../db';
+import { db, initDatabase } from '../../db';
+import { companies } from '../../db/schema';
+import { eq } from 'drizzle-orm';
 import { folderWatcherService } from '../services/folder-watcher.service';
 
 describe('Workspace Watch Routes & SSE Integration', () => {
@@ -35,6 +37,39 @@ describe('Workspace Watch Routes & SSE Integration', () => {
   const headers = () => ({
     'Content-Type': 'application/json',
     'x-workspace-token': token,
+  });
+
+  it('persiste a decisão de ignorar e transfere uma árvore sem alterar suas subpastas', async () => {
+    const companyId = crypto.randomUUID();
+    await db.insert(companies).values({ id: companyId, name: 'Empresa de teste' });
+    const createFolder = async (name: string, parentId?: string) => {
+      const response = await fetch(`${baseUrl}/api/workspace/folders`, {
+        method: 'POST', headers: headers(), body: JSON.stringify({ name, parentId }),
+      });
+      expect(response.status).toBe(201);
+      return response.json();
+    };
+    const root = await createFolder('Pasta de teste do vínculo');
+    const change = (id: string, destination: string | null) =>
+      fetch(`${baseUrl}/api/workspace/folders/${id}/company-link`, {
+        method: 'PATCH', headers: headers(), body: JSON.stringify({ companyId: destination }),
+      });
+    try {
+      const child = await createFolder('Subpasta de teste', root.id);
+      expect((await change(child.id, companyId)).status).toBe(404);
+      expect((await change(root.id, 'empresa-inexistente')).status).toBe(404);
+      expect(await (await change(root.id, null)).json()).toMatchObject({ linkSuggestionIgnored: true });
+      expect(await (await change(root.id, companyId)).json()).toMatchObject({ companyId, linkSuggestionIgnored: false });
+      const response = await fetch(`${baseUrl}/api/workspace`, { headers: headers() });
+      expect(await response.json()).toContainEqual(expect.objectContaining({
+        id: root.id,
+        companyId,
+        children: [expect.objectContaining({ id: child.id, parentId: root.id })],
+      }));
+    } finally {
+      await fetch(`${baseUrl}/api/workspace/folders/${root.id}`, { method: 'DELETE', headers: headers() });
+      await db.delete(companies).where(eq(companies.id, companyId));
+    }
   });
 
   it('creates a watched folder and returns watch configuration in hierarchy', async () => {

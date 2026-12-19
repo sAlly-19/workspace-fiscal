@@ -9,13 +9,15 @@ import {
 } from './tree';
 
 export interface WorkspaceTreeProps {
+  visibleFolders?: FolderNode[];
+  onTransferFolder?: (folder: FolderNode) => void;
   onImportToFolder?: (folderId: string | null) => void;
   onSelectFolder?: (folderId: string | null, name: string) => void;
 }
 
-export function WorkspaceTree({ onImportToFolder, onSelectFolder }: WorkspaceTreeProps) {
+export function WorkspaceTree({ onImportToFolder, onSelectFolder, visibleFolders, onTransferFolder }: WorkspaceTreeProps) {
   const {
-    folders,
+    folders: allFolders,
     selectedFolderId,
     expandedFolderIds,
     selectFolder,
@@ -29,6 +31,7 @@ export function WorkspaceTree({ onImportToFolder, onSelectFolder }: WorkspaceTre
   } = useWorkspaceStore();
 
   const currentTheme = settings.theme || 'dark';
+  const folders = visibleFolders ?? allFolders;
 
   const [creatingParentId, setCreatingParentId] = useState<string | null | undefined>(undefined);
   const [newFolderName, setNewFolderName] = useState('');
@@ -257,6 +260,7 @@ export function WorkspaceTree({ onImportToFolder, onSelectFolder }: WorkspaceTre
             onDrop={handleDrop}
             onImportToFolder={onImportToFolder}
             onConfigureWatch={(folder) => setFolderToConfigureWatch(folder)}
+            onTransferFolder={onTransferFolder}
           />
         ))}
       </div>

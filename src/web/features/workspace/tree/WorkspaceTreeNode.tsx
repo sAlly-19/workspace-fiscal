@@ -47,6 +47,7 @@ export interface WorkspaceTreeNodeProps {
   onDrop: (e: React.DragEvent, folderId: string | null) => void;
   onImportToFolder?: (folderId: string | null) => void;
   onConfigureWatch?: (folder: FolderNode) => void;
+  onTransferFolder?: (folder: FolderNode) => void;
 }
 
 export const WorkspaceTreeNode = React.memo(function WorkspaceTreeNode({
@@ -80,6 +81,7 @@ export const WorkspaceTreeNode = React.memo(function WorkspaceTreeNode({
   onDrop,
   onImportToFolder,
   onConfigureWatch,
+  onTransferFolder,
 }: WorkspaceTreeNodeProps) {
   const syncProgress = useWorkspaceStore((s) => s.folderSyncProgress[node.id]);
   const isSyncing = Boolean(syncProgress?.isSyncing);
@@ -91,6 +93,7 @@ export const WorkspaceTreeNode = React.memo(function WorkspaceTreeNode({
   const isEditing = editingFolderId === node.id;
   const isCreatingHere = creatingParentId === node.id;
   const isDragTarget = dragOverFolderId === node.id;
+  const [showLinkPopover, setShowLinkPopover] = React.useState(false);
 
   const menuItemClass = `w-full px-3 py-1.5 text-left flex items-center gap-2 transition-colors cursor-pointer ${
     isLight
@@ -181,6 +184,24 @@ export const WorkspaceTreeNode = React.memo(function WorkspaceTreeNode({
               <span className="truncate flex-1 tracking-tight" title={node.name}>
                 {node.name}
               </span>
+              {depth === 0 && !node.companyId && onTransferFolder && (
+                <div className="group/link relative shrink-0" onClick={(event) => event.stopPropagation()}
+                  onMouseLeave={() => setShowLinkPopover(false)} onKeyDown={(event) => {
+                    if (event.key === 'Escape') setShowLinkPopover(false);
+                  }}>
+                  <button type="button" aria-label={`Pasta sem vínculo: ${node.name}`} aria-expanded={showLinkPopover}
+                    className="grid h-4 w-4 cursor-pointer place-items-center rounded-full border border-amber-500/60 text-[10px] font-bold text-amber-700 dark:text-amber-400"
+                    onClick={() => setShowLinkPopover((open) => !open)}>!</button>
+                  <div className={`absolute right-0 top-full z-40 w-36 rounded-lg border border-[var(--border-app)] bg-[var(--bg-card)] p-2 text-[11px] leading-normal text-[var(--text-secondary)] shadow-lg ${showLinkPopover ? 'block' : 'hidden group-hover/link:block'}`}>
+                    <p>Pasta sem empresa vinculada.</p>
+                    <button type="button" className="mt-1 cursor-pointer font-semibold text-[var(--primary)] hover:underline"
+                      onClick={() => {
+                        setShowLinkPopover(false);
+                        onTransferFolder(node);
+                      }}>Vincular pasta</button>
+                  </div>
+                </div>
+              )}
               {node.watchMode && node.watchMode !== 'off' && !isSyncing ? (
                 <span
                   data-testid={`watch-indicator-${node.id}`}
@@ -287,8 +308,18 @@ export const WorkspaceTreeNode = React.memo(function WorkspaceTreeNode({
                       Configurar monitoramento...
                     </button>
                     <div className={`border-t my-1 ${isLight ? 'border-[#e4e4e7]' : 'border-[#27272a]'}`} />
-                    <button
-                      onClick={(e) => onRequestDelete(node, e)}
+                      {depth === 0 && onTransferFolder && (
+                        <button type="button" className={menuItemClass}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onCloseMenu();
+                            onTransferFolder(node);
+                          }}>
+                          Transferir pasta para outra empresa…
+                        </button>
+                      )}
+                      <button
+                        onClick={(e) => onRequestDelete(node, e)}
                       className="w-full px-3 py-1.5 text-left hover:bg-red-500/10 text-red-500 dark:text-red-400 flex items-center gap-2 transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

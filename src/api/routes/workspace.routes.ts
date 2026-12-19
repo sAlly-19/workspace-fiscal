@@ -70,6 +70,23 @@ router.patch('/folders/:id', async (req, res) => {
   }
 });
 
+router.patch('/folders/:id/company-link', async (req, res) => {
+  const companyId = req.body?.companyId;
+  if (companyId !== null && (typeof companyId !== 'string' || !companyId.trim())) {
+    return res.status(400).json({ error: 'Selecione uma empresa válida.' });
+  }
+  try {
+    const folder = await workspaceRepository.updateRootFolderLink(req.params.id, companyId);
+    if (!folder) {
+      return res.status(404).json({ error: 'Pasta principal ou empresa indisponível.' });
+    }
+    res.json(folder);
+  } catch (error) {
+    console.error('[WorkspaceRoute] Error updating folder company link:', error);
+    res.status(500).json({ error: 'Erro ao salvar o vínculo da pasta.' });
+  }
+});
+
 // Delete a folder and its children
 router.delete('/folders/:id', async (req, res) => {
   try {

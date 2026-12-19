@@ -13,13 +13,14 @@ const BRAZILIAN_UFS = [
 export interface CompanyModalProps {
   isLight: boolean;
   editing: any;
+  initialName?: string;
   onClose: () => void;
   onSave: (data: any) => Promise<void> | void;
 }
 
-export function CompanyModal({ isLight, editing, onClose, onSave }: CompanyModalProps) {
+export function CompanyModal({ isLight, editing, initialName = '', onClose, onSave }: CompanyModalProps) {
   const [form, setForm] = useState({
-    name: editing?.name || '',
+    name: editing?.name || initialName,
     document: editing?.document || editing?.cnpj ? formatCNPJ(editing.document || editing.cnpj) : '',
     state: editing?.state || editing?.uf || '',
     city: editing?.city || '',

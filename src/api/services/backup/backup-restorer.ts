@@ -102,6 +102,7 @@ export async function restoreBackup(
 
     // Inicia transação atômica no SQLite
     await rawClient.execute('BEGIN IMMEDIATE TRANSACTION;');
+    const folderLinks: Array<{ folderId: string; companyId: string }> = [];
 
     // RESTAURAÇÃO: DEPRECIAÇÃO
     if (modules.includes('DEPRECIATION')) {
@@ -235,10 +236,14 @@ export async function restoreBackup(
         const rootFolders = nfData.folders.filter((f: any) => !f.parentId);
         const subFolders = nfData.folders.filter((f: any) => !!f.parentId);
         for (const f of [...rootFolders, ...subFolders]) {
+          if (!f.parentId && typeof f.companyId === 'string') {
+            folderLinks.push({ folderId: f.id, companyId: f.companyId });
+          }
           await db.insert(folders).values({
             id: f.id,
             name: f.name,
             parentId: f.parentId || null,
+            linkSuggestionIgnored: !f.parentId && f.linkSuggestionIgnored === true,
             createdAt: new Date(f.createdAt || Date.now()),
             updatedAt: new Date(f.updatedAt || Date.now()),
           });
@@ -535,6 +540,15 @@ export async function restoreBackup(
             sql: 'INSERT OR REPLACE INTO "app_settings" (key, value, updated_at) VALUES (?, ?, datetime(\'now\', \'localtime\'));',
             args: [s.key, s.value],
           });
+        }
+      }
+    }
+
+    if (folderLinks.length > 0) {
+      const availableCompanies = new Set((await db.select({ id: companies.id }).from(companies)).map((company) => company.id));
+      for (const { folderId, companyId } of folderLinks) {
+        if (availableCompanies.has(companyId)) {
+          await db.update(folders).set({ companyId }).where(eq(folders.id, folderId));
         }
       }
     }

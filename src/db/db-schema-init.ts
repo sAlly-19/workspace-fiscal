@@ -67,6 +67,8 @@ export async function initSchemaAndMigrations(rawClient: Client): Promise<void> 
       "id" TEXT PRIMARY KEY NOT NULL,
       "name" TEXT NOT NULL,
       "parent_id" TEXT,
+      "company_id" TEXT REFERENCES "companies"("id") ON DELETE SET NULL,
+      "link_suggestion_ignored" INTEGER DEFAULT 0,
       "watch_path" TEXT,
       "watch_recursive" INTEGER DEFAULT 0,
       "watch_mode" TEXT DEFAULT 'off',
@@ -79,6 +81,12 @@ export async function initSchemaAndMigrations(rawClient: Client): Promise<void> 
   try {
     const foldersInfo = await rawClient.execute('PRAGMA table_info(folders);');
     const folderCols = foldersInfo.rows.map((row: any) => row.name || row[1]);
+    if (!folderCols.includes('company_id')) {
+      await rawClient.execute('ALTER TABLE "folders" ADD COLUMN "company_id" TEXT REFERENCES "companies"("id") ON DELETE SET NULL;');
+    }
+    if (!folderCols.includes('link_suggestion_ignored')) {
+      await rawClient.execute('ALTER TABLE "folders" ADD COLUMN "link_suggestion_ignored" INTEGER DEFAULT 0;');
+    }
     if (!folderCols.includes('watch_path')) {
       await rawClient.execute('ALTER TABLE "folders" ADD COLUMN "watch_path" TEXT;');
       logger.info({ table: 'folders', column: 'watch_path' }, 'database_column_migrated');
