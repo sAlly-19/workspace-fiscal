@@ -1,6 +1,6 @@
 # Workspace Fiscal v4.5.0
 
-- [ ] 1. Busca global — Home.tsx. Abrir os resultados em camada elevada com rolagem própria. Os cards não mudam de posição.
+- [x] 1. Busca global — Home.tsx. Abrir os resultados em camada elevada com rolagem própria. Os cards não mudam de posição.
 - [ ] 2. Configurações — BuscadorSettingsTab.tsx. Retirar os dois cartões de ambiente e preservar as configurações de consulta.
 - [ ] 3. Novidades — WhatsNewModal.tsx. Aplicar BrandLogo oficial no cabeçalho e preservar o alinhamento.
 - [ ] 4. Empresas e pastas — schema, migração, rotas de pastas, store, MainLayout e árvore do NF View. Persistir o vínculo da raiz e a decisão de ignorar. Filtrar pela empresa ativa, oferecer transferência da árvore e detectar similaridade na entrada do módulo. Validar pastas legadas e a troca de empresa.

@@ -420,7 +420,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
           </div>
 
           {/* Global Search / Command Palette */}
-          <div ref={searchWrapRef} className="relative mt-5 pd-fade-up" style={{ animationDelay: '40ms' }}>
+          <div ref={searchWrapRef} className={`relative mt-5 pd-fade-up ${isSearchFocused ? 'z-40' : ''}`} style={{ animationDelay: '40ms' }}>
             <div
               className={`flex items-center gap-2.5 h-11 px-3.5 rounded-xl border bg-[var(--bg-card)] transition-colors ${
                 isSearchFocused
@@ -475,7 +475,7 @@ export function Home({ onOpenNFView, onOpenDepreciation, onOpenBuscador }: HomeP
                     Nenhum módulo, pasta ou nota encontrada para “{query.trim()}”.
                   </div>
                 ) : (
-                  <div className="max-h-72 overflow-y-auto p-1">
+                  <div className="max-h-[min(18rem,45vh)] overflow-y-auto overscroll-contain p-1">
                     {results.map((item, index) => {
                       const isActive = index === activeIndex;
                       const isDoc = item.kind === 'document';
