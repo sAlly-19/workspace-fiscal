@@ -18,9 +18,9 @@ import {
   Send,
 } from 'lucide-react';
 
-export type AppVersion = '4.0.0' | '3.5.4' | '3.5.3' | '3.5.2' | '3.5.1' | '3.5.0' | '3.0.0' | '2.5.3' | '2.5.2' | '2.5.1' | '2.5.0';
+export type AppVersion = '4.5.0' | '4.0.0' | '3.5.4' | '3.5.3' | '3.5.2' | '3.5.1' | '3.5.0' | '3.0.0' | '2.5.3' | '2.5.2' | '2.5.1' | '2.5.0';
 
-export const CURRENT_APP_VERSION = '4.0.0';
+export const CURRENT_APP_VERSION = '4.5.0';
 
 export function parseSemver(versionStr: string): [number, number, number] {
   const clean = (versionStr || '').trim().replace(/^[vV]/, '');
@@ -72,10 +72,47 @@ export interface VersionSectionData {
 
 export const WHATS_NEW_VERSIONS: VersionSectionData[] = [
   {
-    id: '4.0.0',
-    label: 'v4.0.0 (Atual)',
+    id: '4.5.0',
+    label: 'v4.5.0 (Atual)',
     isCurrent: true,
     subtitleText: 'Lançamento mais recente',
+    cards: [
+      {
+        id: '4.5.0-pastas-por-empresa',
+        icon: FolderTree,
+        iconClasses: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        hoverBorderClasses: 'hover:border-emerald-300 dark:hover:border-emerald-500/30',
+        title: 'Pastas por empresa',
+        badgeText: 'NF View',
+        badgeClasses: 'text-emerald-600 dark:text-emerald-400',
+        description: 'Organize e transfira pastas inteiras, com suas subpastas e documentos, e revise as sugestões de vínculo ao abrir o NF View.',
+      },
+      {
+        id: '4.5.0-impressao',
+        icon: LayoutTemplate,
+        iconClasses: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+        hoverBorderClasses: 'hover:border-blue-300 dark:hover:border-blue-500/30',
+        title: 'Impressão com o layout do visualizador',
+        badgeText: 'Impressão e PDF',
+        badgeClasses: 'text-blue-600 dark:text-blue-400',
+        description: 'O DANFE, o DACTE e o DANFSE usam o mesmo layout dentro do NF View e na exportação em lote.',
+      },
+      {
+        id: '4.5.0-fluxo',
+        icon: RefreshCw,
+        iconClasses: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+        hoverBorderClasses: 'hover:border-purple-300 dark:hover:border-purple-500/30',
+        title: 'Busca, configuração e atualizações',
+        badgeText: 'Workspace Fiscal',
+        badgeClasses: 'text-purple-600 dark:text-purple-400',
+        description: 'Busca global em camada flutuante, Buscador NF focado na empresa ativa e atualização verificada a cada 30 minutos.',
+      },
+    ],
+  },
+  {
+    id: '4.0.0',
+    label: 'v4.0.0',
+    subtitleText: 'Identidade visual Precision Dark e Light',
     cards: [
       {
         id: '4.0.0-nova-identidade-visual',

@@ -3,7 +3,7 @@
 Hub desktop corporativo para gestão, visualização, auditoria e impressão de documentos fiscais eletrônicos brasileiros e controle patrimonial com cálculo linear de depreciação de ativos imobilizados.
 
 Repositório: [https://github.com/sAlly-19/workspace-fiscal](https://github.com/sAlly-19/workspace-fiscal)  
-Versão: **4.0.0**
+Versão: **4.5.0**
 
 ---
 
@@ -415,7 +415,15 @@ npm run lint
 
 O Workspace Fiscal mantém o histórico documentado de todas as suas versões e recursos lançados, acessível também no modal interno de novidades da aplicação:
 
-### Versão 4.0.0 (Atual)
+### Versão 4.5.0 (Atual)
+
+- Pastas do NF View vinculadas à empresa ativa, com transferência de subpastas e documentos e sugestões para classificar pastas sem vínculo.
+- Impressão em lote e exportação PDF com o mesmo DANFE, DACTE e DANFSE do visualizador.
+- Busca global acima dos cartões, configurações simplificadas e marca oficial nas novidades.
+- Barra lateral do Buscador NF focada na empresa ativa.
+- Verificação de releases após 10 segundos e a cada 30 minutos.
+
+### Versão 4.0.0
 - **Nova identidade visual Precision Dark/Light:**
   - Acento único esmeralda, superfícies neutras em zinc, badges semânticas dessaturadas e tipografia Inter + JetBrains Mono com algarismos tabulares.
   - Cabeçalho global de 56px, sub-toolbars de 48px e Status Bar de 24px padronizados entre Hub, NF View, Depreciação Fiscal e Buscador NF.
@@ -544,7 +552,7 @@ O Workspace Fiscal mantém o histórico documentado de todas as suas versões e 
   - Controles de zoom por botões e atalhos (`Ctrl + Scroll`, `+`, `-`, `0`).
   - Seleção e cópia rápida de textos, chaves e CNPJs diretamente no layout da nota.
 - **Atualizações Automáticas via GitHub:**
-  - Verificação diária e integrada com os releases oficiais do repositório no GitHub.
+  - Verificação integrada com as releases oficiais do repositório no GitHub.
 
 ### Versão 2.5.0 (Base)
 - **Módulo NF View — Gestão e Visualização de Documentos Fiscais:**

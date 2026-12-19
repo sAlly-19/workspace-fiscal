@@ -2,27 +2,24 @@ import { describe, it, expect } from 'vitest';
 import { CURRENT_APP_VERSION, WHATS_NEW_VERSIONS, type AppVersion } from './whatsNewData';
 
 describe('whatsNewData integrity tests', () => {
-  it('should define CURRENT_APP_VERSION as 4.0.0', () => {
-    expect(CURRENT_APP_VERSION).toBe('4.0.0');
+  it('should define CURRENT_APP_VERSION as 4.5.0', () => {
+    expect(CURRENT_APP_VERSION).toBe('4.5.0');
   });
 
-  it('should include all 11 supported application versions in descending order', () => {
-    const expectedVersions: AppVersion[] = ['4.0.0', '3.5.4', '3.5.3', '3.5.2', '3.5.1', '3.5.0', '3.0.0', '2.5.3', '2.5.2', '2.5.1', '2.5.0'];
+  it('should include all supported application versions in descending order', () => {
+    const expectedVersions: AppVersion[] = ['4.5.0', '4.0.0', '3.5.4', '3.5.3', '3.5.2', '3.5.1', '3.5.0', '3.0.0', '2.5.3', '2.5.2', '2.5.1', '2.5.0'];
     const actualVersions = WHATS_NEW_VERSIONS.map((v) => v.id);
     expect(actualVersions).toEqual(expectedVersions);
   });
 
-  it('should mark version 4.0.0 as current with proper label and subtitle', () => {
-    const v354 = WHATS_NEW_VERSIONS.find((v) => v.id === '4.0.0');
-    expect(v354).toBeDefined();
-    expect(v354?.isCurrent).toBe(true);
-    expect(v354?.label).toBe('v4.0.0 (Atual)');
-    expect(v354?.subtitleText).toBe('Lançamento mais recente');
-
-    const v353 = WHATS_NEW_VERSIONS.find((v) => v.id === '3.5.4');
-    expect(v353).toBeDefined();
-    expect(v353?.isCurrent).toBe(false);
-    expect(v353?.label).toBe('v3.5.4');
+  it('should mark only version 4.5.0 as current', () => {
+    const current = WHATS_NEW_VERSIONS.filter((version) => version.isCurrent);
+    expect(current).toHaveLength(1);
+    expect(current[0]).toMatchObject({
+      id: '4.5.0',
+      label: 'v4.5.0 (Atual)',
+      subtitleText: 'Lançamento mais recente',
+    });
   });
 
   it('should ensure each version contains exactly 3 detailed cards with required visual classes', () => {
