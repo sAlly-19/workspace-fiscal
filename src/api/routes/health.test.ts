@@ -33,6 +33,7 @@ describe('Enriched Health Endpoint (/api/health)', () => {
     const body = await res.json();
     expect(body.status).toBe('ok');
     expect(body.service).toBe('nf-view-api');
+    expect(body.version).toBe('4.5.1');
     expect(typeof body.uptime).toBe('number');
     expect(body.database).toBeDefined();
     expect(body.database.connected).toBe(true);

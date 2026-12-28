@@ -67,7 +67,7 @@ export function createApp(printStylesheet?: string): express.Express {
       res.json({
         status: 'ok',
         service: 'nf-view-api',
-        version: '4.5.0',
+        version: '4.5.1',
         uptime: process.uptime(),
         timestamp: new Date().toISOString(),
         database: {

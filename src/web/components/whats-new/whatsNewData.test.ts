@@ -2,24 +2,45 @@ import { describe, it, expect } from 'vitest';
 import { CURRENT_APP_VERSION, WHATS_NEW_VERSIONS, type AppVersion } from './whatsNewData';
 
 describe('whatsNewData integrity tests', () => {
-  it('should define CURRENT_APP_VERSION as 4.5.0', () => {
-    expect(CURRENT_APP_VERSION).toBe('4.5.0');
+  it('should define CURRENT_APP_VERSION as 4.5.1', () => {
+    expect(CURRENT_APP_VERSION).toBe('4.5.1');
   });
 
   it('should include all supported application versions in descending order', () => {
-    const expectedVersions: AppVersion[] = ['4.5.0', '4.0.0', '3.5.4', '3.5.3', '3.5.2', '3.5.1', '3.5.0', '3.0.0', '2.5.3', '2.5.2', '2.5.1', '2.5.0'];
+    const expectedVersions: AppVersion[] = ['4.5.1', '4.5.0', '4.0.0', '3.5.4', '3.5.3', '3.5.2', '3.5.1', '3.5.0', '3.0.0', '2.5.3', '2.5.2', '2.5.1', '2.5.0'];
     const actualVersions = WHATS_NEW_VERSIONS.map((v) => v.id);
     expect(actualVersions).toEqual(expectedVersions);
   });
 
-  it('should mark only version 4.5.0 as current', () => {
+  it('should mark only version 4.5.1 as current and demote 4.5.0', () => {
     const current = WHATS_NEW_VERSIONS.filter((version) => version.isCurrent);
     expect(current).toHaveLength(1);
     expect(current[0]).toMatchObject({
-      id: '4.5.0',
-      label: 'v4.5.0 (Atual)',
+      id: '4.5.1',
+      label: 'v4.5.1 (Atual)',
       subtitleText: 'Lançamento mais recente',
     });
+
+    const previous = WHATS_NEW_VERSIONS.find((version) => version.id === '4.5.0');
+    expect(previous?.isCurrent).toBe(false);
+    expect(previous?.label).toBe('v4.5.0');
+  });
+
+  it('should describe the 3 fixes of version 4.5.1 in its cards', () => {
+    const v451 = WHATS_NEW_VERSIONS.find((version) => version.id === '4.5.1')!;
+    expect(v451.cards).toHaveLength(3);
+
+    const content = v451.cards
+      .map((card) => `${card.title} ${card.description}`)
+      .join(' ')
+      .toLowerCase();
+
+    expect(content).toContain('busca');
+    expect(content).toContain('nf view');
+    expect(content).toContain('data');
+    expect(content).toContain('histórico');
+    expect(content).toContain('empresa');
+    expect(content).toContain('cabeçalho');
   });
 
   it('should ensure each version contains exactly 3 detailed cards with required visual classes', () => {

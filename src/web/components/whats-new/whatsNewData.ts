@@ -16,11 +16,13 @@ import {
   Archive,
   LayoutTemplate,
   Send,
+  History,
+  Building2,
 } from 'lucide-react';
 
-export type AppVersion = '4.5.0' | '4.0.0' | '3.5.4' | '3.5.3' | '3.5.2' | '3.5.1' | '3.5.0' | '3.0.0' | '2.5.3' | '2.5.2' | '2.5.1' | '2.5.0';
+export type AppVersion = '4.5.1' | '4.5.0' | '4.0.0' | '3.5.4' | '3.5.3' | '3.5.2' | '3.5.1' | '3.5.0' | '3.0.0' | '2.5.3' | '2.5.2' | '2.5.1' | '2.5.0';
 
-export const CURRENT_APP_VERSION = '4.5.0';
+export const CURRENT_APP_VERSION = '4.5.1';
 
 export function parseSemver(versionStr: string): [number, number, number] {
   const clean = (versionStr || '').trim().replace(/^[vV]/, '');
@@ -72,9 +74,47 @@ export interface VersionSectionData {
 
 export const WHATS_NEW_VERSIONS: VersionSectionData[] = [
   {
-    id: '4.5.0',
-    label: 'v4.5.0 (Atual)',
+    id: '4.5.1',
+    label: 'v4.5.1 (Atual)',
     isCurrent: true,
+    subtitleText: 'Lançamento mais recente',
+    cards: [
+      {
+        id: '4.5.1-busca-nfview',
+        icon: Search,
+        iconClasses: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+        hoverBorderClasses: 'hover:border-purple-300 dark:hover:border-purple-500/30',
+        title: 'Campo de busca no NF View',
+        badgeText: 'NF View',
+        badgeClasses: 'text-purple-600 dark:text-purple-400',
+        description: 'O campo de busca do NF View recebeu correção visual e não exibe mais o contorno verde interno que transbordava o campo, preservando o foco legível nos temas claro e escuro.',
+      },
+      {
+        id: '4.5.1-historico-data',
+        icon: History,
+        iconClasses: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+        hoverBorderClasses: 'hover:border-blue-300 dark:hover:border-blue-500/30',
+        title: 'Consulta de valor do bem por data',
+        badgeText: 'Depreciação',
+        badgeClasses: 'text-blue-600 dark:text-blue-400',
+        description: 'No histórico do bem, escolha uma data para consultar o valor proporcional por dia, com painel completo, validações de intervalo e destaque da linha correspondente no cronograma.',
+      },
+      {
+        id: '4.5.1-empresas-global',
+        icon: Building2,
+        iconClasses: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+        hoverBorderClasses: 'hover:border-emerald-300 dark:hover:border-emerald-500/30',
+        title: 'Gestão de empresas no cabeçalho global',
+        badgeText: 'Cabeçalho global',
+        badgeClasses: 'text-emerald-600 dark:text-emerald-400',
+        description: 'Cadastre, edite e exclua empresas pelo cabeçalho em todos os módulos, com seleção automática, confirmação de cascata e sincronização entre NF View, Depreciação e Buscador; a tela Empresas da Depreciação foi removida.',
+      },
+    ],
+  },
+  {
+    id: '4.5.0',
+    label: 'v4.5.0',
+    isCurrent: false,
     subtitleText: 'Lançamento mais recente',
     cards: [
       {
