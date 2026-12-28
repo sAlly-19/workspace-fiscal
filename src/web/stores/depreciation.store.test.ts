@@ -159,6 +159,30 @@ describe('useDepreciationStore — gerenciamento global de empresas', () => {
     expect(localStorage.getItem('dep_selected_company')).toBe('b');
   });
 
+  it('falls back to the previous company when deleting the last active company of the list', async () => {
+    const a = makeCompany('a', 'Alpha');
+    const b = makeCompany('b', 'Beta');
+    useDepreciationStore.setState({ companies: [a, b], selectedCompanyId: 'b' });
+    localStorage.setItem('dep_selected_company', 'b');
+
+    mockedApiFetch.mockImplementation(async (path, init) => {
+      if (path === '/api/companies/b' && init?.method === 'DELETE') {
+        return okResponse({});
+      }
+      if (path === '/api/companies') {
+        return okResponse([a]);
+      }
+      throw new Error(`Unexpected request: ${path}`);
+    });
+
+    await useDepreciationStore.getState().deleteCompany('b');
+
+    const state = useDepreciationStore.getState();
+    expect(state.companies.map((company) => company.id)).toEqual(['a']);
+    expect(state.selectedCompanyId).toBe('a');
+    expect(localStorage.getItem('dep_selected_company')).toBe('a');
+  });
+
   it('clears the selection and localStorage when deleting the last active company', async () => {
     const a = makeCompany('a', 'Alpha');
     useDepreciationStore.setState({ companies: [a], selectedCompanyId: 'a' });
@@ -241,5 +265,26 @@ describe('useDepreciationStore — gerenciamento global de empresas', () => {
     expect(state.selectedCompanyId).toBe('b');
     expect(localStorage.getItem('dep_selected_company')).toBe('b');
     expect(state.companies.find((company) => company.id === 'b')?.name).toBe('Beta Atualizada');
+  });
+
+  it('surfaces API messages when creating or updating a company fails and preserves the selection', async () => {
+    const a = makeCompany('a', 'Alpha');
+    useDepreciationStore.setState({ companies: [a], selectedCompanyId: 'a' });
+    localStorage.setItem('dep_selected_company', 'a');
+
+    mockedApiFetch.mockResolvedValueOnce(errorResponse(400, { error: 'CNPJ já cadastrado' }));
+    await expect(
+      useDepreciationStore.getState().createCompany({ name: 'Nova Empresa' })
+    ).rejects.toThrow('CNPJ já cadastrado');
+
+    mockedApiFetch.mockResolvedValueOnce(errorResponse(404, { error: 'Empresa não encontrada' }));
+    await expect(
+      useDepreciationStore.getState().updateCompany('a', { name: 'Alterada' })
+    ).rejects.toThrow('Empresa não encontrada');
+
+    const state = useDepreciationStore.getState();
+    expect(state.companies).toEqual([a]);
+    expect(state.selectedCompanyId).toBe('a');
+    expect(localStorage.getItem('dep_selected_company')).toBe('a');
   });
 });

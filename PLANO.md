@@ -1,6 +1,6 @@
 # Workspace Fiscal v4.5.1 — Plano de correção e progresso
 
-> **Status:** Itens 1 e 2 implementados e validados — itens 3 a 7 pendentes.
+> **Status:** Itens 1 a 4 implementados e validados — itens 5 a 7 pendentes.
 > **Data:** 28/12/2026
 > **Base:** `origin/main` (commit `95b8b97`)
 > **Versão alvo:** `4.5.1`
@@ -13,8 +13,8 @@
 
 - [x] **1. NF View — campo de busca "saltado pra fora" (Print 1).** Ajuste pontual no input do NF View para remover o contorno verde interno que transborda o campo.
 - [x] **2. Depreciação — consulta de valor do bem por data (Print 2).** No modal de histórico do bem, incluir campo fixo de data no topo, cálculo proporcional por dia, painel completo de resultado e destaque da linha correspondente no cronograma.
-- [ ] **3. Depreciação — remover tela "Empresas" (Print 3).** Remover a aba, o componente `CompaniesTab` e o estado/rota associados; o estado vazio sem empresa passa a abrir o cadastro global.
-- [ ] **4. GlobalHeader — cadastro e gestão de empresas (Print 4).** Botão só com ícone ao lado do seletor de empresa para cadastrar; ícones de editar/excluir em cada empresa no dropdown; modal com campos atuais da Depreciação; nova empresa selecionada automaticamente.
+- [x] **3. Depreciação — remover tela "Empresas" (Print 3).** Remover a aba, o componente `CompaniesTab` e o estado/rota associados; o estado vazio sem empresa passa a abrir o cadastro global.
+- [x] **4. GlobalHeader — cadastro e gestão de empresas (Print 4).** Botão só com ícone ao lado do seletor de empresa para cadastrar; ícones de editar/excluir em cada empresa no dropdown; modal com campos atuais da Depreciação; nova empresa selecionada automaticamente.
 - [ ] **5. Release 4.5.1.** Atualizar versão em `package.json`, `package-lock.json`, README, health/update, Novidades (`whatsNewData`) e testes correspondentes.
 - [ ] **6. Validação completa.** `npm run lint`, `npm test`, `npm run build` e validação visual/manual em Light e Dark Theme.
 - [ ] **7. Finalização.** Remover este plano temporário após a validação, seguindo a convenção da v4.5.0.

@@ -27,6 +27,7 @@ export function CompanyModal({ isLight, editing, initialName = '', onClose, onSa
     depreciationRule: editing?.depreciationRule || 'PROPORTIONAL',
   });
   const [saving, setSaving] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputNameRef = useRef<HTMLInputElement>(null);
 
@@ -45,6 +46,7 @@ export function CompanyModal({ isLight, editing, initialName = '', onClose, onSa
   const handleSubmit = async () => {
     if (!canSave || saving) return;
     setSaving(true);
+    setSubmitError(null);
     try {
       await onSave({
         ...form,
@@ -63,6 +65,12 @@ export function CompanyModal({ isLight, editing, initialName = '', onClose, onSa
           })
         );
       }
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error && error.message
+          ? error.message
+          : 'Não foi possível salvar a empresa.'
+      );
     } finally {
       setSaving(false);
     }
@@ -200,6 +208,20 @@ export function CompanyModal({ isLight, editing, initialName = '', onClose, onSa
               />
             </div>
           </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-[11px] leading-relaxed ${
+                isLight
+                  ? 'border-red-200 bg-red-50 text-red-700'
+                  : 'border-red-500/30 bg-red-500/10 text-red-400'
+              }`}
+            >
+              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>{submitError}</span>
+            </div>
+          )}
         </div>
 
         {/* Footer */}
