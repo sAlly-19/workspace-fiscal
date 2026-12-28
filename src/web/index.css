@@ -444,6 +444,21 @@ samp {
   outline-offset: 2px;
 }
 
+/* Campo de busca do NF View: o input interno não recebe fundo nem contorno
+   próprios; o foco é indicado pelo container arredondado externo. */
+.theme-dark .pd-search-input,
+.theme-light .pd-search-input {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.theme-dark .pd-search-input:focus-visible,
+.theme-light .pd-search-input:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+
 ::selection {
   background: rgb(16 185 129 / 0.28);
 }

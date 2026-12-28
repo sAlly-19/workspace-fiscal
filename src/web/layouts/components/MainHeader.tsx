@@ -288,7 +288,7 @@ export function MainHeader({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => handleDateChange(e.target.value)}
-                  className="h-full w-full bg-transparent pl-2.5 pr-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                  className="pd-search-input h-full w-full bg-transparent pl-2.5 pr-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                   placeholder={activeOption.placeholder}
                   maxLength={10}
                 />
@@ -323,7 +323,7 @@ export function MainHeader({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => handleValueChange(e.target.value)}
-                  className="h-full w-full bg-transparent pl-1.5 pr-8 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                  className="pd-search-input h-full w-full bg-transparent pl-1.5 pr-8 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                   placeholder={activeOption.placeholder}
                 />
               </div>
@@ -335,7 +335,7 @@ export function MainHeader({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-full w-full bg-transparent pl-2 pr-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                  className="pd-search-input h-full w-full bg-transparent pl-2 pr-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
                   placeholder={activeOption.placeholder}
                 />
               </div>
