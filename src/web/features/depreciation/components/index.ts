@@ -8,6 +8,5 @@ export * from './modals/RetroactivePromptModal';
 export * from './modals/DepreciationModals';
 export * from './tabs/DashboardTab';
 export * from './tabs/AssetsTab';
-export * from './tabs/CompaniesTab';
 export * from './tabs/CategoriesTab';
 export * from './navigation';

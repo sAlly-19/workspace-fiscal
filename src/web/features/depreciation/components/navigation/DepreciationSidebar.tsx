@@ -1,7 +1,7 @@
 import React from 'react';
-import { Home, Package, Building2, Tag, BarChart3 } from 'lucide-react';
+import { Home, Package, Tag, BarChart3 } from 'lucide-react';
 
-export type DepreciationTab = 'dashboard' | 'assets' | 'companies' | 'categories';
+export type DepreciationTab = 'dashboard' | 'assets' | 'categories';
 
 export interface DepreciationSidebarProps {
   tab: DepreciationTab;
@@ -20,7 +20,6 @@ export function DepreciationSidebar({
         {[
           { id: 'dashboard' as const, label: 'Início', icon: Home },
           { id: 'assets' as const, label: 'Bens', icon: Package },
-          { id: 'companies' as const, label: 'Empresas', icon: Building2 },
           { id: 'categories' as const, label: 'Categorias', icon: Tag },
         ].map((item) => (
           <button

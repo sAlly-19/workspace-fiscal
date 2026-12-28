@@ -5,7 +5,6 @@ import { ConfirmModal } from '../../../../components/ConfirmModal';
 import { RetroactiveBatchModal } from '../../RetroactiveBatchModal';
 import { CsvLayoutModal, type CsvExportOptions } from '../../CsvLayoutModal';
 import { getLastClosedCompetence, competenceFromDate } from '../../utils/formatters';
-import { CompanyModal } from './CompanyModal';
 import { AssetModal } from './AssetModal';
 import { CategoryModal } from './CategoryModal';
 import { AssetHistoryModal } from './AssetHistoryModal';
@@ -22,12 +21,6 @@ export interface DepreciationModalsProps {
   assets: any[];
   competence: string;
   monthly: any;
-
-  showCompanyModal: boolean;
-  setShowCompanyModal: (show: boolean) => void;
-  editingCompany: any;
-  updateCompany: (id: string, data: any) => Promise<any>;
-  createCompany: (data: any) => Promise<any>;
 
   showAssetModal: boolean;
   setShowAssetModal: (show: boolean) => void;
@@ -68,9 +61,8 @@ export interface DepreciationModalsProps {
   setIsDisposing: (val: boolean) => void;
   disposeAsset: (id: string, date: string, reason: string) => Promise<any>;
 
-  confirmDelete: { type: 'company' | 'asset' | 'category'; id: string; name: string } | null;
+  confirmDelete: { type: 'asset' | 'category'; id: string; name: string } | null;
   setConfirmDelete: (val: any) => void;
-  deleteCompany: (id: string) => Promise<any>;
   deleteAsset: (id: string) => Promise<any>;
   deleteCategory: (id: string) => Promise<any>;
 
@@ -102,11 +94,6 @@ export function DepreciationModals({
   assets,
   competence,
   monthly,
-  showCompanyModal,
-  setShowCompanyModal,
-  editingCompany,
-  updateCompany,
-  createCompany,
   showAssetModal,
   setShowAssetModal,
   editingAsset,
@@ -142,7 +129,6 @@ export function DepreciationModals({
   disposeAsset,
   confirmDelete,
   setConfirmDelete,
-  deleteCompany,
   deleteAsset,
   deleteCategory,
   reactivateTarget,
@@ -163,18 +149,6 @@ export function DepreciationModals({
   return (
     <>
       <AnimatePresence>
-        {showCompanyModal && (
-          <CompanyModal
-            isLight={isLight}
-            editing={editingCompany}
-            onClose={() => setShowCompanyModal(false)}
-            onSave={async (data) => {
-              if (editingCompany) await updateCompany(editingCompany.id, data);
-              else await createCompany(data);
-              setShowCompanyModal(false);
-            }}
-          />
-        )}
         {showAssetModal && (
           <AssetModal
             isLight={isLight}
@@ -352,7 +326,6 @@ export function DepreciationModals({
         confirmVariant="danger"
         onConfirm={async () => {
           if (!confirmDelete) return;
-          if (confirmDelete.type === 'company') await deleteCompany(confirmDelete.id);
           if (confirmDelete.type === 'asset') await deleteAsset(confirmDelete.id);
           if (confirmDelete.type === 'category') await deleteCategory(confirmDelete.id);
           setConfirmDelete(null);

@@ -18,7 +18,6 @@ import {
 import {
   DashboardTab,
   AssetsTab,
-  CompaniesTab,
   CategoriesTab,
   DepreciationTopBar,
   DepreciationSidebar,
@@ -27,6 +26,32 @@ import {
 } from './components';
 import { useAssetFiltersAndSort } from './hooks/useAssetFiltersAndSort';
 import { syncBuscadorActiveFromGlobalCompany } from '../../lib/global-company';
+
+export function DepreciationEmptyState({
+  isLight,
+  onCreateCompany,
+}: {
+  isLight: boolean;
+  onCreateCompany: () => void;
+}) {
+  return (
+    <div className="h-full flex flex-col items-center justify-center p-8 text-center">
+      <Building2 className={`w-12 h-12 mb-3 ${isLight ? 'text-[#d4d4d8]' : 'text-[#3f3f46]'}`} />
+      <h3 className={`text-sm font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
+        Nenhuma empresa cadastrada
+      </h3>
+      <p className={`text-xs mt-1 ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
+        Crie uma empresa para começar a cadastrar bens.
+      </p>
+      <button
+        onClick={onCreateCompany}
+        className="mt-4 px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-[#052e22] rounded-lg text-xs font-semibold cursor-pointer"
+      >
+        Nova empresa
+      </button>
+    </div>
+  );
+}
 
 export function DepreciationApp({
   onBackToHome,
@@ -48,9 +73,7 @@ export function DepreciationApp({
     competence,
     fetchCompanies,
     selectCompany,
-    createCompany,
-    updateCompany,
-    deleteCompany,
+    openCreateCompanyModal,
     fetchCategories,
     createCategory,
     updateCategory,
@@ -65,8 +88,6 @@ export function DepreciationApp({
   } = useDepreciationStore();
 
   const [tab, setTab] = useState<DepreciationTab>('dashboard');
-  const [showCompanyModal, setShowCompanyModal] = useState(false);
-  const [editingCompany, setEditingCompany] = useState<any>(null);
   const [showAssetModal, setShowAssetModal] = useState(false);
   const [editingAsset, setEditingAsset] = useState<any>(null);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
@@ -98,7 +119,7 @@ export function DepreciationApp({
   const [isGenerating, setIsGenerating] = useState(false);
   const [exportConflict, setExportConflict] = useState<any>(null);
   const [confirmDelete, setConfirmDelete] = useState<{
-    type: 'company' | 'asset' | 'category';
+    type: 'asset' | 'category';
     id: string;
     name: string;
   } | null>(null);
@@ -339,22 +360,11 @@ export function DepreciationApp({
           <ModuleSplashScreen module="depreciation" className="min-w-0" />
         ) : (
         <main className={`flex-1 overflow-y-auto pd-grid-bg ${isLight ? 'bg-[#f4f4f5]' : 'bg-[#09090b]'}`}>
-          {!selectedCompany && tab !== 'companies' ? (
-            <div className="h-full flex flex-col items-center justify-center p-8 text-center">
-              <Building2 className={`w-12 h-12 mb-3 ${isLight ? 'text-[#d4d4d8]' : 'text-[#3f3f46]'}`} />
-              <h3 className={`text-sm font-bold ${isLight ? 'text-[#09090b]' : 'text-white'}`}>
-                Nenhuma empresa cadastrada
-              </h3>
-              <p className={`text-xs mt-1 ${isLight ? 'text-[#71717a]' : 'text-[#71717a]'}`}>
-                Crie uma empresa para começar a cadastrar bens.
-              </p>
-              <button
-                onClick={() => setTab('companies')}
-                className="mt-4 px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-[#052e22] rounded-lg text-xs font-semibold cursor-pointer"
-              >
-                Nova empresa
-              </button>
-            </div>
+          {!selectedCompany ? (
+            <DepreciationEmptyState
+              isLight={isLight}
+              onCreateCompany={openCreateCompanyModal}
+            />
           ) : (
             <>
               {tab === 'dashboard' && (
@@ -403,26 +413,6 @@ export function DepreciationApp({
                   onOpenReactivate={(a) => setReactivateTarget(a)}
                   onConfirmDelete={(a) =>
                     setConfirmDelete({ type: 'asset', id: a.id, name: a.description })
-                  }
-                />
-              )}
-
-              {tab === 'companies' && (
-                <CompaniesTab
-                  isLight={isLight}
-                  companies={companies}
-                  selectedCompanyId={selectedCompanyId}
-                  onSelectCompany={selectCompany}
-                  onOpenNewCompany={() => {
-                    setEditingCompany(null);
-                    setShowCompanyModal(true);
-                  }}
-                  onOpenEditCompany={(c) => {
-                    setEditingCompany(c);
-                    setShowCompanyModal(true);
-                  }}
-                  onConfirmDeleteCompany={(c) =>
-                    setConfirmDelete({ type: 'company', id: c.id, name: c.name })
                   }
                 />
               )}
@@ -479,11 +469,6 @@ export function DepreciationApp({
         assets={assets}
         competence={competence}
         monthly={monthly}
-        showCompanyModal={showCompanyModal}
-        setShowCompanyModal={setShowCompanyModal}
-        editingCompany={editingCompany}
-        updateCompany={updateCompany}
-        createCompany={createCompany}
         showAssetModal={showAssetModal}
         setShowAssetModal={setShowAssetModal}
         editingAsset={editingAsset}
@@ -519,7 +504,6 @@ export function DepreciationApp({
         disposeAsset={disposeAsset}
         confirmDelete={confirmDelete}
         setConfirmDelete={setConfirmDelete}
-        deleteCompany={deleteCompany}
         deleteAsset={deleteAsset}
         deleteCategory={deleteCategory}
         reactivateTarget={reactivateTarget}

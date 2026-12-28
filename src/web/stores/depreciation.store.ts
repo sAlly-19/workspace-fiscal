@@ -40,9 +40,16 @@ export interface Asset {
   createdAt: string;
 }
 
+export interface CompanyModalState {
+  mode: 'create' | 'edit';
+  company: Company | null;
+}
+
 interface DepreciationState {
   companies: Company[];
   selectedCompanyId: string | null;
+  companyModal: CompanyModalState | null;
+  companyToDelete: Company | null;
   categories: Category[];
   assets: Asset[];
   competence: string; // YYYY-MM
@@ -54,6 +61,11 @@ interface DepreciationState {
   createCompany: (data: any) => Promise<any>;
   updateCompany: (id: string, data: any) => Promise<void>;
   deleteCompany: (id: string) => Promise<void>;
+  openCreateCompanyModal: () => void;
+  openEditCompanyModal: (company: Company) => void;
+  closeCompanyModal: () => void;
+  requestDeleteCompany: (company: Company) => void;
+  cancelDeleteCompany: () => void;
 
   fetchCategories: () => Promise<void>;
   createCategory: (data: any) => Promise<void>;
@@ -86,6 +98,8 @@ export const useDepreciationStore = create<DepreciationState>((set, get) => ({
   selectedCompanyId: (() => {
     try { return localStorage.getItem('dep_selected_company') || null; } catch { return null; }
   })(),
+  companyModal: null,
+  companyToDelete: null,
   categories: [],
   assets: [],
   competence: lastClosedCompetence(),
@@ -123,7 +137,10 @@ export const useDepreciationStore = create<DepreciationState>((set, get) => ({
 
   createCompany: async (data) => {
     const res = await apiFetch('/api/companies', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify(data) });
-    if (!res.ok) throw new Error((await res.json()).error || 'Erro ao criar empresa');
+    if (!res.ok) {
+      const errorBody = await res.json().catch(() => null);
+      throw new Error(errorBody?.error || 'Erro ao criar empresa');
+    }
     const created = await res.json();
     await get().fetchCompanies();
     set({ selectedCompanyId: created.id });
@@ -133,15 +150,43 @@ export const useDepreciationStore = create<DepreciationState>((set, get) => ({
 
   updateCompany: async (id, data) => {
     const res = await apiFetch(`/api/companies/${id}`, { method: 'PATCH', headers: { 'Content-Type':'application/json' }, body: JSON.stringify(data) });
-    if (!res.ok) throw new Error('Erro ao atualizar');
+    if (!res.ok) {
+      const errorBody = await res.json().catch(() => null);
+      throw new Error(errorBody?.error || 'Erro ao atualizar empresa');
+    }
     await get().fetchCompanies();
   },
 
   deleteCompany: async (id) => {
     const res = await apiFetch(`/api/companies/${id}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error('Erro ao excluir');
+    if (!res.ok) {
+      const errorBody = await res.json().catch(() => null);
+      throw new Error(errorBody?.error || 'Erro ao excluir empresa');
+    }
+    const state = get();
+    const wasSelected = state.selectedCompanyId === id;
+    const remaining = state.companies.filter((company) => company.id !== id);
+    let nextSelectedCompanyId = state.selectedCompanyId;
+    if (wasSelected) {
+      const deletedIndex = state.companies.findIndex((company) => company.id === id);
+      const nextCompany = remaining.length > 0
+        ? remaining[Math.min(Math.max(deletedIndex, 0), remaining.length - 1)]
+        : null;
+      nextSelectedCompanyId = nextCompany?.id ?? null;
+    }
+    set({ companies: remaining, selectedCompanyId: nextSelectedCompanyId });
+    try {
+      if (nextSelectedCompanyId) localStorage.setItem('dep_selected_company', nextSelectedCompanyId);
+      else localStorage.removeItem('dep_selected_company');
+    } catch {}
     await get().fetchCompanies();
   },
+
+  openCreateCompanyModal: () => set({ companyModal: { mode: 'create', company: null } }),
+  openEditCompanyModal: (company) => set({ companyModal: { mode: 'edit', company } }),
+  closeCompanyModal: () => set({ companyModal: null }),
+  requestDeleteCompany: (company) => set({ companyToDelete: company }),
+  cancelDeleteCompany: () => set({ companyToDelete: null }),
 
   fetchCategories: async () => {
     const comp = get().selectedCompanyId;

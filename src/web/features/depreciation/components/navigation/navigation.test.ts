@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { DepreciationTopBar } from './DepreciationTopBar';
 import { DepreciationSidebar } from './DepreciationSidebar';
 
@@ -43,8 +44,23 @@ describe('Depreciation navigation components', () => {
   });
 
   describe('DepreciationSidebar', () => {
-    it('defines all 4 primary navigation tabs', () => {
-      const tabs = ['dashboard', 'assets', 'companies', 'categories'] as const;
+    it('renders only the 3 primary navigation tabs without the Companies tab', () => {
+      const html = renderToStaticMarkup(
+        React.createElement(DepreciationSidebar, {
+          tab: 'dashboard',
+          onSelectTab: () => {},
+          isLight: false,
+        })
+      );
+
+      expect(html).toContain('Início');
+      expect(html).toContain('Bens');
+      expect(html).toContain('Categorias');
+      expect(html).not.toContain('Empresas');
+    });
+
+    it('supports selecting each remaining primary tab', () => {
+      const tabs = ['dashboard', 'assets', 'categories'] as const;
       for (const t of tabs) {
         const element = React.createElement(DepreciationSidebar, {
           tab: t,
